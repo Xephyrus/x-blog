@@ -249,13 +249,13 @@ tags: ["前端", "面试"]
 
 [实现防抖函数](https://github.com/mqyqingfeng/Blog/issues/22) 编程题    算法
 
-| [实现节流函数](https://github.com/mqyqingfeng/Blog/issues/26) | 编程题 | 算法 |
-| ------------------------------------------------------------ | ------ | ---- |
-| [实现字符串翻转](https://leetcode-cn.com/problems/reverse-string/)                                                                  | 编程题 | 算法 |
-| [数组去重](https://github.com/mqyqingfeng/Blog/issues/27)                                                                           | 编程题 | 算法 |
-| [实现千位分隔符](https://www.jianshu.com/p/928c68f92c0c)                                                                            | 编程题 | 算法 |
-| [判断是否是回文数](https://leetcode-cn.com/problems/palindrome-number/)                                                             | 编程题 | 算法 |
-| [实现一个模板引擎](https://github.com/mqyqingfeng/Blog/issues/63)                                                                   | 编程题 | 算法 |
-| [判断一个数是否是素数](https://blog.csdn.net/huang_miao_xin/article/details/51331710)                                               | 编程题 | 算法 |
-| [翻转二叉树](https://leetcode-cn.com/problems/invert-binary-tree/)                                                                  | 算法   | 算法 |
-| [获取 n 以内所有的素数](https://leetcode-cn.com/problems/count-primes/solution/ru-he-gao-xiao-pan-ding-shai-xuan-su-shu-by-labula/) | 编程题 | 算法 |
+| [实现节流函数](https://github.com/mqyqingfeng/Blog/issues/26)                                                                    | 编程题 | 算法  |
+| -------------------------------------------------------------------------------------------------------------------------- | --- | --- |
+| [实现字符串翻转](https://leetcode-cn.com/problems/reverse-string/)                                                                | 编程题 | 算法  |
+| [数组去重](https://github.com/mqyqingfeng/Blog/issues/27)                                                                      | 编程题 | 算法  |
+| [实现千位分隔符](https://www.jianshu.com/p/928c68f92c0c)                                                                          | 编程题 | 算法  |
+| [判断是否是回文数](https://leetcode-cn.com/problems/palindrome-number/)                                                            | 编程题 | 算法  |
+| [实现一个模板引擎](https://github.com/mqyqingfeng/Blog/issues/63)                                                                  | 编程题 | 算法  |
+| [判断一个数是否是素数](https://blog.csdn.net/huang_miao_xin/article/details/51331710)                                                | 编程题 | 算法  |
+| [翻转二叉树](https://leetcode-cn.com/problems/invert-binary-tree/)                                                              | 算法  | 算法  |
+| [获取 n 以内所有的素数](https://leetcode-cn.com/problems/count-primes/solution/ru-he-gao-xiao-pan-ding-shai-xuan-su-shu-by-labula/) | 编程题 | 算法  |

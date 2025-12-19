@@ -114,6 +114,10 @@ body {
   line-height: 2;
 }
 
+.dropdown-item+.dropdown-item {
+  margin-top: 0.25rem;
+}
+
 .navbar-collapse.show {
   overflow: hidden;
   overflow-y: auto;

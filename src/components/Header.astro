@@ -21,15 +21,15 @@ const items: DropdownItemType[] = [
 
 const themes: DropdownItemType[] = [
   {
-    text: "Light",
+    text: "浅色",
     href: "#sun-fill",
   },
   {
-    text: "Dark",
+    text: "深色",
     href: "#moon-stars-fill",
   },
   {
-    text: "Auto",
+    text: "自动",
     href: "#circle-half",
   },
 ];
@@ -73,8 +73,17 @@ const target = "navbarSupportedContent";
   }
   options.forEach((theme, index) => {
     theme.addEventListener("click", () => {
+      document
+        .querySelector(".toggle-theme .dropdown-menu-start .btn.active")
+        ?.classList.remove("active");
       toggleTheme(index);
+      theme.classList.add("active");
     });
+    if (
+      themeList[index].text === localStorage.getItem("theme")
+    ) {
+      theme.classList.add("active");
+    }
   });
 </script>
 
@@ -85,7 +94,7 @@ const target = "navbarSupportedContent";
     <div class="container">
       <div class="navbar-brand">
         <a href="/" aria-label={SITE_TITLE} class="navbar-logo">
-          <img src="/logo-transparent-bg.png" alt="X Blog" />
+          <img src="/logo-transparent-bg.png" loading="eager" alt="X Blog" />
           <span class="sr-only">{SITE_TITLE}</span>
         </a>
       </div>
@@ -115,17 +124,17 @@ const target = "navbarSupportedContent";
       <div id={target} class="collapse navbar-collapse">
         <ul class="navbar-nav me-auto mb-lg-0">
           <li class="nav-item">
-            <HeaderLink href="/" class="nav-link">Home</HeaderLink>
+            <HeaderLink href="/" class="nav-link">首页</HeaderLink>
           </li>
           <li class="nav-item">
-            <HeaderLink href="/blog" class="nav-link">Blog</HeaderLink>
+            <HeaderLink href="/blog" class="nav-link">博客</HeaderLink>
           </li><li class="nav-item">
-            <HeaderLink href="/about" class="nav-link">About</HeaderLink>
+            <HeaderLink href="/about" class="nav-link">关于</HeaderLink>
           </li>
           <li class="nav-item">
             <Dropdown>
               <Dropdown.Header class="nav-link">
-                Social Account<svg
+                社交媒体<svg
                   width="20"
                   height="20"
                   class="dropdown-icon ms-1"
@@ -207,7 +216,7 @@ const target = "navbarSupportedContent";
                         <svg class="bi me-2 opacity-50 theme-icon">
                           <use href={item.href} />
                         </svg>
-                        {item.text}
+                        {item.text} 
                       </Button>
                     </Dropdown.Item>
                   ))

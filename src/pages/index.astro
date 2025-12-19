@@ -37,27 +37,27 @@ const skills = [
 
 const hobbies = [
   {
-    name: "Playing Computer Game",
+    name: "玩电脑游戏",
     percent: 100,
     delay: 0,
   },
   {
-    name: "Listening Music",
+    name: "听音乐",
     percent: 90,
     delay: 0.2,
   },
   {
-    name: "Watching Sports Events",
+    name: "观看体育赛事",
     percent: 90,
     delay: 0.3,
   },
   {
-    name: "Reading",
+    name: "阅读",
     percent: 80,
     delay: 0.4,
   },
   {
-    name: "Swimming",
+    name: "游泳",
     percent: 75,
     delay: 0.4,
   },
@@ -83,6 +83,12 @@ const hobbies = [
   );
 
   observer.observe(target as HTMLElement); // 开始观察目标元素
+
+  function handleExplore() {
+    window.open("https://app.netlify.com/"); // 替换为实际的探索页面链接
+  }
+
+  (globalThis as any).handleExplore = handleExplore; // 将函数暴露到全局作用域
 </script>
 
 <html lang="en">
@@ -185,20 +191,18 @@ const hobbies = [
     <Header />
     <main class="container mt-0">
       <h1 class="d-inline-block mb-0">Xephyrus Blog</h1>
-      <p class="font-georgia">
-        <i
-          >Welcome to Xephyrus's blog, you can hear my voice and see my mind on
-          this website, as an independent developer, my abilities are very
-          limited, but I still hope that everyone likes me and my blog, thank
-          you for your stay.</i
-        ><button type="button" class="btn-colorful ms-4">Explore</button>
+      <p>
+        欢迎来到 <i class="font-georgia">Xephyrus</i> 的博客，这里是我表达思想和分享观点的地方，作为一名独立开发者，我的能力有限，但我仍然希望大家喜欢我和我的博客，感谢您的光临。
+      </p>
+      <p>
+       <button type="button" class="btn-colorful" onclick="handleExplore()">探索</button>
       </p>
       <div class="position-relative d-none d-md-block" style="height: 80vh;">
         <Voice />
       </div>
-      <div id="skills" class="row mb-3">
+      <div id="skills" class="row mb-4">
         <div class="col-lg-6 mb-3">
-          <h2 class="text-center">My Skills</h2>
+          <h2 class="text-center">我的技能</h2>
           <div class="skill-container glass-card">
             {
               skills.map(
@@ -217,8 +221,8 @@ const hobbies = [
             }
           </div>
         </div>
-        <div class="col-lg-6 mb-3">
-          <h2 class="text-center">My Hobbies</h2>
+        <div class="col-lg-6 mb-4">
+          <h2 class="text-center">我的爱好</h2>
           <div class="skill-container glass-card">
             {
               hobbies.map(
@@ -238,7 +242,7 @@ const hobbies = [
           </div>
         </div>
         <div class="col-12">
-          <h2 class="text-center">Perfect Golden Spin</h2>
+          <h2 class="text-center">完美的黄金回旋</h2>
           <GoldenSpiral />
         </div>
       </div>
