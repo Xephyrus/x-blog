@@ -15,10 +15,13 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} />
-    <meta name="referrer" content="no-referrer">
+    <meta name="referrer" content="no-referrer" />
     <style>
       .hero-image {
         width: 100%;
+      }
+      main {
+        background-color: rgba(255, 255, 255, 0.8);
       }
       .hero-image img {
         display: block;
@@ -56,7 +59,6 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
       }
       @media (max-width: 720px) {
         main {
-          padding: 1em;
           width: 100%;
           max-width: 100%;
         }
@@ -66,7 +68,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 
   <body>
     <Header />
-    <main>
+    <main role="main">
       <article>
         <div class="hero-image">
           {

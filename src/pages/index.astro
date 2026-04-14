@@ -83,12 +83,6 @@ const hobbies = [
   );
 
   observer.observe(target as HTMLElement); // 开始观察目标元素
-
-  function handleExplore() {
-    window.open("https://app.netlify.com/"); // 替换为实际的探索页面链接
-  }
-
-  (globalThis as any).handleExplore = handleExplore; // 将函数暴露到全局作用域
 </script>
 
 <html lang="en">
@@ -193,9 +187,6 @@ const hobbies = [
       <h1 class="d-inline-block mb-0">Xephyrus Blog</h1>
       <p>
         欢迎来到 <i class="font-georgia">Xephyrus</i> 的博客，这里是我表达思想和分享观点的地方，作为一名独立开发者，我的能力有限，但我仍然希望大家喜欢我和我的博客，感谢您的光临。
-      </p>
-      <p>
-       <button type="button" class="btn-colorful" onclick="handleExplore()">探索</button>
       </p>
       <div class="position-relative d-none d-md-block" style="height: 80vh;">
         <Voice />
