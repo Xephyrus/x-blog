@@ -3,7 +3,9 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CosmicBackground from "../components/CosmicBackground.astro";
+import CodeBlocks from "../components/CodeBlocks.astro";
 import type { ImageMetadata } from "astro";
+import "../styles/code.css";
 
 interface Props {
   title: string;
@@ -51,5 +53,6 @@ const {
       <slot />
     </main>
     <Footer />
+    <CodeBlocks />
   </body>
 </html>

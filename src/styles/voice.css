@@ -8,6 +8,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   transform-style: preserve-3d;
+  overflow: visible;
 }
 
 .grid .area {
@@ -73,6 +74,7 @@
     inset 0 0 10px rgba(255, 255, 255, 0.5);
   padding-bottom: 70px;
   pointer-events: none;
+  overflow: visible;
 }
 .voice-card::before {
   content: "";

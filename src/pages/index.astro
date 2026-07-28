@@ -78,7 +78,10 @@ const recentPosts = await getRecentPosts(3);
           ))}
         </ul>
         <div class="text-center mt-3">
-          <a href="/blog/">查看全部文章 →</a>
+          <a class="link-more" href="/blog/">
+            查看全部文章
+            <span class="link-more-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
     )

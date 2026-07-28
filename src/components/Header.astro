@@ -4,6 +4,7 @@ import { SITE_TITLE } from "../consts";
 import "../styles/header.css";
 import { Dropdown, Button } from "astro-bootstrap";
 import type { DropdownItemType } from "astro-bootstrap";
+
 const items: DropdownItemType[] = [
   {
     text: "X (Formerly Twitter)",
@@ -20,18 +21,9 @@ const items: DropdownItemType[] = [
 ];
 
 const themes: DropdownItemType[] = [
-  {
-    text: "浅色",
-    href: "#sun-fill",
-  },
-  {
-    text: "深色",
-    href: "#moon-stars-fill",
-  },
-  {
-    text: "自动",
-    href: "#circle-half",
-  },
+  { text: "浅色", href: "#sun-fill" },
+  { text: "深色", href: "#moon-stars-fill" },
+  { text: "自动", href: "#circle-half" },
 ];
 const target = "navbarSupportedContent";
 ---
@@ -185,42 +177,41 @@ const target = "navbarSupportedContent";
             <symbol id="circle-half" viewBox="0 0 16 16">
               <path
                 fill="currentColor"
-                d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"
+                d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"
               ></path>
             </symbol>
             <symbol id="moon-stars-fill" viewBox="0 0 16 16">
               <path
                 fill="currentColor"
-                d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"
+                d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"
               ></path>
               <path
                 fill="currentColor"
-                d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"
+                d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"
               ></path>
             </symbol>
             <symbol id="sun-fill" viewBox="0 0 16 16">
               <path
                 fill="currentColor"
-                d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"
+                d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"
               ></path>
             </symbol>
-            <symbol id="rss" viewBox="0 0 24 24"
-              ><path
+            <symbol id="rss" viewBox="0 0 24 24">
+              <path
                 d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0-2 0M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"
                 fill="none"
                 stroke="currentColor"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke-width="2"></path></symbol
-            >
+                stroke-width="2"></path>
+            </symbol>
           </svg>
           <li class="nav-item">
-            <Dropdown
-              class="toggle-theme"
-              aria-label="切换浅色 / 深色主题"
-            >
+            <Dropdown class="toggle-theme" aria-label="切换浅色 / 深色主题">
               <Dropdown.Header class="nav-link">
-                <svg class="bi"><use href="#sun-fill"></use></svg>
+                <svg class="bi" width="20" height="20"
+                  ><use href="#sun-fill"></use></svg
+                >
                 <span class="sr-only">切换浅色 / 深色主题</span>
               </Dropdown.Header>
               <Dropdown.Menu class="dropdown-menu-start p-1 mt-lg-2">
@@ -232,10 +223,14 @@ const target = "navbarSupportedContent";
                         class="d-flex align-items-center px-4 py-2 small w-100"
                         data-option={item.text}
                       >
-                        <svg class="bi me-2 opacity-50 theme-icon">
+                        <svg
+                          class="bi me-2 opacity-50 theme-icon"
+                          width="16"
+                          height="16"
+                        >
                           <use href={item.href} />
                         </svg>
-                        {item.text} 
+                        {item.text}
                       </Button>
                     </Dropdown.Item>
                   ))
@@ -244,8 +239,10 @@ const target = "navbarSupportedContent";
             </Dropdown>
           </li>
           <li class="nav-item">
-            <a href="/rss.xml" class="nav-link ml-10px" aria-label="RSS Feed">
-              <svg width="24" height="24"><use href="#rss"></use></svg>
+            <a href="/rss.xml" class="nav-link ml-10px" aria-label="RSS 订阅">
+              <svg width="24" height="24" aria-hidden="true"
+                ><use href="#rss"></use></svg
+              >
             </a>
           </li>
         </ul>

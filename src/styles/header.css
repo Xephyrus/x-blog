@@ -38,9 +38,11 @@
   background-color: transparent;
 }
 
-.navbar-nav > li > a,
+.navbar-nav .nav-link,
 .dropdown .nav-link {
-  line-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .navbar-logo img {

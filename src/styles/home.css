@@ -145,6 +145,65 @@
   color: rgb(var(--gray));
 }
 
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.25rem;
+  padding: 0.55em 1.2em;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition:
+    gap 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.link-more:hover {
+  gap: 0.65em;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: var(--accent-dark);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.link-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.link-more-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.link-more:hover .link-more-arrow {
+  transform: translateX(3px);
+}
+
+[data-bs-theme="dark"] .link-more {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--accent);
+}
+
+[data-bs-theme="dark"] .link-more:hover {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: #c5ceff;
+}
+
 [data-bs-theme="dark"] .recent-post {
   background: var(--main-bg-color);
   border-color: var(--main-border-color);
@@ -158,18 +217,20 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Voice showcase — visible on mobile with scaled layout */
+/* Voice showcase — let ambient glow bloom past the card */
 .home-voice {
   position: relative;
   height: min(80vh, 640px);
-  margin-inline: -0.5rem;
-  overflow: hidden;
+  margin-inline: -1rem;
+  margin-block: 0.5rem 1.5rem;
+  overflow: visible;
+  z-index: 1;
 }
 
 @media (max-width: 767.98px) {
   .home-voice {
     height: 420px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
   }
 
   .home-voice :global(.wrap) {
@@ -179,7 +240,7 @@
   .home-voice :global(.grid::after),
   .home-voice :global(.grid::before) {
     filter: blur(48px);
-    opacity: 0.4;
+    opacity: 0.45;
   }
 }
 
