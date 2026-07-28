@@ -1,11 +1,18 @@
 ---
 title: "前端面试题汇总"
 pubDate: 2025-07-20
-description: "前端面试题汇总"
-author: "Xephrus"
-heroImage: "https://commercetools.com/img/containers/assets/blog/business-blog/2023-blogpost-frontend-solution.png/c4819f8feaf30f12e7b55281980ea4ed/2023-blogpost-frontend-solution.webp"
-tags: ["前端", "面试"]
+description: "精选前端面试资源链接：HTML、CSS、JavaScript、React、Vue、Node 与算法。"
+author: "Xephyrus"
+heroImage: "../../assets/blog-placeholder-1.jpg"
+category: "资源"
+tags: ["前端", "面试", "资源"]
 ---
+
+下面是一份按主题整理的前端面试学习链接，覆盖 HTML/CSS、JavaScript 基础、框架、工程化与算法。适合查漏补缺，也适合当作刷题路线图。
+
+> 说明：以下多为外部优质文章，链接可能随时间失效；若打不开，可用标题关键词自行检索。
+
+## HTML 与浏览器
 
 [行内元素、块级元素](https://www.cnblogs.com/yc8930143/p/7237456.html) html&浏览   前端基础
 

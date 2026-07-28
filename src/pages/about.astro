@@ -1,18 +1,111 @@
 ---
-import Layout from "../layouts/BlogPost.astro";
+import Page from "../layouts/Page.astro";
 import AboutHeroImage from "../assets/blog-placeholder-about.jpg";
+import { timeline, skills } from "../data/profile";
+import { SITE_AUTHOR } from "../consts";
 ---
 
-<Layout
+<Page
   title="关于我"
-  description="Xephyrus的自我介绍"
-  pubDate={new Date("July 08 2025")}
+  description={`${SITE_AUTHOR} 的自我介绍：前端开发者，热爱学习与分享。`}
   heroImage={AboutHeroImage}
 >
   <p>
-    我叫
-    Xephyrus，出生于湖南怀化下辖的一个小村庄。少年时期便对编程产生了浓厚的兴趣，并在大学接受了系统的计算机教育。通过自学，我掌握了多种前端技术栈，包括
-    React、Vue、TypeScript 等，并在实际项目中积累了丰富的开发经验。
+    我叫 <strong>{SITE_AUTHOR}</strong>，出生于湖南怀化下辖的一个小村庄。少年时期便对编程产生了浓厚的兴趣，并在大学接受了系统的计算机教育。通过自学，我掌握了多种前端技术栈，包括
+    React、Vue、TypeScript 等，并在实际项目中积累了开发经验。
+  </p>
+  <p>
     我热衷于探索新技术，善于快速学习并将其应用于解决实际问题。在团队合作中，我注重沟通与协作，能够在保持代码质量的同时推动项目进展。未来，我希望在前端领域持续深耕，同时拓展至全栈开发与云原生技术，打造更完整的解决方案，并通过技术分享与社区参与，推动更多人走上编程之路。
   </p>
-</Layout>
+
+  <h2>成长轨迹</h2>
+  <ul class="timeline">
+    {
+      timeline.map((item) => (
+        <li>
+          <strong>{item.year}</strong>
+          <span>{item.text}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>技术栈</h2>
+  <ul class="skills-list">
+    {skills.map((s) => <li>{s.name}</li>)}
+  </ul>
+
+  <h2>这个博客</h2>
+  <p>
+    本站使用 <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a>{" "}
+    构建，托管于 Netlify。内容以 Markdown / MDX 管理，主题支持浅色与深色模式。你可以在
+    <a href="/blog/">博客</a> 阅读文章，或通过
+    <a href="/rss.xml">RSS</a> 订阅更新。
+  </p>
+  <p>
+    源码开源在
+    <a href="https://github.com/Xephyrus/x-blog" target="_blank" rel="noopener"
+      >GitHub</a
+    >。欢迎交流、提 Issue，或只是随便逛逛。
+  </p>
+</Page>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0 0 2em;
+    padding: 0;
+    border-left: 2px solid rgb(var(--gray-light));
+  }
+
+  .timeline li {
+    position: relative;
+    padding: 0 0 1.25em 1.25em;
+  }
+
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -0.4em;
+    top: 0.45em;
+    width: 0.65em;
+    height: 0.65em;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .timeline strong {
+    display: block;
+    margin-bottom: 0.2em;
+    color: rgb(var(--black));
+  }
+
+  .timeline span {
+    color: rgb(var(--gray));
+    font-size: 0.95rem;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0 0 2em;
+    padding: 0;
+  }
+
+  .skills-list li {
+    padding: 0.3em 0.75em;
+    border-radius: 4px;
+    background: rgb(var(--gray-light));
+    font-size: 0.9rem;
+  }
+
+  [data-bs-theme="dark"] .skills-list li {
+    background: var(--muted-bg-color);
+  }
+
+  [data-bs-theme="dark"] .timeline {
+    border-left-color: var(--main-border-color);
+  }
+</style>

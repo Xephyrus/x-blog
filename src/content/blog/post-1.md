@@ -1,24 +1,28 @@
 ---
-title: "我的第一篇博客文章"
+title: "欢迎来到 Xephyrus Blog"
 pubDate: 2025-07-07
-description: "这是我 Astro 博客的第一篇文章。"
-author: "Astro 学习者"
+updatedDate: 2026-07-28
+description: "站点简介：我为什么写博客，以及你会在这里看到什么。"
+author: "Xephyrus"
 heroImage: "../../assets/blog.jpg"
-tags: ["astro", "blogging", "learning in public"]
+category: "随笔"
+tags: ["astro", "博客", "介绍"]
 ---
 
-发表于：2025-07-07
+这是我的个人博客。我用它记录前端学习、工程实践，以及偶尔跳出代码之外的想法。
 
-欢迎来到我学习关于 Astro 的新博客！在这里，我将分享我建立新网站的学习历程。
+## 你会看到什么
 
-## 我做了什么
+- **前端技术**：JavaScript / TypeScript、CSS、框架与工具链
+- **工程笔记**：踩坑记录、方案对比、效率小技巧
+- **资源整理**：面试题、工具集等便于检索的链接合集
 
-1.  **安装 Astro**：首先，我创建了一个新的 Astro 项目并设置好了我的在线账号。
+文章以中文为主，尽量写清楚「为什么」和「怎么用」，而不是只贴代码。
 
-2.  **制作页面**：然后我学习了如何通过创建新的 `.astro` 文件并将它们保存在 `src/pages/` 文件夹里来制作页面。
+## 技术栈
 
-3.  **发表博客文章**：这是我的第一篇博客文章！我现在有用 Astro 编写的页面和用 Markdown 写的文章了！
+本站基于 [Astro](https://astro.build/) 静态生成，内容用 Markdown / MDX 管理，支持浅色 / 深色主题与 RSS 订阅。
 
-## 下一步计划
+如果你也在做个人站点，欢迎一起交流；源码在 [GitHub](https://github.com/Xephyrus/x-blog)。
 
-我将完成 Astro 教程，然后继续编写更多内容。关注我以获取更多信息。
+感谢阅读，愿这里能给你一点启发。

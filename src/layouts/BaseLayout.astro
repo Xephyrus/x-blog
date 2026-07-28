@@ -1,0 +1,55 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CosmicBackground from "../components/CosmicBackground.astro";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  /** Extra classes on <main> */
+  mainClass?: string;
+  /** Whether to add no-referrer meta (for third-party images in posts) */
+  noReferrer?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  mainClass = "",
+  noReferrer = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("theme") || "auto";
+        const theme =
+          stored === "auto"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : stored;
+        document.documentElement.dataset.bsTheme = theme;
+      })();
+    </script>
+    <BaseHead title={title} description={description} image={image} />
+    {noReferrer && <meta name="referrer" content="no-referrer" />}
+    <slot name="head" />
+  </head>
+  <body>
+    <CosmicBackground />
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <Header />
+    <main id="main-content" class={mainClass} role="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

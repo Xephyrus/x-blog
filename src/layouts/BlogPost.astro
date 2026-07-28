@@ -1,130 +1,139 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
+import BaseLayout from "./BaseLayout.astro";
 import FormattedDate from "../components/FormattedDate.astro";
-import "bootstrap/dist/css/bootstrap.css";
+import TagList from "../components/TagList.astro";
 import { Image } from "astro:assets";
+import { SITE_AUTHOR } from "../consts";
 
 type Props = CollectionEntry<"blog">["data"];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  heroImage,
+  tags,
+  author,
+  category,
+} = Astro.props;
 ---
 
-<html lang="en">
-  <head>
-    <BaseHead title={title} description={description} />
-    <meta name="referrer" content="no-referrer" />
-    <style>
-      .hero-image {
-        width: 100%;
+<BaseLayout
+  title={title}
+  description={description}
+  image={heroImage}
+  noReferrer={true}
+>
+  <article>
+    <div class="hero-image">
+      {
+        heroImage && (
+          <Image width={1020} height={510} src={heroImage} alt="" />
+        )
       }
-      main {
-        background-color: rgba(255, 255, 255, 0.8);
-      }
-      .hero-image img {
-        display: block;
-        margin: 0 auto;
-        border-radius: 12px;
-        box-shadow: var(--box-shadow);
-      }
-      .prose {
-        width: 720px;
-        max-width: calc(100% - 2em);
-        margin: auto;
-        padding: 1em;
-        color: rgb(var(--gray-dark));
-      }
-
-      .prose h1 {
-        text-align: center;
-      }
-
-      .title {
-        margin-bottom: 1em;
-        padding: 1em 0;
-        text-align: center;
-        line-height: 1;
-      }
-      .title h1 {
-        margin: 0 0 0.5em 0;
-      }
-      .date {
-        margin-bottom: 0.5em;
-        color: rgb(var(--gray));
-      }
-      .last-updated-on {
-        font-style: italic;
-      }
-      @media (max-width: 720px) {
-        main {
-          width: 100%;
-          max-width: 100%;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <Header />
-    <main role="main">
-      <article>
-        <div class="hero-image">
+    </div>
+    <div class="prose">
+      <div class="title">
+        <div class="date">
+          <FormattedDate date={pubDate} />
           {
-            heroImage && (
-              <Image width={1020} height={510} src={heroImage} alt="" />
+            updatedDate && (
+              <div class="last-updated-on">
+                更新于 <FormattedDate date={updatedDate} />
+              </div>
             )
           }
         </div>
-        <div class="prose">
-          <div class="title">
-            <div class="date">
-              <FormattedDate date={pubDate} />
-              {
-                updatedDate && (
-                  <div class="last-updated-on">
-                    Last updated on <FormattedDate date={updatedDate} />
-                  </div>
-                )
-              }
-            </div>
-            <h1>{title}</h1>
-            <hr />
-          </div>
-          <slot />
-          <!-- {
-            tags && Array.isArray(tags) && (
-              <>
-                <ul class="px-0">
-                  {tags.map((tag) => (
-                    <li class="tag d-inline-block px-2 me-2">
-                      <a href="/tag/">{tag}</a>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )
-          } -->
+        <h1>{title}</h1>
+        <div class="meta">
+          <span class="author">{author ?? SITE_AUTHOR}</span>
+          {category && <span class="category">{category}</span>}
         </div>
-      </article>
-    </main>
-    <Footer />
-  </body>
-</html>
+        {tags && tags.length > 0 && <TagList tags={tags} />}
+        <hr />
+      </div>
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
 
-<!-- <style>
-  .tag {
-    background-color: rgb(var(--gray-light));
+<style>
+  .hero-image {
+    width: 100%;
+  }
+
+  .hero-image img {
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: var(--box-shadow);
+  }
+
+  .prose {
+    width: 720px;
+    max-width: calc(100% - 2em);
+    margin: auto;
+    padding: 1em;
+    color: rgb(var(--gray-dark));
+  }
+
+  .prose h1 {
+    text-align: center;
+  }
+
+  .title {
+    margin-bottom: 1em;
+    padding: 1em 0;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .title h1 {
+    margin: 0 0 0.5em 0;
+  }
+
+  .date {
+    margin-bottom: 0.5em;
+    color: rgb(var(--gray));
+  }
+
+  .last-updated-on {
+    font-style: italic;
+    margin-top: 0.25em;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0.75rem 0;
+    font-size: 0.9rem;
+    color: rgb(var(--gray));
+  }
+
+  .category {
+    padding: 0.15em 0.6em;
     border-radius: 4px;
+    background: rgb(var(--gray-light));
+    color: rgb(var(--gray-dark));
   }
 
-  .tag a {
-    text-decoration: none;
-    color: inherit;
+  :global([data-bs-theme="dark"]) .category {
+    background: var(--muted-bg-color);
+    color: var(--main-color);
   }
 
-  .tag a:hover {
-    color: var(--accent);
+  :global([data-bs-theme="dark"]) .prose {
+    color: rgb(var(--gray-dark));
   }
-</style> -->
+
+  @media (max-width: 720px) {
+    article {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+</style>

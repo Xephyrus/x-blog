@@ -43,46 +43,61 @@ const target = "navbarSupportedContent";
 
 <script>
   const themeList = [
-    {
-      text: "light",
-      href: "#sun-fill",
-    },
-    {
-      text: "dark",
-      href: "#moon-stars-fill",
-    },
-    {
-      text: "auto",
-      href: "#circle-half",
-    },
-  ];
-  toggleTheme(
-    themeList.findIndex((item) => item.text === localStorage.getItem("theme"))
+    { text: "light", href: "#sun-fill" },
+    { text: "dark", href: "#moon-stars-fill" },
+    { text: "auto", href: "#circle-half" },
+  ] as const;
+
+  function resolveTheme(theme: string) {
+    if (theme === "auto") {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+    return theme;
+  }
+
+  function applyTheme(stored: string) {
+    document.documentElement.dataset.bsTheme = resolveTheme(stored);
+  }
+
+  function toggleTheme(index: number) {
+    if (index < 0) return;
+    const item = themeList[index];
+    localStorage.setItem("theme", item.text);
+    applyTheme(item.text);
+    document
+      .querySelector(".toggle-theme .nav-link svg use")
+      ?.setAttribute("href", item.href);
+  }
+
+  const stored =
+    localStorage.getItem("theme") ??
+    (themeList.some((t) => t.text === "auto") ? "auto" : "light");
+  const initialIndex = Math.max(
+    0,
+    themeList.findIndex((item) => item.text === stored),
   );
+  toggleTheme(initialIndex);
+
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", () => {
+    if (localStorage.getItem("theme") === "auto") applyTheme("auto");
+  });
+
   const options = [
     ...document.querySelectorAll(".toggle-theme .dropdown-menu-start .btn"),
   ];
-  function toggleTheme(index: number) {
-    if (index < 0) return;
-    let theme = themeList[index].text;
-    document.documentElement.dataset.bsTheme = theme;
-    localStorage.setItem("theme", theme);
-    document
-      .querySelector(".toggle-theme .nav-link svg use")
-      ?.setAttribute("href", themeList[index].href);
-  }
-  options.forEach((theme, index) => {
-    theme.addEventListener("click", () => {
+  options.forEach((btn, index) => {
+    btn.addEventListener("click", () => {
       document
         .querySelector(".toggle-theme .dropdown-menu-start .btn.active")
         ?.classList.remove("active");
       toggleTheme(index);
-      theme.classList.add("active");
+      btn.classList.add("active");
     });
-    if (
-      themeList[index].text === localStorage.getItem("theme")
-    ) {
-      theme.classList.add("active");
+    if (themeList[index].text === stored) {
+      btn.classList.add("active");
     }
   });
 </script>
@@ -104,7 +119,7 @@ const target = "navbarSupportedContent";
         data-bs-target={`#${target}`}
         aria-controls={`#${target}`}
         aria-expanded="false"
-        aria-label="Toggle navigation"
+        aria-label="展开或收起导航"
         class="navbar-toggler"
         ><svg
           width="18"
@@ -128,7 +143,11 @@ const target = "navbarSupportedContent";
           </li>
           <li class="nav-item">
             <HeaderLink href="/blog" class="nav-link">博客</HeaderLink>
-          </li><li class="nav-item">
+          </li>
+          <li class="nav-item">
+            <HeaderLink href="/tags" class="nav-link">标签</HeaderLink>
+          </li>
+          <li class="nav-item">
             <HeaderLink href="/about" class="nav-link">关于</HeaderLink>
           </li>
           <li class="nav-item">
@@ -198,11 +217,11 @@ const target = "navbarSupportedContent";
           <li class="nav-item">
             <Dropdown
               class="toggle-theme"
-              aria-label="Toggle between Dark and Light mode"
+              aria-label="切换浅色 / 深色主题"
             >
               <Dropdown.Header class="nav-link">
                 <svg class="bi"><use href="#sun-fill"></use></svg>
-                <span class="sr-only">Toggle between Dark and Light mode</span>
+                <span class="sr-only">切换浅色 / 深色主题</span>
               </Dropdown.Header>
               <Dropdown.Menu class="dropdown-menu-start p-1 mt-lg-2">
                 {

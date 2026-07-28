@@ -2,9 +2,10 @@
 title: "JSON 和 JSON5 的区别"
 pubDate: 2025-07-09
 description: "JSON 和 JSON5 的区别"
-author: "Xephrus"
+author: "Xephyrus"
 heroImage: "../../assets/json5-banner.jpg"
-tags: ["json", "json5"]
+category: "前端基础"
+tags: ["json", "json5", "鸿蒙"]
 ---
 
 在鸿蒙系统（HarmonyOS）开发中，JSON 和 JSON5 是两种用于数据交换的格式。虽然它们有相似的用途，但在语法和特性上存在一些关键区别。了解这些区别有助于开发者选择合适的格式来满足不同的需求。

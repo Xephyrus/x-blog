@@ -9,7 +9,11 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {
-      theme: "vitesse-light",
+      themes: {
+        light: "vitesse-light",
+        dark: "vitesse-dark",
+      },
+      defaultColor: false,
     },
   },
 });

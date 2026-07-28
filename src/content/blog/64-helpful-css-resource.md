@@ -1,13 +1,16 @@
 ---
-title: '64个实用的CSS资源'
-description: '64个实用的CSS资源'
-pubDate: 'Jul 12 2025'
-heroImage: 'https://mmbiz.qpic.cn/mmbiz_gif/ibugX3Hm3p4rdvXZp7EqlQsAic57gsMQLHZaNibuSId6915HZDbdEHGz47mw95Qibw8pJYtCyErvuDEqvWSaeuiaVoQ/640?wx_fmt=gif&wxfrom=5&wx_lazy=1'
+title: "64 个实用的 CSS 资源"
+description: "精选 64 个纯 CSS 生成器与工具：阴影、渐变、布局、动画等，无需额外 JS。"
+pubDate: 2025-07-12
+author: "Xephyrus"
+heroImage: "../../assets/blog-placeholder-5.jpg"
+category: "资源"
+tags: ["CSS", "工具", "资源"]
 ---
 
-今天我们要介绍的是 64 个经过精挑细选的 Web 工具集合，非常好用。
+今天介绍 64 个经过精挑细选的 Web 工具。每个工具都能生成纯 CSS，无需 JS 或外部库，适合在做界面时快速试效果、抄灵感。
 
-每个工具都将生成纯 CSS，无需 JS 或任何外部库。
+> 部分预览图托管在第三方 CDN，若无法显示可直接打开官网体验。
 
 ## 属性生成器
 

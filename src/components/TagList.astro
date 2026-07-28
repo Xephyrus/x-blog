@@ -1,0 +1,59 @@
+---
+interface Props {
+  tags: string[];
+  /** When true, tags are plain text (no links) */
+  plain?: boolean;
+}
+
+const { tags, plain = false } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class="tag-list">
+      {tags.map((tag) => (
+        <li class="tag">
+          {plain ? (
+            <span>#{tag}</span>
+          ) : (
+            <a href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+
+  .tag {
+    margin: 0;
+    padding: 0.2em 0.65em;
+    border-radius: 4px;
+    background-color: rgb(var(--gray-light));
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .tag a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .tag a:hover {
+    color: var(--accent);
+  }
+
+  [data-bs-theme="dark"] .tag {
+    background-color: var(--muted-bg-color);
+  }
+</style>

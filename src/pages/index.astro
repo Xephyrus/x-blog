@@ -1,244 +1,121 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import Voice from "../components/Voice.astro";
 import Skill from "../components/Skill.astro";
 import GoldenSpiral from "../components/GoldenSpiral.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import { skills, hobbies } from "../data/profile";
+import { getRecentPosts } from "../lib/posts";
+import "../styles/home.css";
 
-const skills = [
-  {
-    name: "HTML",
-    percent: 95,
-    delay: 0,
-  },
-  {
-    name: "CSS",
-    percent: 90,
-    delay: 0.1,
-  },
-  {
-    name: "JavaScript",
-    percent: 80,
-    delay: 0.2,
-  },
-  {
-    name: "NodeJS",
-    percent: 60,
-    delay: 0.3,
-  },
-  {
-    name: "Python",
-    percent: 30,
-    delay: 0.4,
-  },
-];
-
-const hobbies = [
-  {
-    name: "玩电脑游戏",
-    percent: 100,
-    delay: 0,
-  },
-  {
-    name: "听音乐",
-    percent: 90,
-    delay: 0.2,
-  },
-  {
-    name: "观看体育赛事",
-    percent: 90,
-    delay: 0.3,
-  },
-  {
-    name: "阅读",
-    percent: 80,
-    delay: 0.4,
-  },
-  {
-    name: "游泳",
-    percent: 75,
-    delay: 0.4,
-  },
-];
+const recentPosts = await getRecentPosts(3);
 ---
 
 <script>
-  const target: HTMLElement | unknown = document.querySelector("#skills");
-  const observer = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          // 元素进入视口时触发动画
-          (target as HTMLElement).classList.add("animate");
-          observer.unobserve(target as HTMLElement); // 仅触发一次，之后取消观察
-        }
-      });
-    },
-    {
-      root: null, // 使用视口作为根元素
-      threshold: 0.1, // 当目标元素10%进入视口时触发回调
-    }
-  );
-
-  observer.observe(target as HTMLElement); // 开始观察目标元素
+  const target = document.querySelector("#skills");
+  if (target) {
+    const observer = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            target.classList.add("animate");
+            observer.unobserve(target);
+          }
+        });
+      },
+      { root: null, threshold: 0.1 },
+    );
+    observer.observe(target);
+  }
 </script>
 
-<html lang="en">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+<BaseLayout
+  title={SITE_TITLE}
+  description={SITE_DESCRIPTION}
+  mainClass="container mt-0"
+>
+  <Fragment slot="head">
     <link rel="stylesheet" href="/fonts/BILLY_ARGEL_FONT/stylesheet.css" />
-    <style is:global>
-      h1 {
-        font-family: "BILLY ARGEL FONT", sans-serif;
-        background-image: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-size: 4rem;
-      }
+  </Fragment>
 
-      .btn-colorful {
-        background-color: #f76591;
-        background-image: linear-gradient(-180deg, #ffc16f, #f76591);
-        font-size: clamp(0.8rem, 8vw, 0.9rem);
-        font-weight: 600;
-        color: #fffc;
-        width: max-content;
-        outline: 0;
-        border: 0;
-        border-radius: 6px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        padding: 10px 20px;
-        margin-top: 26px;
-        text-align: center;
-        transform: scale(1);
-        transition: all 0.2s ease-in;
-        cursor: pointer;
-        touch-action: manipulation;
-        user-select: none;
-        pointer-events: auto;
-      }
+  <section class="home-intro mb-4">
+    <h1 class="home-title d-inline-block mb-2">Xephyrus Blog</h1>
+    <p>
+      欢迎来到 <i class="font-georgia">Xephyrus</i>{" "}
+      的博客。这里记录前端技术、工程实践与日常思考。我是一名独立开发者，能力有限，但仍希望这里的内容对你有一点帮助——感谢你的光临。
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn-colorful" href="/blog/">阅读博客</a>
+      <a
+        class="btn-colorful"
+        href="/about/"
+        style="background-image: linear-gradient(-180deg, #a78bfa, #6366f1);"
+        >关于我</a
+      >
+    </div>
+  </section>
 
-      .btn-colorful:hover {
-        color: #fff;
-      }
+  <div class="home-voice mb-4" aria-hidden="false">
+    <Voice />
+  </div>
 
-      .skill-container {
-        width: 100%;
-        padding: 10px 20px;
-      }
+  {
+    recentPosts.length > 0 && (
+      <section class="mb-5">
+        <h2 class="home-section-title">最新文章</h2>
+        <ul class="recent-posts">
+          {recentPosts.map((post) => (
+            <li class="recent-post">
+              <a href={`/blog/${post.id}/`}>
+                <h3>{post.data.title}</h3>
+                <p>{post.data.description}</p>
+                <div class="meta">
+                  <FormattedDate date={post.data.pubDate} />
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="text-center mt-3">
+          <a href="/blog/">查看全部文章 →</a>
+        </div>
+      </section>
+    )
+  }
 
-      .glass-card {
-        background: rgba(255, 255, 255, 0.15);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        box-shadow:
-          0 8px 32px rgba(0, 0, 0, 0.1),
-          inset 0 1px 0 rgba(255, 255, 255, 0.5),
-          inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-          inset 0 0 20px 10px rgba(255, 255, 255, 1);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .glass-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 1px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.8),
-          transparent
-        );
-      }
-
-      .glass-card::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 1px;
-        height: 100%;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.8),
-          transparent,
-          rgba(255, 255, 255, 0.3)
-        );
-      }
-
-      .skill-container .skill-box {
-        width: 100%;
-        margin: 25px 0;
-      }
-    </style>
-  </head>
-  <body>
-    <Header />
-    <main class="container mt-0">
-      <h1 class="d-inline-block mb-0">Xephyrus Blog</h1>
-      <p>
-        欢迎来到 <i class="font-georgia">Xephyrus</i> 的博客，这里是我表达思想和分享观点的地方，作为一名独立开发者，我的能力有限，但我仍然希望大家喜欢我和我的博客，感谢您的光临。
-      </p>
-      <div class="position-relative d-none d-md-block" style="height: 80vh;">
-        <Voice />
+  <div id="skills" class="row mb-4">
+    <div class="col-lg-6 mb-3">
+      <h2 class="home-section-title">我的技能</h2>
+      <div class="skill-container glass-card">
+        {
+          skills.map((skill) => (
+            <Skill
+              name={skill.name}
+              percent={skill.percent}
+              delay={skill.delay}
+            />
+          ))
+        }
       </div>
-      <div id="skills" class="row mb-4">
-        <div class="col-lg-6 mb-3">
-          <h2 class="text-center">我的技能</h2>
-          <div class="skill-container glass-card">
-            {
-              skills.map(
-                (skill: {
-                  percent: number | string;
-                  name: string;
-                  delay: number;
-                }) => (
-                  <Skill
-                    name={skill.name}
-                    percent={skill.percent}
-                    delay={skill.delay}
-                  />
-                )
-              )
-            }
-          </div>
-        </div>
-        <div class="col-lg-6 mb-4">
-          <h2 class="text-center">我的爱好</h2>
-          <div class="skill-container glass-card">
-            {
-              hobbies.map(
-                (skill: {
-                  percent: number | string;
-                  name: string;
-                  delay: number;
-                }) => (
-                  <Skill
-                    name={skill.name}
-                    percent={skill.percent}
-                    delay={skill.delay}
-                  />
-                )
-              )
-            }
-          </div>
-        </div>
-        <div class="col-12">
-          <h2 class="text-center">完美的黄金回旋</h2>
-          <GoldenSpiral />
-        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+      <h2 class="home-section-title">我的爱好</h2>
+      <div class="skill-container glass-card">
+        {
+          hobbies.map((hobby) => (
+            <Skill
+              name={hobby.name}
+              percent={hobby.percent}
+              delay={hobby.delay}
+            />
+          ))
+        }
       </div>
-    </main>
-
-    <Footer />
-  </body>
-</html>
+    </div>
+    <div class="col-12">
+      <h2 class="home-section-title">完美的黄金回旋</h2>
+      <GoldenSpiral />
+    </div>
+  </div>
+</BaseLayout>

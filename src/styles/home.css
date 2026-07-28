@@ -1,0 +1,194 @@
+/*
+  Homepage-specific styles (glass cards, gradient title, CTA button)
+*/
+
+.home-title {
+  font-family: "BILLY ARGEL FONT", sans-serif;
+  background-image: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+}
+
+.btn-colorful {
+  display: inline-block;
+  background-color: #f76591;
+  background-image: linear-gradient(-180deg, #ffc16f, #f76591);
+  font-size: clamp(0.8rem, 8vw, 0.9rem);
+  font-weight: 600;
+  color: #fffc;
+  width: max-content;
+  outline: 0;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 10px 20px;
+  margin-top: 1rem;
+  text-align: center;
+  transform: scale(1);
+  transition: all 0.2s ease-in;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.btn-colorful:hover {
+  color: #fff;
+  filter: brightness(1.05);
+}
+
+.skill-container {
+  width: 100%;
+  padding: 10px 20px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 20px 10px rgba(255, 255, 255, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+}
+
+.glass-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    transparent,
+    rgba(255, 255, 255, 0.3)
+  );
+}
+
+.skill-container .skill-box {
+  width: 100%;
+  margin: 25px 0;
+}
+
+.home-section-title {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.recent-posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.recent-post {
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recent-post:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--box-shadow);
+}
+
+.recent-post a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.recent-post h3 {
+  margin: 0 0 0.25em;
+  font-size: 1.15rem;
+  color: rgb(var(--black));
+}
+
+.recent-post p {
+  margin: 0;
+  color: rgb(var(--gray));
+  font-size: 0.95rem;
+}
+
+.recent-post .meta {
+  margin-top: 0.35em;
+  font-size: 0.85rem;
+  color: rgb(var(--gray));
+}
+
+[data-bs-theme="dark"] .recent-post {
+  background: var(--main-bg-color);
+  border-color: var(--main-border-color);
+}
+
+[data-bs-theme="dark"] .glass-card {
+  background: rgba(50, 51, 53, 0.4);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Voice showcase — visible on mobile with scaled layout */
+.home-voice {
+  position: relative;
+  height: min(80vh, 640px);
+  margin-inline: -0.5rem;
+  overflow: hidden;
+}
+
+@media (max-width: 767.98px) {
+  .home-voice {
+    height: 420px;
+    margin-bottom: 1.5rem;
+  }
+
+  .home-voice :global(.wrap) {
+    transform: translateX(-50%) translateY(-50%) scale(0.72);
+  }
+
+  .home-voice :global(.grid::after),
+  .home-voice :global(.grid::before) {
+    filter: blur(48px);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-post {
+    transition: none;
+  }
+
+  .recent-post:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { SITE_TITLE } from "../../consts";
+import { getAllTags, getPostsByTag } from "../../lib/posts";
+import "../../styles/blog.css";
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  return [...tags.keys()].map((tag) => ({
+    params: { tag },
+  }));
+}
+
+const { tag } = Astro.params;
+const posts = await getPostsByTag(tag!);
+---
+
+<BaseLayout
+  title={`#${tag} | ${SITE_TITLE}`}
+  description={`标签「${tag}」下的文章。`}
+  noReferrer={true}
+>
+  <header class="blog-header">
+    <h1>#{tag}</h1>
+    <p>
+      {posts.length} 篇文章 · <a href="/tags/">全部标签</a> ·{" "}
+      <a href="/blog/">返回博客</a>
+    </p>
+  </header>
+
+  <section>
+    <ul class="blog-grid">
+      {
+        posts.map((post, index) => (
+          <li>
+            <PostCard post={post} featured={index === 0} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
