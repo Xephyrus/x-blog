@@ -18,7 +18,6 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 SRC = ROOT / "scripts" / "assets" / "wing-source.png"
 FAVICONS = PUBLIC / "favicons"
-FAVICON_IO = PUBLIC / "favicon_io"
 
 BLUE = "#008cfe"
 PAPER = "#f2f1ee"
@@ -76,12 +75,10 @@ def write_svg(path: Path, size: int = 64) -> None:
     )
 
 
-def write_manifest(path: Path, base: str, sizes: tuple[int, ...]) -> None:
+def write_manifest(path: Path, sizes: tuple[int, ...]) -> None:
     icons = [
         {
-            "src": f"{base}/android-icon-{size}x{size}.png"
-            if base == "/favicons"
-            else f"{base}/android-chrome-{size}x{size}.png",
+            "src": f"/favicons/android-icon-{size}x{size}.png",
             "sizes": f"{size}x{size}",
             "type": "image/png",
         }
@@ -125,7 +122,6 @@ def main() -> None:
     write_ico(FAVICONS / "favicon.ico", (16, 32, 48, 64, 128, 256))
     write_manifest(
         FAVICONS / "manifest.json",
-        "/favicons",
         (36, 48, 72, 96, 144, 192, 512),
     )
 
@@ -140,26 +136,12 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # favicon.io drop-in set.
-    write_png(FAVICON_IO / "favicon-16x16.png", 16)
-    write_png(FAVICON_IO / "favicon-32x32.png", 32)
-    write_png(FAVICON_IO / "android-chrome-192x192.png", 192)
-    write_png(FAVICON_IO / "android-chrome-512x512.png", 512)
-    write_png(FAVICON_IO / "apple-touch-icon.png", 180)
-    write_ico(FAVICON_IO / "favicon.ico", (16, 32, 48))
-    write_manifest(
-        FAVICON_IO / "site.webmanifest",
-        "/favicon_io",
-        (192, 512),
-    )
-
     # Root icons used directly by BaseHead.
     write_ico(PUBLIC / "favicon.ico", (16, 32, 48, 64, 128, 256))
     write_svg(PUBLIC / "favicon.svg")
 
     print(f"source: {SRC} {SOURCE.size}")
     print(f"wrote favicons -> {FAVICONS}")
-    print(f"wrote favicon_io -> {FAVICON_IO}")
     print(f"wrote root favicon.ico / favicon.svg")
 
 

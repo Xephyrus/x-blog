@@ -7,7 +7,7 @@ import { Image } from "astro:assets";
 import { SITE_AUTHOR } from "../consts";
 import "../styles/post.css";
 
-type Props = CollectionEntry<"blog">["data"];
+type Props = CollectionEntry<"blog">["data"] & { slug: string };
 
 const {
   title,
@@ -18,13 +18,50 @@ const {
   tags,
   author,
   category,
+  slug,
 } = Astro.props;
+
+const site = Astro.site ?? new URL("https://xephyrus.netlify.app");
+const postUrl = new URL(`/blog/${slug}/`, site).href;
+const publishedTime = pubDate.toISOString();
+const modifiedTime = (updatedDate ?? pubDate).toISOString();
+const imageUrl = heroImage
+  ? new URL(heroImage.src, site).href
+  : undefined;
+
+const article = {
+  "@type": "BlogPosting",
+  "@id": `${postUrl}#article`,
+  url: postUrl,
+  headline: title,
+  description,
+  datePublished: publishedTime,
+  dateModified: modifiedTime,
+  author: {
+    "@type": "Person",
+    name: author ?? SITE_AUTHOR,
+    url: new URL("/about/", site).href,
+  },
+  publisher: { "@id": new URL("/#person", site).href },
+  image: imageUrl,
+  inLanguage: "zh-CN",
+  articleSection: category,
+  keywords: tags?.join(", "),
+  mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+  isPartOf: { "@type": "Blog", "@id": new URL("/blog/#blog", site).href },
+};
 ---
 
 <BaseLayout
   title={title}
   description={description}
   image={heroImage}
+  type="article"
+  article={article}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  section={category}
+  tags={tags ?? []}
   noReferrer={true}
 >
   <div class="page-frame">

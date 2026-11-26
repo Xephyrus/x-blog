@@ -84,7 +84,6 @@
   z-index: -1;
   transition: all 0.5s linear;
   background: rgba(208, 228, 255, 0.3);
-  backdrop-filter: blur(10px);
 }
 
 .outline {
@@ -195,6 +194,12 @@
   stroke-dashoffset: 10;
   transition: all 0.3s linear;
 }
+
+/* 100 animated SVG strokes are the heaviest paint in the demo. Halving the
+   density keeps the radial look and removes the scroll hitch. */
+.circle-1 .lines path:nth-child(even) {
+  display: none;
+}
 .circle-2 {
   width: 123px;
   height: 123px;
@@ -301,9 +306,7 @@
   inset: 0;
   filter: blur(15px) brightness(1.5);
   transform: scaleY(0);
-  background: rgba(236, 237, 246, 0.7);
   box-shadow: inset 0 0 2px 0 white, 0 5px 10px -5px rgba(0, 0, 60, 0.25);
-  backdrop-filter: blur(5px);
   background: linear-gradient(
     to bottom,
     rgb(242 243 252 / 80%) 0%,
@@ -350,8 +353,7 @@
   opacity: 0;
 }
 .wrap:hover .voice-card:before {
-  backdrop-filter: blur(10px);
-  background: transparent;
+  background: rgba(208, 228, 255, 0.18);
 }
 .wrap:hover .outline::before {
   animation-play-state: running;

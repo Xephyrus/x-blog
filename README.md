@@ -28,7 +28,8 @@
 - 原生滚动条全站隐藏，页面内容从标尺下方经过
 - 全站文字最小 12px，独立链接点击区域 ≥24×24px
 - 404 页面、代码块复制、Voice 与黄金回旋展示
-- favicon 全套由 `交错之翼.png` 生成，包含 favicons / favicon_io 两套
+- favicon 全套由 `交错之翼.png` 生成，统一放在 `public/favicons/`
+- GEO / AI 检索支持：`llms.txt`、`llms-full.txt`、JSON-LD 结构化数据、AI 爬虫 robots 规则
 
 ## 本地开发
 
@@ -70,7 +71,6 @@ docs/
   effects.md            # 两个效果的 API、DOM 契约与复用说明
 public/
   favicons/             # 浏览器 / Apple / Android / Windows 图标与 manifest
-  favicon_io/           # favicon.io 兼容的一整套图标
   fonts/                # 自托管字体与 OFL 许可证
 ```
 
@@ -106,8 +106,29 @@ python scripts/make_favicons.py
 脚本会从 `scripts/assets/wing-source.png` 生成：
 
 - `public/favicons/`：16–512 PNG、Apple、Android、MS、`favicon.ico`、manifest、browserconfig
-- `public/favicon_io/`：favicon.io 兼容套装
 - `public/favicon.ico`、`public/favicon.svg`
+
+## 性能
+
+- 首屏卡片只写 `transform / opacity / z-index`，离屏自动暂停；Canvas DPR 上限 1.5
+- 顶栏毛玻璃使用 4px blur；尺子保持 9px blur，并用 `contain: paint` 隔离实时模糊
+- 尺子章节高亮缓存文档位置，滚动时不再逐帧读取布局
+- Voice 保留 50 条放射线，移除卡片/底栏的实时 backdrop blur，避免进入该区域时掉帧
+- 章节锚点使用父级 `.section` 的静态位置，配合 `scroll-margin-top: 48px`，从下往上跳转也准确
+
+## GEO / AI 检索
+
+站点为生成式引擎（ChatGPT / Claude / Perplexity / Google AI Overviews 等）提供：
+
+- `/llms.txt`：站点说明、页面索引、全部文章标题 / 链接 / 摘要
+- `/llms-full.txt`：全部文章的 Markdown 正文，便于答案引擎引用
+- JSON-LD：`Person`、`WebSite`、`Blog`、`BlogPosting`、`BreadcrumbList`
+- `robots.txt`：显式允许主流 AI 爬虫，并声明 Sitemap
+- 文章页 `og:type=article`、发布时间、更新时间、作者、分类与标签
+- RSS / Sitemap / canonical 保持完整
+
+`llms.txt` 与 `llms-full.txt` 由 `src/pages/*.ts` 在构建时根据文章集合自动生成，
+新增文章后无需手工维护。
 
 ## 设计文档
 

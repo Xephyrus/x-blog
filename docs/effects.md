@@ -190,7 +190,10 @@ ruler.destroy();
 - **Sections:** `[data-ruler-section]` elements are collected automatically;
   their `id` and `data-ruler-label` become dock links. Add
   `data-ruler-section="latest" data-ruler-label="LATEST"` to a section header.
-  Dock links are at least 24px tall for touch-target compliance.
+  Dock links are at least 24px tall for touch-target compliance. Jumps target
+  the parent section's layout offset (a sticky header's live rect is wrong when
+  jumping upwards) and `.section-head` has `scroll-margin-top: 48px` for native
+  `#hash` navigation.
 - **Visibility:** hidden below `hideBelow` (default 768px), on coarse pointers,
   and when the document is shorter than `1.2 × viewport`. Native scrollbars are
   hidden everywhere.
@@ -206,7 +209,8 @@ The rail is 60px wide with a 55% paper background, a 9px backdrop blur and the
 nine-stop `mask-image: linear-gradient(to left, …)` — no left border. The mask
 keeps the left side nearly transparent and the right side frosted. The rail
 overlays the page edge (no reserved body gutter), so cards and content pass
-underneath and get blurred. The always-on progress line is 1px `--accent`
+underneath and get blurred. `.ruler` uses `contain: paint` so the live blur is
+isolated from the scrolling page. The always-on progress line is 1px `--accent`
 with a 6px glow, and its 12px percentage uses `--accent-ink`. A separate 3px
 `--ink` line (`top: -1.5px`, so it is vertically centred on the cursor) tracks
 the crosshair while hovering and fades out when the pointer leaves. All of its

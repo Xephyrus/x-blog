@@ -11,6 +11,14 @@ interface Props {
   title: string;
   description: string;
   image?: ImageMetadata;
+  /** Open Graph type */
+  type?: "website" | "article";
+  /** JSON-LD BlogPosting payload */
+  article?: Record<string, unknown>;
+  publishedTime?: string;
+  modifiedTime?: string;
+  section?: string;
+  tags?: string[];
   /** Extra classes on <main> */
   mainClass?: string;
   /** Whether to add no-referrer meta (for third-party images in posts) */
@@ -21,6 +29,12 @@ const {
   title,
   description,
   image,
+  type,
+  article,
+  publishedTime,
+  modifiedTime,
+  section,
+  tags,
   mainClass = "",
   noReferrer = false,
 } = Astro.props;
@@ -39,7 +53,17 @@ const {
         root.classList.add("js");
       })();
     </script>
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      article={article}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      section={section}
+      tags={tags}
+    />
     {noReferrer && <meta name="referrer" content="no-referrer" />}
     <slot name="head" />
   </head>

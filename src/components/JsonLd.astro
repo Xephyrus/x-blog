@@ -1,0 +1,90 @@
+---
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+
+interface Props {
+  article?: Record<string, unknown>;
+}
+
+const { article } = Astro.props;
+const site = Astro.site ?? new URL("https://xephyrus.netlify.app");
+const personId = new URL("/#person", site).href;
+const websiteId = new URL("/#website", site).href;
+const blogId = new URL("/blog/#blog", site).href;
+
+const person = {
+  "@type": "Person",
+  "@id": personId,
+  name: SITE_AUTHOR,
+  url: new URL("/about/", site).href,
+  description:
+    "前端开发者，记录前端技术、工程实践与日常思考，持续深耕全栈与云原生。",
+  jobTitle: "前端开发者",
+  knowsAbout: ["前端开发", "TypeScript", "Astro", "工程实践", "云原生"],
+  sameAs: [
+    "https://github.com/Xephyrus",
+    "https://x.com/maoshen63787226",
+    "https://www.facebook.com/profile.php?id=100082298897739",
+    "https://www.reddit.com/user/IdealTimely4730/",
+  ],
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: site.href,
+  name: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  inLanguage: "zh-CN",
+  publisher: { "@id": personId },
+  mainEntity: { "@id": blogId },
+};
+
+const blog = {
+  "@type": "Blog",
+  "@id": blogId,
+  url: new URL("/blog/", site).href,
+  name: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  inLanguage: "zh-CN",
+  author: { "@id": personId },
+  publisher: { "@id": personId },
+  isPartOf: { "@id": websiteId },
+};
+
+const graph: Record<string, unknown>[] = [person, website, blog];
+
+if (article) {
+  graph.push(article);
+  graph.push({
+    "@type": "BreadcrumbList",
+    "@id": `${String(article.url)}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "首页",
+        item: site.href,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "博客",
+        item: new URL("/blog/", site).href,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: String(article.headline ?? ""),
+        item: String(article.url),
+      },
+    ],
+  });
+}
+
+const payload = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": graph,
+});
+---
+
+<script type="application/ld+json" set:html={payload} />

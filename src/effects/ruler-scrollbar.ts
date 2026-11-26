@@ -69,6 +69,8 @@ export function mountRulerScrollbar(
   let scrollFrame = 0;
   let measureFrame = 0;
   let lastPct = -1;
+  let lastActiveId = "";
+  let sectionTops: { id: string; top: number }[] = [];
 
   const rows: HTMLElement[] = [];
   const digitColumns: HTMLElement[] = [];
@@ -128,6 +130,17 @@ export function mountRulerScrollbar(
   type SectionEntry = { id: string; label: string; element: HTMLElement };
   const entries: SectionEntry[] = [];
 
+  /**
+   * Sticky headers report their current stuck position from
+   * getBoundingClientRect(), which is not their document location. Anchor to
+   * the non-sticky parent section instead so dock jumps work in both
+   * directions.
+   */
+  function anchorTop(element: HTMLElement) {
+    const anchor = element.parentElement ?? element;
+    return anchor.getBoundingClientRect().top + window.scrollY;
+  }
+
   const configured =
     options.sections && options.sections !== "auto"
       ? options.sections
@@ -154,7 +167,7 @@ export function mountRulerScrollbar(
     }
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      const top = element.getBoundingClientRect().top + window.scrollY;
+      const top = anchorTop(element);
       jumpTo(top - 48, true);
       history.replaceState(null, "", `#${item.id}`);
     });
@@ -198,6 +211,7 @@ export function mountRulerScrollbar(
     for (const [index, row] of rows.entries()) {
       row.style.top = `${(index / 100) * docHeight}px`;
     }
+    measureSections();
 
     const nextEnabled = isEnabled();
     if (nextEnabled !== enabled) {
@@ -301,13 +315,22 @@ export function mountRulerScrollbar(
     });
   }
 
+  function measureSections() {
+    sectionTops = entries.map((entry) => ({
+      id: entry.id,
+      top: anchorTop(entry.element),
+    }));
+  }
+
   function updateActiveSection() {
-    if (!entries.length) return;
+    if (!sectionTops.length) return;
     let activeId = "";
-    for (const entry of entries) {
-      const top = entry.element.getBoundingClientRect().top + window.scrollY;
-      if (top <= window.scrollY + 96) activeId = entry.id;
+    const y = window.scrollY + 96;
+    for (const section of sectionTops) {
+      if (section.top <= y) activeId = section.id;
     }
+    if (activeId === lastActiveId) return;
+    lastActiveId = activeId;
     for (const [id, link] of sectionLinks) {
       link.setAttribute("aria-current", id === activeId ? "true" : "false");
     }

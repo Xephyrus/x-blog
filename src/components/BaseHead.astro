@@ -7,7 +7,8 @@ import "../styles/base.css";
 import "../styles/chrome.css";
 import "../styles/effects.css";
 import "../styles/cards.css";
-import { SITE_TITLE } from "../consts";
+import { SITE_AUTHOR, SITE_TITLE } from "../consts";
+import JsonLd from "./JsonLd.astro";
 import FallbackImage from "../assets/blog-placeholder-1.jpg";
 import type { ImageMetadata } from "astro";
 
@@ -15,11 +16,27 @@ interface Props {
   title: string;
   description: string;
   image?: ImageMetadata;
+  type?: "website" | "article";
+  article?: Record<string, unknown>;
+  publishedTime?: string;
+  modifiedTime?: string;
+  section?: string;
+  tags?: string[];
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const {
+  title,
+  description,
+  image = FallbackImage,
+  type = "website",
+  article,
+  publishedTime,
+  modifiedTime,
+  section,
+  tags = [],
+} = Astro.props;
 const ogImage = new URL(image.src, Astro.url);
 ---
 
@@ -61,25 +78,56 @@ const ogImage = new URL(image.src, Astro.url);
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
+<meta
+  name="robots"
+  content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+/>
+<meta name="author" content={SITE_AUTHOR} />
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={title} />
 <meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:locale" content="zh_CN" />
+{
+  type === "article" && (
+    <>
+      {publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )}
+      {modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+      )}
+      <meta property="article:author" content={SITE_AUTHOR} />
+      {section && <meta property="article:section" content={section} />}
+      {tags.map((tag) => (
+        <meta property="article:tag" content={tag} />
+      ))}
+    </>
+  )
+}
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={ogImage} />
+<meta property="twitter:image:alt" content={title} />
 
-<!-- Theme -->
-<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+<!-- LLM / answer-engine index -->
+<link
+  rel="alternate"
+  type="text/plain"
+  title="LLMs.txt"
+  href="/llms.txt"
+/>
 
 <!-- Manifest -->
 <link
@@ -155,6 +203,8 @@ const ogImage = new URL(image.src, Astro.url);
 <meta name="msapplication-TileColor" content="#f2f1ee" />
 <meta name="msapplication-config" content="/favicons/browserconfig.xml" />
 <meta name="msapplication-TileImage" content="/favicons/ms-icon-144x144.png" />
+
+<JsonLd article={article} />
 
 <script type="speculationrules">
   { "prefetch": [{ "source": "document", "eagerness": "moderate" }] }

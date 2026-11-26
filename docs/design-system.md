@@ -40,8 +40,7 @@ Defined in [`src/styles/tokens.css`](../src/styles/tokens.css).
 | `--scanline` | `rgba(16,16,20,.03)` | `rgba(255,255,255,.024)` |
 
 Layout tokens: `--nav-h: 48px`, `--rail-w: 60px`, `--frame: 1280px`,
-`--gutter: clamp(20px, 4vw, 40px)`, `--section-pad: clamp(3.5rem, 7vw, 7rem)`,
-`--backdrop-blur: 8px`.
+`--gutter: clamp(20px, 4vw, 40px)`, `--section-pad: clamp(3.5rem, 7vw, 7rem)`.
 
 **Contrast rule:** use `--muted` for readable secondary text, `--accent-ink` for
 links, and `--faint` only for decorative micro-labels.
@@ -72,7 +71,8 @@ Type scale: display `clamp(2.5rem, 6vw, 4.75rem)`, hero H1
 ## Layout
 
 - Sticky 48px header with a 1px bottom rule, 74% paper background and
-  `backdrop-filter: blur(var(--backdrop-blur, 8px))`.
+  `backdrop-filter: blur(4px)`; the smaller radius avoids scroll jank while
+  keeping the frosted look.
 - `.page-frame` centers at 1280px with 1px side rules.
 - `.section` + `.section-head` create sticky numbered chapter bars at
   `top: 48px`.

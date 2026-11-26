@@ -10,8 +10,10 @@
   border-bottom: 1px solid var(--line);
   background: var(--bg);
   background: color-mix(in srgb, var(--bg) 74%, transparent);
-  -webkit-backdrop-filter: blur(var(--backdrop-blur, 8px));
-  backdrop-filter: blur(var(--backdrop-blur, 8px));
+  /* 4px keeps the glass readable while avoiding full-page re-blur jank when
+     the hero field and ruler are both moving. */
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 .site-header__inner {
@@ -338,6 +340,8 @@
   border-bottom: 1px solid var(--line);
   background: var(--bg);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
+  /* Native #hash jumps should leave room for the sticky top nav. */
+  scroll-margin-top: var(--nav-h);
 }
 
 .section-head__inner {

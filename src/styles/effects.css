@@ -326,6 +326,9 @@ html.ruler-enabled .ruler-layer {
   width: var(--rail-w);
   height: 100%;
   overflow: hidden;
+  /* Isolate the live backdrop blur; without this Chromium re-blurs the rail
+     together with the scrolling page and drops frames. */
+  contain: paint;
   cursor: crosshair;
   pointer-events: auto;
   touch-action: none;
@@ -344,6 +347,8 @@ html.ruler-enabled .ruler-layer {
   background-color: color-mix(in srgb, var(--bg, #f2f1ee) 55%, transparent);
   -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
+  will-change: backdrop-filter;
+  transform: translateZ(0);
   -webkit-mask-image: linear-gradient(
     to left,
     black 40%,
