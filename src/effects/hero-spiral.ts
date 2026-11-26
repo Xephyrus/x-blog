@@ -330,7 +330,6 @@ export function mountHeroSpiral(
     const burst = 1 + 2.6 * Math.exp(-elapsed / 1.1);
     const scrollDelta = clamp(window.scrollY - lastScrollY, -260, 260);
     lastScrollY = window.scrollY;
-    spin += (dt * opts.spinDegPerMin * Math.PI) / 180 / 60;
 
     // Initialise positions for first-frame hover detection.
     for (const card of cards) {
@@ -367,12 +366,18 @@ export function mountHeroSpiral(
       }
     }
 
+    // While a card is hovered the entire field freezes; the hovered card is
+    // the only one that changes (scale up). Everything resumes on release.
+    const frozen = hoverTarget !== null;
+    if (!frozen) {
+      spin += (dt * opts.spinDegPerMin * Math.PI) / 180 / 60;
+    }
+
     for (const card of cards) {
       if (!card.visible) continue;
 
       const hoverNow = card === hoverTarget;
       if (hoverNow && !card.hovered) {
-        // Pin the card at its current visual position so it visibly stops.
         card.hovered = true;
         card.pinned = true;
         card.pinX = card.renderX;
@@ -384,10 +389,12 @@ export function mountHeroSpiral(
       const targetScale = card.hovered ? 1.2 : 1;
       card.scale += (targetScale - card.scale) * 0.14;
 
-      if (card.hovered) {
-        // Fully stopped: no conveyor, no scroll scrub, frozen screen position.
-        card.renderX = card.pinX;
-        card.renderY = card.pinY;
+      if (frozen) {
+        if (hoverNow) {
+          card.renderX = card.pinX;
+          card.renderY = card.pinY;
+        }
+        // Non-hovered cards keep their current render position untouched.
       } else {
         card.u +=
           dt * (opts.journeysPerMin / 60) * burst +
@@ -427,7 +434,7 @@ export function mountHeroSpiral(
       }
     }
 
-    if (now - lastUnderlay >= 50) {
+    if (!frozen && now - lastUnderlay >= 50) {
       lastUnderlay = now;
       drawUnderlay();
     }
