@@ -485,9 +485,10 @@ html.ruler-enabled .ruler-layer {
    rail; it disappears as soon as the cursor leaves. */
 .ruler__cursor {
   position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 1px;
+  right: 0;
+  top: -1.5px;
+  width: var(--rail-w);
+  height: 3px;
   background: var(--ink);
   opacity: 0;
   pointer-events: none;
