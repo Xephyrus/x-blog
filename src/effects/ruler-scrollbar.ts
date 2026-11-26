@@ -44,7 +44,6 @@ export function mountRulerScrollbar(
   const marker = root.querySelector<HTMLElement>("[data-ruler-marker]")!;
   const pctEl = root.querySelector<HTMLElement>("[data-ruler-pct]")!;
   const cursorEl = root.querySelector<HTMLElement>("[data-ruler-cursor]")!;
-  const endEl = root.querySelector<HTMLElement>("[data-ruler-end]");
   const dock = root.querySelector<HTMLElement>("[data-section-dock]");
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -229,7 +228,13 @@ export function mountRulerScrollbar(
   function idleTransform(animate = false) {
     track.style.transition =
       animate && !reduceMotion.matches ? transition : "none";
-    track.style.transform = `translate3d(0, ${edgePadding - window.scrollY}px, 0)`;
+    // As the page approaches the bottom, slide the local ruler up just enough
+    // that its real 100% row reaches the progress-line endpoint (892px).
+    const maxScroll = Math.max(0, docHeight - viewportHeight);
+    const remaining = Math.max(0, maxScroll - window.scrollY);
+    const bottomShift =
+      68 * (1 - clamp(remaining / 120, 0, 1));
+    track.style.transform = `translate3d(0, ${edgePadding - window.scrollY - bottomShift}px, 0)`;
   }
 
   function applyOverview() {
@@ -245,14 +250,12 @@ export function mountRulerScrollbar(
 
     marker.style.opacity = "1";
     windowEl.style.opacity = "1";
-    if (endEl) endEl.style.opacity = "0";
     updateScroll();
   }
 
   function leaveOverview() {
     overview = false;
     windowEl.style.opacity = "0";
-    if (endEl) endEl.style.opacity = "";
     idleTransform(true);
     rows.forEach((row) => {
       row.style.transition = reduceMotion.matches ? "none" : transition;
@@ -318,6 +321,8 @@ export function mountRulerScrollbar(
     rail?.setAttribute("aria-valuenow", String(percent));
     rail?.setAttribute("aria-valuetext", `${percent}%`);
     setPercent(percent);
+    // The 0% state has no progress line; it appears as soon as scrolling starts.
+    marker.style.opacity = ratio > 0.0005 ? "1" : "0";
 
     // The blue position line is always visible; it maps the page progress to
     // the full rail height (independent of the local tick window).
