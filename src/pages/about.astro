@@ -107,6 +107,7 @@ import { SITE_AUTHOR } from "../consts";
     display: inline-flex;
     align-items: center;
     height: 30px;
+    margin: 0;
     padding: 0 0.6rem;
     border: 1px solid var(--line);
     font-family: var(--font-mono);
@@ -115,6 +116,11 @@ import { SITE_AUTHOR } from "../consts";
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+
+  /* `.prose li + li` adds a top margin to every chip after the first. */
+  .prose .skills-list li {
+    margin: 0;
   }
 
   .signature {
