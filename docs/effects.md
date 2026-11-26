@@ -23,10 +23,10 @@ markup that matches the contract below.
 <section data-hero-spiral>
   <canvas data-spiral-underlay aria-hidden="true"></canvas>
   <div class="hero__cards" aria-hidden="true">
-    <div class="spiral-card" data-spiral-card>…image…</div>
-    <div class="spiral-card spiral-card--tile" data-spiral-card>CSS</div>
+    <div class="spiral-card spiral-card--tile" data-spiral-card data-tone="tech">
+      TypeScript
+    </div>
   </div>
-  <div class="hero__blur" aria-hidden="true"></div>
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="hero__content"><!-- wordmark, h1, CTAs --></div>
 </section>
@@ -35,8 +35,7 @@ markup that matches the contract below.
 - `[data-hero-spiral]` must be `position: relative` and have a real height
   (`min-height: calc(100svh - 48px)` on this site).
 - Every card needs `position:absolute; top:0; left:0; width/height` set by CSS.
-  The module writes only `transform`, `opacity`, `filter`, `z-index` and
-  `display`.
+  The module writes only `transform`, `opacity`, `z-index` and `display`.
 - Cards are decorative. Do not put focusable controls inside them; the example
   uses `aria-hidden="true"` on the cards wrapper.
 - The scrim layer sits above cards and below content. `.hero__blur` is kept as
@@ -114,16 +113,13 @@ spiral.destroy();
 
 - 18 DOM cards + one canvas is the intended budget. The module reads layout only
   in `layout()`/resize, never inside the rAF loop.
-- All text in the effect is at least 12px; the ruler labels and percentage use
-  the 12px floor explicitly.
-- Idle drift renders at 20fps; while the page is scrolling it temporarily runs
-  at display rate so the scroll scrub feels direct. The underlay redraws at
-  roughly 12fps and uses cached `Path2D` geometry, which is invisible at its
-  sub-degree-per-second rotation speed.
-- Keep card images small (240×240 WebP here). `loading="eager"` is fine for 8
-  hero covers; avoid 30+ large images.
+- Cards are text tiles (Inter/system, 12–14px) with brand-coloured backgrounds;
+  there are no hero images to decode. Mobile cards are 68–82px so longer labels
+  (`TypeScript`, `JavaScript`) fit without clipping.
+- Cards update at display rate (a `1/90s` guard prevents duplicate frames); the
+  underlay redraws every ~50ms with cached `Path2D` geometry.
 - Do not apply CSS transitions to the card's `transform`; the loop updates it
-  every frame.
+  every frame. Keep all tile text at or above the site's 12px floor.
 
 ### Reduced motion / no JS
 
@@ -150,14 +146,16 @@ does not start rAF. Without JS, cards stay at `opacity: 0`; the rest of the hero
     <div class="ruler__marker" data-ruler-marker aria-hidden="true">
       <span class="ruler__pct" data-ruler-pct></span>
     </div>
+    <div class="ruler__cursor" data-ruler-cursor aria-hidden="true"></div>
   </div>
   <nav class="section-dock" data-section-dock aria-label="页面章节"></nav>
 </div>
 ```
 
 The module generates all 101 ticks, labels, odometer digits and dock links.
-`ruler-layer` is hidden until `html.ruler-enabled` is added by the module. Keep
-the native scrollbar visible by default for no-JS users.
+`ruler-layer` is hidden until `html.ruler-enabled` is added by the module. The
+native scrollbar is hidden globally in `base.css`; the rail is the scroll
+affordance wherever it is enabled.
 
 ### API
 
@@ -180,7 +178,9 @@ ruler.destroy();
 
 - **Idle:** document-space ruler at `docHeight / 100` pixels per percent. The
   track translates with `scrollY`; only a ~12% window is visible. The blue
-  progress line and its percentage are always visible, even at rest.
+  progress line is hidden at 0% and appears as soon as scrolling starts. Near
+  the bottom the track shifts by up to 68px over the last 120px so the real
+  100% row aligns with the progress endpoint (y = viewport height − 8px).
 - **Hover / focus:** full 0–100% overview inside the viewport, viewport band,
   and a black horizontal **cursor line** that follows the crosshair until the
   pointer leaves the rail. The blue line stays at the current page percentage.
@@ -190,9 +190,10 @@ ruler.destroy();
 - **Sections:** `[data-ruler-section]` elements are collected automatically;
   their `id` and `data-ruler-label` become dock links. Add
   `data-ruler-section="latest" data-ruler-label="LATEST"` to a section header.
+  Dock links are at least 24px tall for touch-target compliance.
 - **Visibility:** hidden below `hideBelow` (default 768px), on coarse pointers,
-  and when the document is shorter than `1.2 × viewport`. The native scrollbar
-  is hidden everywhere, so the ruler is the only scroll affordance.
+  and when the document is shorter than `1.2 × viewport`. Native scrollbars are
+  hidden everywhere.
 - **Resize:** `ResizeObserver` + `window.resize` re-measure after fonts/images
   load.
 
@@ -216,9 +217,10 @@ text respects the site's 12px minimum.
 - The rail itself is the slider (`role="scrollbar"`), not the thumb; it has a
   visible focus ring and live `aria-valuenow`/`aria-valuetext`.
 - Dock entries are real `<a href="#section">` links, so screen readers and
-  middle-click work even before JS enhances the jump.
-- Hidden native scrollbar only occurs after the module adds
-  `html.ruler-enabled`; `scrollbar-gutter: stable` prevents layout shift.
+  middle-click work even before JS enhances the jump. Their hit areas are at
+  least 24×24px.
+- The native scrollbar is hidden globally in `base.css`; `scrollbar-gutter:
+  stable` avoids layout shift when the ruler activates.
 
 ### Reduced motion
 

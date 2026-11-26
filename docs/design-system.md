@@ -13,10 +13,10 @@ utility framework.
    position line. Everything else is ink, paper, or a hairline.
 3. **Instrument panel.** Sections are numbered `01 / 02 / 03`, micro-labels are
    mono uppercase, and corner ticks / ruler ticks suggest a technical drawing.
-4. **Motion is slow.** The hero spiral drifts; everything else is 220–500ms and
-   only animates opacity/transform/clip-path.
-5. **No glass.** The old glassmorphism cards are gone. The only soft edges are
-   the hero's rounded image cards and the Voice specimen.
+4. **Motion is deliberate.** The hero field rotates and conveys slowly; every
+   other transition is 220–500ms and only animates opacity/transform/clip-path.
+5. **Glass is chrome-only.** The sticky header and the ruler rail are frosted;
+   content surfaces stay paper-flat.
 
 ## Tokens
 
@@ -29,8 +29,8 @@ Defined in [`src/styles/tokens.css`](../src/styles/tokens.css).
 | `--bg-sunken` | `#e9e8e4` | `#060607` |
 | `--ink` | `#101014` | `#f2f1ee` |
 | `--ink-strong` | `#000` | `#fff` |
-| `--muted` | `rgba(16,16,20,.62)` | `rgba(242,241,238,.60)` |
-| `--faint` | `rgba(16,16,20,.42)` | `rgba(242,241,238,.38)` |
+| `--muted` | `rgba(16,16,20,.64)` | `rgba(242,241,238,.62)` |
+| `--faint` | `rgba(16,16,20,.60)` | `rgba(242,241,238,.56)` |
 | `--line` | `rgba(16,16,20,.16)` | `rgba(242,241,238,.15)` |
 | `--line-strong` | `rgba(16,16,20,.40)` | `rgba(242,241,238,.40)` |
 | `--accent` | `#2d81ff` | `#2d81ff` |
@@ -40,7 +40,8 @@ Defined in [`src/styles/tokens.css`](../src/styles/tokens.css).
 | `--scanline` | `rgba(16,16,20,.03)` | `rgba(255,255,255,.024)` |
 
 Layout tokens: `--nav-h: 48px`, `--rail-w: 60px`, `--frame: 1280px`,
-`--gutter: clamp(20px, 4vw, 40px)`, `--section-pad: clamp(3.5rem, 7vw, 7rem)`.
+`--gutter: clamp(20px, 4vw, 40px)`, `--section-pad: clamp(3.5rem, 7vw, 7rem)`,
+`--backdrop-blur: 8px`.
 
 **Contrast rule:** use `--muted` for readable secondary text, `--accent-ink` for
 links, and `--faint` only for decorative micro-labels.
@@ -49,17 +50,21 @@ links, and `--faint` only for decorative micro-labels.
 
 | Role | Family | Notes |
 |---|---|---|
-| Wordmark / display | Archivo (static subsets) | Wordmark 750/125%, Display 620/118% |
+| Wordmark | `PingFang SC` → system UI | 700, `-0.02em`, `16cqw` (`14.5cqw` ≤900px) |
+| Display | Archivo Display (static subset) | 620/118% |
 | Body | Inter Variable | 16px base, 1.65 line-height |
 | HUD / buttons / ruler | Geist Mono | **12px minimum**, uppercase, `letter-spacing: .04–.12em` |
 | Accent phrase | Instrument Serif Italic | used sparingly |
 | Chinese | system CJK stack | `PingFang SC`, `Microsoft YaHei`, `Noto Sans SC` |
 
+The wordmark is deliberately plain text: `XEPHYRUS` is rendered as eight
+characters, no image and no SVG glyph. It prefers PingFang SC and falls back to
+`-apple-system`, Segoe UI, Microsoft YaHei, Noto Sans SC, then `system-ui`.
+
 Fonts are self-hosted in `public/fonts/` as small Latin subsets (SIL OFL):
-Archivo Wordmark (750/125%), Archivo Display (620/118%), Inter, Geist Mono and
-Instrument Serif Italic. Wordmark, Display and Inter are preloaded in
-`BaseHead.astro`. Chinese text deliberately uses system fonts for payload and
-rendering reasons.
+Archivo Display (620/118%), Inter, Geist Mono and Instrument Serif Italic.
+Display and Inter are preloaded in `BaseHead.astro`. Chinese text deliberately
+uses system fonts for payload and rendering reasons.
 
 Type scale: display `clamp(2.5rem, 6vw, 4.75rem)`, hero H1
 `clamp(1.9rem, 3.1vw, 2.35rem)`, body `1rem`, lede `1.0625rem`.
@@ -67,16 +72,23 @@ Type scale: display `clamp(2.5rem, 6vw, 4.75rem)`, hero H1
 ## Layout
 
 - Sticky 48px header with a 1px bottom rule, 74% paper background and
-  `backdrop-filter: blur(var(--backdrop-blur, 8px))` for real frosted glass.
+  `backdrop-filter: blur(var(--backdrop-blur, 8px))`.
 - `.page-frame` centers at 1280px with 1px side rules.
 - `.section` + `.section-head` create sticky numbered chapter bars at
   `top: 48px`.
 - `.section__body` uses `--section-pad` vertical rhythm.
 - Hairline grids use `gap: 1px; background: var(--line)`.
-- `.corner` / `.tick` add 9–11px construction marks.
+- `.corner` / `.tick` add 9–11px construction marks (decorative, not text).
 - Buttons are square, 48px high, 12px mono uppercase.
-- Cards use 1px frames and square image corners; only hero cards use
+- Standalone links (hero meta, footer lists, section dock, text links) have a
+  minimum 24×24px hit area.
+- Cards use 1px frames and square image corners; hero tiles use
   `--radius-card: 18px`.
+
+The ruler rail is fixed over the page edge without a body gutter. Its backdrop
+is 55% paper + 9px blur + a nine-stop left-fading mask, so the left side is
+nearly transparent and the right side is frosted. Content is meant to pass
+underneath it.
 
 Classes live in [`base.css`](../src/styles/base.css),
 [`chrome.css`](../src/styles/chrome.css),
@@ -88,11 +100,13 @@ Classes live in [`base.css`](../src/styles/base.css),
 ## Components
 
 - `BaseLayout` — head, theme bootstrap, header, footer, ruler, reveal.
-- `Header` — sticky nav + `<dialog>` mobile menu + 3-state theme.
+- `BrandMark` — 24px wing image with responsive `srcset`; used in header, menu
+  and footer.
+- `Header` — sticky nav + `<dialog>` mobile menu + light/dark toggle.
 - `Footer` — 5-column hairline grid.
 - `SectionHeader` — sticky `01 / LATEST` bar; emits `data-ruler-section`.
-- `HeroSpiral` / `HeroWordmark` — first-screen effect.
-- `RulerScrollbar` — desktop ruler rail and section dock.
+- `HeroSpiral` / `HeroWordmark` — tech-stack card field + plain-text wordmark.
+- `RulerScrollbar` — desktop ruler rail, progress line, cursor line, section dock.
 - `PostCard`, `TagList`, `FormattedDate`.
 - `Voice`, `GoldenSpiral` — retained interaction specimens.
 
@@ -106,27 +120,36 @@ mobile menu toggle between the two. CSS only reads `:root[data-theme="dark"]`.
 
 - Duration: `120ms` fast, `220ms` normal, `500ms` reveal, `900ms` wordmark.
 - Easing: `--ease-out-expo` for entrances, `--ease-hud` for ruler.
-- Hero: 18 cards dealt across 6 spiral arms, −140°/min global spin, 2.2
-  journeys/min conveyor along the arms, 0.35 journey / 1000px scroll scrub, 2s
-  intro wave.
+- Hero: 18 tech-stack tiles over 6 spiral arms. `rMax 0.9`, card birth `0.46`,
+  underlay `guideBirth 0.08`, `-140°/min` spin, `2.2` journeys/min conveyor,
+  `0.35` journey / 1000px scroll scrub, 2s intro wave.
+- Hovering a tile freezes the whole field, pins the tile and scales it to 120%;
+  releasing resumes the field.
+- Tiles use the Inter/system stack at 12–14px; mobile cards are 68–82px so long
+  labels such as `TypeScript` do not clip.
 - `prefers-reduced-motion: reduce` disables the hero loop, reveal transitions,
-  wordmark animation, ruler odometer, and dock letter motion.
+  wordmark animation, ruler odometer and dock letter motion.
 
 ## Accessibility
 
 - Skip link to `#main-content`.
 - Visible 2px focus ring on all interactive elements.
-- Theme button has an updated `aria-label`/`title`.
+- Light/dark button updates its `aria-label`/`title`.
 - Mobile menu uses native `<dialog>` and Escape handling.
+- Native scrollbars are hidden globally; the custom ruler is the scroll
+  affordance at ≥768px with a fine pointer. On shorter/coarse-pointer screens
+  the page still scrolls by touch/wheel.
 - Ruler is a `role="scrollbar"` with `aria-valuenow`/`aria-valuetext`, arrow,
-  PageUp/PageDown, Home/End support.
-- Hero cards are decorative (`aria-hidden`); the wordmark has an accessible
-  `role="img"` label and the page has a real `<h1>`.
-- All essential text meets WCAG AA contrast.
+  PageUp/PageDown, Home/End support. The 0% progress line is hidden; the real
+  100% row is aligned at the bottom.
+- Hero tiles are decorative (`aria-hidden`); the page has a real `<h1>`.
+- All essential text meets WCAG AA contrast and the 12px minimum.
 
 ## Source of the visual language
 
 Inspected from [getartcraft.com](https://getartcraft.com/) in November 2026:
-tokens, computed type, DOM structure, hero spiral parameters and ruler
+tokens, computed type, DOM structure, hero spiral parameters, ruler glass and
 interaction were measured in Chrome. No ArtCraft brand assets or copy are used.
-
+The Voice/audio specimen is adapted from
+[uiverse.io/marcelodolza/white-cheetah-77](https://uiverse.io/marcelodolza/white-cheetah-77)
+(MIT).
