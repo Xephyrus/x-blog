@@ -97,16 +97,18 @@ export function mountHeroSpiral(
     arms: options.arms ?? 6,
     mobileArms: options.mobileArms ?? 3,
     turns: options.turns ?? 1.05,
-    rMax: options.rMax ?? 0.68,
-    birth: options.birth ?? 0.08,
+    rMax: options.rMax ?? 0.88,
+    // Cards stay in the outer annulus, clear of the wordmark; the underlay
+    // still draws its construction lines from the centre.
+    birth: options.birth ?? 0.55,
     spinDegPerMin: options.spinDegPerMin ?? -50,
     journeysPerMin: options.journeysPerMin ?? 0.57,
     scrubPer1000: options.scrubPer1000 ?? 0.2,
     wobblePx: options.wobblePx ?? 6,
     wobbleHz: options.wobbleHz ?? 0.25,
-    introDuration: options.introDuration ?? 1.8,
+    introDuration: options.introDuration ?? 1.4,
     mobileCardLimit: options.mobileCardLimit ?? 8,
-    yScale: options.yScale ?? 0.82,
+    yScale: options.yScale ?? 0.65,
   };
 
   let width = 0;
@@ -145,15 +147,15 @@ export function mountHeroSpiral(
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     centerX = width / 2;
-    centerY = height * 0.48;
+    centerY = height * 0.55;
     rMax =
       (Math.hypot(width, height) / 2) *
-      (mobile ? opts.rMax + 0.06 : opts.rMax);
+      (mobile ? Math.max(0.52, opts.rMax - 0.26) : opts.rMax);
 
     buildUnderlayPaths();
 
     const limit = mobile ? opts.mobileCardLimit : cards.length;
-    const perArm = Math.max(1, Math.ceil(limit / arms));
+    const denom = Math.max(1, limit - 1);
 
     cards.forEach((card, index) => {
       card.visible = index < limit;
@@ -161,13 +163,13 @@ export function mountHeroSpiral(
       if (!card.visible) return;
 
       card.arm = index % arms;
-      const slot = Math.floor(index / arms);
-      card.base = (slot / perArm + card.arm * 0.11) % 0.92;
+      // Spread cards across the outer annulus, not the centre. This keeps the
+      // wordmark breathing room and produces the reference's ring of icons.
+      card.base = 0.18 + (index / denom) * 0.74;
       if (!card.el.dataset.initialised) {
-        card.u = 0.04 + card.base;
+        card.u = card.base;
         card.el.dataset.initialised = "true";
       }
-      card.arm = index % arms;
       card.size = card.el.offsetWidth || (mobile ? 58 : 88);
     });
 
@@ -205,7 +207,7 @@ export function mountHeroSpiral(
       for (let step = 0; step <= segments; step += 1) {
         const t = step / segments;
         const angle = angleOffset + t * opts.turns * Math.PI * 2;
-        const radius = rMax * (opts.birth + t * (1 - opts.birth));
+        const radius = rMax * (0.06 + t * 0.94);
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius * opts.yScale;
         if (step === 0) path.moveTo(x, y);
@@ -216,7 +218,7 @@ export function mountHeroSpiral(
       for (let tick = 0; tick < 16; tick += 1) {
         const t = 0.5 + (tick / 16) * 0.5;
         const angle = angleOffset + t * opts.turns * Math.PI * 2;
-        const radius = rMax * (opts.birth + t * (1 - opts.birth));
+        const radius = rMax * (0.06 + t * 0.94);
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius * opts.yScale;
         const length = tick % 4 === 0 ? 10 : 5;
@@ -254,8 +256,9 @@ export function mountHeroSpiral(
       document.documentElement.dataset.theme === "dark" ||
       (!document.documentElement.dataset.theme &&
         matchMedia("(prefers-color-scheme: dark)").matches);
-    const baseAlpha = dark ? 0.52 : 0.16;
-    const tickAlpha = dark ? 0.66 : 0.24;
+    const baseAlpha = dark ? 0.6 : 0.36;
+    const tickAlpha = dark ? 0.74 : 0.5;
+    const lightLine = "rgba(16,16,20,0.36)";
 
     context.save();
     context.translate(centerX, centerY);
@@ -264,22 +267,24 @@ export function mountHeroSpiral(
     if (circlePath) {
       context.setLineDash([3, 6]);
       context.strokeStyle = dark
-        ? "rgba(242,241,238,0.32)"
-        : "rgba(16,16,20,0.22)";
-      context.lineWidth = 0.75;
-      context.globalAlpha = 0.7;
+        ? "rgba(242,241,238,0.4)"
+        : "rgba(16,16,20,0.32)";
+      context.lineWidth = 0.8;
+      context.globalAlpha = 0.8;
       context.stroke(circlePath);
       context.setLineDash([]);
     }
 
     for (const arm of armPaths) {
-      context.strokeStyle = arm.color;
+      // In the light theme the construction drawing reads as graphite; the
+      // per-arm colour is reserved for the dark theme.
+      context.strokeStyle = dark ? arm.color : lightLine;
       context.globalAlpha = baseAlpha;
-      context.lineWidth = 1;
+      context.lineWidth = 1.2;
       context.stroke(arm.path);
 
       context.globalAlpha = tickAlpha;
-      context.lineWidth = 0.75;
+      context.lineWidth = 0.9;
       context.stroke(arm.ticks);
     }
 
@@ -319,14 +324,23 @@ export function mountHeroSpiral(
       const next = cardPosition(card, now);
       const reveal = reduceMotion.matches
         ? 1
-        : smoothstep(
-            card.u * opts.introDuration * 0.72,
-            card.u * opts.introDuration * 0.72 + 0.55,
-            elapsed,
-          );
+        : 0.22 +
+          0.78 *
+            smoothstep(
+              card.u * opts.introDuration * 0.7,
+              card.u * opts.introDuration * 0.7 + 0.5,
+              elapsed,
+            );
+      // Fade only at the wrap points; keep the ring of cards opaque.
       const edgeFade =
-        smoothstep(0, 0.035, card.u) * (1 - smoothstep(0.94, 1, card.u));
-      const opacity = clamp(reveal * edgeFade, 0, 1);
+        smoothstep(0, 0.012, card.u) * (1 - smoothstep(0.975, 1, card.u));
+      const behindCopy =
+        mobile &&
+        next.x > width * 0.08 &&
+        next.x < width * 0.92 &&
+        next.y > height * 0.26 &&
+        next.y < height * 0.86;
+      const opacity = clamp(reveal * edgeFade * (behindCopy ? 0.18 : 1), 0, 1);
       const opacityValue = opacity.toFixed(3);
       const zValue = String(140 + Math.round(card.u * 100));
 
@@ -351,9 +365,15 @@ export function mountHeroSpiral(
       if (!card.visible) continue;
       const position = cardPosition(card, now);
       const edgeFade =
-        smoothstep(0, 0.035, card.u) * (1 - smoothstep(0.94, 1, card.u));
+        smoothstep(0, 0.012, card.u) * (1 - smoothstep(0.975, 1, card.u));
+      const behindCopy =
+        mobile &&
+        position.x > width * 0.08 &&
+        position.x < width * 0.92 &&
+        position.y > height * 0.26 &&
+        position.y < height * 0.86;
       card.el.style.transform = `translate3d(${(position.x - card.size / 2).toFixed(1)}px, ${(position.y - card.size / 2).toFixed(1)}px, 0)`;
-      card.el.style.opacity = String(edgeFade);
+      card.el.style.opacity = String(behindCopy ? edgeFade * 0.18 : edgeFade);
       card.el.style.zIndex = String(140 + Math.round(card.u * 100));
     }
     drawUnderlay();
@@ -397,12 +417,12 @@ export function mountHeroSpiral(
   function replay() {
     startedAt = performance.now();
     spin = 0;
+    const limit = mobile ? opts.mobileCardLimit : cards.length;
+    const denom = Math.max(1, limit - 1);
     cards.forEach((card, index) => {
-      if (card.visible) {
-        const perArm = Math.max(1, Math.ceil(cards.length / arms));
-        card.base = (Math.floor(index / arms) / perArm + card.arm * 0.11) % 0.92;
-        card.u = 0.04 + card.base;
-      }
+      if (!card.visible) return;
+      card.base = 0.18 + (index / denom) * 0.74;
+      card.u = card.base;
     });
     if (reduceMotion.matches) renderStatic();
     else resume();

@@ -108,7 +108,7 @@ segmented control. CSS only reads `:root[data-theme="dark"]`.
 - Duration: `120ms` fast, `220ms` normal, `500ms` reveal, `900ms` wordmark.
 - Easing: `--ease-out-expo` for entrances, `--ease-hud` for ruler.
 - Hero: 12 cards, 6 arms, −50°/min global spin, 0.57 journeys/min conveyor,
-  0.2 journey / 1000px scroll scrub, 1.8s intro.
+  0.2 journey / 1000px scroll scrub, 1.4s intro.
 - `prefers-reduced-motion: reduce` disables the hero loop, reveal transitions,
   wordmark animation, ruler odometer, and dock letter motion.
 

@@ -41,14 +41,14 @@
 
 .hero__scrim {
   position: absolute;
-  inset: -8% -12%;
+  inset: 0;
   z-index: 2;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 52% 50% at 50% 48%,
-    color-mix(in srgb, var(--bg) 96%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 88%, transparent) 46%,
-    color-mix(in srgb, var(--bg) 55%, transparent) 74%,
+    ellipse 34% 32% at 50% 47%,
+    color-mix(in srgb, var(--bg) 95%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 82%, transparent) 50%,
+    color-mix(in srgb, var(--bg) 35%, transparent) 76%,
     transparent 100%
   );
 }
@@ -81,7 +81,7 @@
   justify-content: center;
   color: var(--ink-strong);
   font-family: var(--font-wordmark);
-  font-size: 14.2cqw;
+  font-size: 14.4cqw;
   font-weight: 750;
   font-stretch: 125%;
   line-height: 1;
@@ -170,6 +170,12 @@
   text-underline-offset: 0.2em;
 }
 
+@media (min-width: 900px) {
+  .hero__content {
+    transform: translateY(-2.5rem);
+  }
+}
+
 .hero__hud {
   position: absolute;
   z-index: 4;
@@ -237,7 +243,7 @@
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: var(--radius-card);
-  background: var(--bg-raised);
+  background: var(--bg-sunken);
   box-shadow: var(--shadow-card);
   opacity: 0;
   transform: translate3d(-999px, -999px, 0);
@@ -281,6 +287,11 @@
 .spiral-card--tile[data-tone="sunken"] {
   background: var(--bg-sunken);
   color: var(--ink);
+}
+
+.spiral-card--tile[data-tone="gradient"] {
+  background: linear-gradient(135deg, #2d81ff 0%, #7a5cff 62%, #e05a3a 100%);
+  color: #fff;
 }
 
 /* Ruler scrollbar --------------------------------------------------------- */

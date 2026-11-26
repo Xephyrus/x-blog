@@ -51,17 +51,17 @@ import { mountHeroSpiral } from "./effects/hero-spiral";
 const spiral = mountHeroSpiral(document.querySelector("[data-hero-spiral]"), {
   arms: 6,
   turns: 1.05,
-  rMax: 0.68,            // × half-diagonal
-  birth: 0.08,           // birth radius × rMax
+  rMax: 0.88,            // × half-diagonal
+  birth: 0.55,           // inner radius × rMax (keeps cards off the wordmark)
   spinDegPerMin: -50,
   journeysPerMin: 0.57,
   scrubPer1000: 0.2,
   wobblePx: 6,
   wobbleHz: 0.25,
-  introDuration: 1.8,
+  introDuration: 1.4,
   mobileArms: 3,
   mobileCardLimit: 8,
-  yScale: 0.82,          // vertical squash so the field fits a landscape hero
+  yScale: 0.65,          // vertical squash so the field fits a landscape hero
 });
 
 spiral.pause();
@@ -75,15 +75,15 @@ spiral.destroy();
 | `arms` | `6` | Spiral arms on desktop |
 | `mobileArms` | `3` | Arms below 720px |
 | `turns` | `1.05` | Revolutions from birth to outer edge |
-| `rMax` | `0.68` | Outer radius × half-diagonal |
-| `birth` | `0.08` | Birth radius × rMax |
+| `rMax` | `0.88` | Outer radius × half-diagonal |
+| `birth` | `0.55` | Inner radius × rMax |
 | `spinDegPerMin` | `-50` | Global rotation |
 | `journeysPerMin` | `0.57` | Conveyor speed |
 | `scrubPer1000` | `0.2` | Extra journey per 1000px of scroll |
 | `wobblePx` / `wobbleHz` | `6` / `0.25` | Idle drift |
-| `introDuration` | `1.8` | Reveal wave duration |
+| `introDuration` | `1.4` | Reveal wave duration |
 | `mobileCardLimit` | `8` | Visible cards on mobile |
-| `yScale` | `0.82` | Vertical squash |
+| `yScale` | `0.65` | Vertical squash |
 
 ### Behaviour
 
