@@ -459,7 +459,7 @@ html.ruler-enabled .ruler-layer {
   inset-inline: 0;
   top: 0;
   height: 1px;
-  background: var(--accent);
+  background-color: var(--accent);
   box-shadow: 0 0 6px var(--accent);
 }
 
