@@ -89,15 +89,6 @@
   white-space: nowrap;
 }
 
-.wordmark__glyph {
-  display: block;
-  flex: none;
-  width: 0.9em;
-  height: 0.9em;
-  margin-right: 0.045em;
-  object-fit: contain;
-}
-
 .wordmark__letter {
   display: inline-block;
   flex: none;
@@ -584,11 +575,6 @@ html.ruler-enabled .ruler-layer {
 
   .wordmark {
     font-size: 14.5cqw;
-  }
-
-  .wordmark__glyph {
-    width: 0.8em;
-    height: 0.8em;
   }
 
   .hero__hud--tl,

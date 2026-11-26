@@ -1,23 +1,14 @@
 ---
-import BrandMark from "./BrandMark.astro";
-
 interface Props {
   text?: string;
   ariaLabel?: string;
 }
 
 const { text = "XEPHYRUS", ariaLabel = text } = Astro.props;
-const letters = [...text.slice(1)];
+const letters = [...text];
 ---
 
 <div class="wordmark" role="img" aria-label={ariaLabel}>
-  <BrandMark
-    class="wordmark__glyph"
-    size={100}
-    widths={[64, 96, 128, 192, 256]}
-    sizes="(max-width: 720px) 54px, 104px"
-    loading="eager"
-  />
   {
     letters.map((letter, index) => (
       <span
