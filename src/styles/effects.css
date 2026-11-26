@@ -344,31 +344,28 @@ html.ruler-enabled .ruler-layer {
   background-color: color-mix(in srgb, var(--bg) 55%, transparent);
   -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
-  -webkit-mask-image: linear-gradient(
-    to left,
-    #000 40%,
-    rgba(0, 0, 0, 0.745) 47.5%,
-    rgba(0, 0, 0, 0.53) 55%,
-    rgba(0, 0, 0, 0.357) 62.5%,
-    rgba(0, 0, 0, 0.22) 70%,
-    rgba(0, 0, 0, 0.118) 77.5%,
-    rgba(0, 0, 0, 0.047) 85%,
-    rgba(0, 0, 0, 0.01) 92.5%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to left,
-    #000 40%,
-    rgba(0, 0, 0, 0.745) 47.5%,
-    rgba(0, 0, 0, 0.53) 55%,
-    rgba(0, 0, 0, 0.357) 62.5%,
-    rgba(0, 0, 0, 0.22) 70%,
-    rgba(0, 0, 0, 0.118) 77.5%,
-    rgba(0, 0, 0, 0.047) 85%,
-    rgba(0, 0, 0, 0.01) 92.5%,
-    transparent 100%
-  );
   pointer-events: none;
+}
+
+/* The mask cannot live on the backdrop element in Chromium — masking an
+   element also suppresses its backdrop-filter. Fade a separate paper overlay
+   instead so the blur stays live. */
+.ruler__fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    transparent 40%,
+    color-mix(in srgb, var(--bg) 25.5%, transparent) 47.5%,
+    color-mix(in srgb, var(--bg) 47%, transparent) 55%,
+    color-mix(in srgb, var(--bg) 64.3%, transparent) 62.5%,
+    color-mix(in srgb, var(--bg) 78%, transparent) 70%,
+    color-mix(in srgb, var(--bg) 88.2%, transparent) 77.5%,
+    color-mix(in srgb, var(--bg) 95.3%, transparent) 85%,
+    color-mix(in srgb, var(--bg) 99%, transparent) 92.5%,
+    var(--bg) 100%
+  );
 }
 
 .ruler__track {

@@ -202,7 +202,10 @@ The effect expects the CSS blocks `.ruler-layer`, `.ruler`, `.ruler__*`,
 `.section-dock` from [`effects.css`](../src/styles/effects.css). Tokens used:
 `--rail-w`, `--bg`, `--ink`, `--line`, `--accent`, `--accent-ink`, `--faint`.
 The rail is 60px wide with a 55% paper background, a 9px backdrop blur and a
-left-fading mask — no left border. The always-on progress line is 1px `--accent`
+separate paper fade overlay — no left border. (The fade cannot be a
+`mask-image` on the backdrop itself: in Chromium a mask suppresses
+`backdrop-filter`, which made the glass look flat.) The always-on progress
+line is 1px `--accent`
 with a 6px glow, and its 12px percentage uses `--accent-ink`. A separate 3px
 `--ink` line (`top: -1.5px`, so it is vertically centred on the cursor) tracks
 the crosshair while hovering and fades out when the pointer leaves. All of its
