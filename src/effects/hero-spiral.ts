@@ -332,31 +332,52 @@ export function mountHeroSpiral(
     lastScrollY = window.scrollY;
     spin += (dt * opts.spinDegPerMin * Math.PI) / 180 / 60;
 
+    // Initialise positions for first-frame hover detection.
+    for (const card of cards) {
+      if (!card.visible || card.renderReady) continue;
+      const field = cardPosition(card, now);
+      card.renderX = field.x;
+      card.renderY = field.y;
+      card.renderReady = true;
+    }
+
+    // Only one card can be hovered at a time. Keep the current one while the
+    // pointer stays near it (hysteresis), otherwise pick the nearest card.
+    let hoverTarget: SpiralCard | null =
+      cards.find((card) => card.hovered) ?? null;
+    if (hoverTarget) {
+      const d = Math.hypot(
+        hoverTarget.pinX - (pointer?.x ?? 0),
+        hoverTarget.pinY - (pointer?.y ?? 0),
+      );
+      if (!pointer || d > 110) hoverTarget = null;
+    }
+    if (!hoverTarget && pointer && !reduceMotion.matches && finePointer.matches) {
+      let best = 80;
+      for (const card of cards) {
+        if (!card.visible || !card.renderReady) continue;
+        const d = Math.hypot(
+          card.renderX - pointer.x,
+          card.renderY - pointer.y,
+        );
+        if (d < best) {
+          best = d;
+          hoverTarget = card;
+        }
+      }
+    }
+
     for (const card of cards) {
       if (!card.visible) continue;
 
-      const field = cardPosition(card, now);
-      if (!card.renderReady) {
-        card.renderX = field.x;
-        card.renderY = field.y;
-        card.renderReady = true;
-      }
-
-      const canHover =
-        Boolean(pointer) && !reduceMotion.matches && finePointer.matches;
-      const distance = canHover
-        ? Math.hypot(card.renderX - pointer!.x, card.renderY - pointer!.y)
-        : Number.POSITIVE_INFINITY;
-
-      if (canHover && distance < 110) {
-        if (!card.hovered) {
-          // Pin the card at its current visual position so it visibly stops.
-          card.hovered = true;
-          card.pinned = true;
-          card.pinX = card.renderX;
-          card.pinY = card.renderY;
-        }
-      } else if (card.hovered) {
+      const hoverNow = card === hoverTarget;
+      if (hoverNow && !card.hovered) {
+        // Pin the card at its current visual position so it visibly stops.
+        card.hovered = true;
+        card.pinned = true;
+        card.pinX = card.renderX;
+        card.pinY = card.renderY;
+      } else if (!hoverNow && card.hovered) {
         card.hovered = false;
       }
 
