@@ -39,7 +39,7 @@ import { SITE_AUTHOR } from "../consts";
     本站使用 <a href="https://astro.build/" target="_blank" rel="noopener"
       >Astro</a
     >{" "}
-    构建，托管于 Netlify。内容以 Markdown / MDX 管理，主题支持浅色、深色与跟随系统。你可以在
+    构建，托管于 Netlify。内容以 Markdown / MDX 管理，主题支持浅色与深色。你可以在
     <a href="/blog/">博客</a> 阅读文章，或通过
     <a href="/rss.xml">RSS</a> 订阅更新。
   </p>
@@ -51,13 +51,6 @@ import { SITE_AUTHOR } from "../consts";
   </p>
 
   <div class="signature">
-    <img
-      src="/logo-transparent-bg.png"
-      width="220"
-      height="98"
-      alt="Xephyrus 签名"
-      loading="lazy"
-    />
     <p class="hud hud--faint">XEPHYRUS · EST. 2025</p>
   </div>
 </Page>
@@ -111,10 +104,14 @@ import { SITE_AUTHOR } from "../consts";
   }
 
   .skills-list li {
-    padding: 0.35rem 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 0.6rem;
     border: 1px solid var(--line);
     font-family: var(--font-mono);
     font-size: 0.75rem;
+    line-height: 1.4;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
@@ -129,14 +126,6 @@ import { SITE_AUTHOR } from "../consts";
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
   }
-
-  .signature img {
-    width: 220px;
-    height: auto;
-    filter: grayscale(1) contrast(1.05);
-    opacity: 0.75;
-  }
-
   @media (max-width: 640px) {
     .timeline li {
       grid-template-columns: 2rem minmax(0, 1fr);

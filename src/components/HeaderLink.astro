@@ -6,8 +6,10 @@ type Props = HTMLAttributes<"a">;
 const { href, class: className, ...props } = Astro.props;
 const hrefValue =
   typeof href === "string" ? href : href instanceof URL ? href.pathname : "/";
+const base = import.meta.env.BASE_URL;
+const raw = Astro.url.pathname;
 const pathname =
-  Astro.url.pathname.replace(import.meta.env.BASE_URL, "") || "/";
+  (base !== "/" && raw.startsWith(base) ? raw.slice(base.length) : raw) || "/";
 const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
 const target =
   hrefValue === "/"
