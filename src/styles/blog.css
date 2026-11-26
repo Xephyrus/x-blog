@@ -30,7 +30,7 @@
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -101,7 +101,7 @@
 
 .tag-row__count {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -131,7 +131,7 @@
 
 .tag-detail-links a {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
@@ -143,3 +143,4 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+

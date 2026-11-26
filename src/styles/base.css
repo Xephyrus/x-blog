@@ -366,9 +366,9 @@ code {
   border: 1px solid transparent;
   border-radius: 0;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   line-height: 1;
   text-transform: uppercase;
   text-decoration: none;
@@ -418,9 +418,9 @@ code {
 }
 
 .btn--sm {
-  height: 38px;
+  height: 40px;
   padding-inline: 1rem;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
 }
 
 .tag {
@@ -430,9 +430,9 @@ code {
   padding: 0.28rem 0.55rem;
   border: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   line-height: 1.4;
   text-transform: uppercase;
   text-decoration: none;
@@ -451,9 +451,9 @@ a.tag:hover {
 
 .text-link {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);

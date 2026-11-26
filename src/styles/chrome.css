@@ -67,7 +67,7 @@
   padding-inline: 1.05rem;
   border-left: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -204,7 +204,7 @@
 
 .site-menu__links a span {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--faint);
@@ -226,7 +226,7 @@
 
 .site-menu__socials a {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
@@ -246,7 +246,7 @@
   border: 0;
   background: var(--bg);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
@@ -456,3 +456,4 @@
     align-items: flex-start;
   }
 }
+

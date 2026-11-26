@@ -156,7 +156,7 @@
 .hero__meta a,
 .hero__meta span {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -262,7 +262,7 @@
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-size: clamp(9px, 1.05vw, 13px);
+  font-size: clamp(12px, 1.05vw, 14px);
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--ink);
@@ -315,6 +315,7 @@ html.ruler-enabled .ruler-layer {
   width: var(--rail-w);
   height: 100%;
   overflow: hidden;
+  border-left: 1px solid var(--line);
   cursor: crosshair;
   pointer-events: auto;
   touch-action: none;
@@ -330,9 +331,9 @@ html.ruler-enabled .ruler-layer {
 .ruler__backdrop {
   position: absolute;
   inset: 0;
-  /* Frosted without a live blur — the rail covers the moving hero field. */
-  background: var(--bg);
-  background: color-mix(in srgb, var(--bg) 76%, transparent);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+  backdrop-filter: blur(10px) saturate(1.08);
   -webkit-mask-image: linear-gradient(
     to left,
     #000 40%,
@@ -394,12 +395,12 @@ html.ruler-enabled .ruler-layer {
   right: 24px;
   transform: translateY(-50%);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   line-height: 1;
   color: var(--ink);
-  opacity: 0.5;
+  opacity: 0.66;
   pointer-events: none;
   transition: opacity var(--dur-fast) ease;
 }
@@ -458,21 +459,24 @@ html.ruler-enabled .ruler-layer {
   position: absolute;
   inset-inline: 0;
   top: 0;
-  height: 1px;
-  background: var(--accent);
-  box-shadow: 0 0 6px var(--accent);
+  height: 2px;
+  background: var(--ink);
 }
 
 .ruler__pct {
   position: absolute;
-  top: 4px;
+  top: 5px;
   right: 2px;
+  z-index: 1;
+  padding: 2px 2px 2px 4px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   line-height: 1;
   white-space: nowrap;
-  color: var(--accent-ink);
+  color: var(--ink);
 }
 
 .ruler[data-side="left"] .ruler__pct {
@@ -639,3 +643,4 @@ html.ruler-enabled .ruler-layer {
     transition: none;
   }
 }
+

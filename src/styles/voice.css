@@ -308,7 +308,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 4px;
-  font-size: 11px;
+  font-size: 0.75rem;
   position: relative;
   z-index: 10;
   transform: translateZ(20px);
@@ -666,3 +666,4 @@
     filter: blur(5px);
   }
 }
+

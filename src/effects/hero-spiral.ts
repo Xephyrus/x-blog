@@ -33,6 +33,7 @@ interface SpiralCard {
   el: HTMLElement;
   index: number;
   arm: number;
+  baseAngle: number;
   u: number;
   base: number;
   hold: number;
@@ -72,6 +73,7 @@ export function mountHeroSpiral(
     el,
     index,
     arm: 0,
+    baseAngle: 0,
     u: 0,
     base: 0,
     hold: 1,
@@ -101,8 +103,10 @@ export function mountHeroSpiral(
     // Cards stay in the outer annulus, clear of the wordmark; the underlay
     // still draws its construction lines from the centre.
     birth: options.birth ?? 0.55,
-    spinDegPerMin: options.spinDegPerMin ?? -50,
-    journeysPerMin: options.journeysPerMin ?? 0.57,
+    // The ring rotates as a group; radial conveyor drift is deliberately much
+    // slower than the orbit so the motion reads as rotation, not crawling.
+    spinDegPerMin: options.spinDegPerMin ?? -180,
+    journeysPerMin: options.journeysPerMin ?? 0.12,
     scrubPer1000: options.scrubPer1000 ?? 0.2,
     wobblePx: options.wobblePx ?? 6,
     wobbleHz: options.wobbleHz ?? 0.25,
@@ -166,6 +170,9 @@ export function mountHeroSpiral(
       // Spread cards across the outer annulus, not the centre. This keeps the
       // wordmark breathing room and produces the reference's ring of icons.
       card.base = 0.18 + (index / denom) * 0.74;
+      card.baseAngle =
+        (card.arm / Math.max(1, arms)) * Math.PI * 2 +
+        card.base * opts.turns * Math.PI * 2;
       if (!card.el.dataset.initialised) {
         card.u = card.base;
         card.el.dataset.initialised = "true";
@@ -179,10 +186,9 @@ export function mountHeroSpiral(
   }
 
   function cardPosition(card: SpiralCard, now: number) {
-    const angle =
-      (card.arm / Math.max(1, arms)) * Math.PI * 2 +
-      card.u * opts.turns * Math.PI * 2 +
-      spin;
+    // Rigid group orbit: every card keeps its slot angle and the whole ring
+    // turns around the centre. Conveyor movement only changes the radius.
+    const angle = card.baseAngle + spin;
     const radius = rMax * (opts.birth + card.u * (1 - opts.birth));
     const wobble =
       Math.sin(now * opts.wobbleHz * Math.PI * 2 + card.index * 1.7) *
@@ -246,6 +252,27 @@ export function mountHeroSpiral(
       0,
       Math.PI * 2,
     );
+  }
+
+  function isBehindCopy(x: number, y: number) {
+    return (
+      x > width * 0.08 &&
+      x < width * 0.92 &&
+      y > height * 0.26 &&
+      y < height * 0.86
+    );
+  }
+
+  /**
+   * Desktop cards pass behind the wordmark and CTAs. A small rectangular
+   * falloff hides them there instead of leaving ghost rectangles over the text.
+   */
+  function copyMask(x: number, y: number) {
+    if (mobile) return isBehindCopy(x, y) ? 0.18 : 1;
+    const dx = Math.max(width * 0.21 - x, 0, x - width * 0.79);
+    // y is relative to the hero (which starts under the 48px nav), not the page.
+    const dy = Math.max(height * 0.22 - y, 0, y - height * 0.68);
+    return smoothstep(0, 55, Math.hypot(dx, dy));
   }
 
   function drawUnderlay() {
@@ -334,13 +361,11 @@ export function mountHeroSpiral(
       // Fade only at the wrap points; keep the ring of cards opaque.
       const edgeFade =
         smoothstep(0, 0.012, card.u) * (1 - smoothstep(0.975, 1, card.u));
-      const behindCopy =
-        mobile &&
-        next.x > width * 0.08 &&
-        next.x < width * 0.92 &&
-        next.y > height * 0.26 &&
-        next.y < height * 0.86;
-      const opacity = clamp(reveal * edgeFade * (behindCopy ? 0.18 : 1), 0, 1);
+      const opacity = clamp(
+        reveal * edgeFade * copyMask(next.x, next.y),
+        0,
+        1,
+      );
       const opacityValue = opacity.toFixed(3);
       const zValue = String(140 + Math.round(card.u * 100));
 
@@ -366,14 +391,8 @@ export function mountHeroSpiral(
       const position = cardPosition(card, now);
       const edgeFade =
         smoothstep(0, 0.012, card.u) * (1 - smoothstep(0.975, 1, card.u));
-      const behindCopy =
-        mobile &&
-        position.x > width * 0.08 &&
-        position.x < width * 0.92 &&
-        position.y > height * 0.26 &&
-        position.y < height * 0.86;
       card.el.style.transform = `translate3d(${(position.x - card.size / 2).toFixed(1)}px, ${(position.y - card.size / 2).toFixed(1)}px, 0)`;
-      card.el.style.opacity = String(behindCopy ? edgeFade * 0.18 : edgeFade);
+      card.el.style.opacity = String(edgeFade * copyMask(position.x, position.y));
       card.el.style.zIndex = String(140 + Math.round(card.u * 100));
     }
     drawUnderlay();
@@ -422,6 +441,9 @@ export function mountHeroSpiral(
     cards.forEach((card, index) => {
       if (!card.visible) return;
       card.base = 0.18 + (index / denom) * 0.74;
+      card.baseAngle =
+        (card.arm / Math.max(1, arms)) * Math.PI * 2 +
+        card.base * opts.turns * Math.PI * 2;
       card.u = card.base;
     });
     if (reduceMotion.matches) renderStatic();

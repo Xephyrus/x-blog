@@ -53,8 +53,8 @@ const spiral = mountHeroSpiral(document.querySelector("[data-hero-spiral]"), {
   turns: 1.05,
   rMax: 0.88,            // × half-diagonal
   birth: 0.55,           // inner radius × rMax (keeps cards off the wordmark)
-  spinDegPerMin: -50,
-  journeysPerMin: 0.57,
+  spinDegPerMin: -180,
+  journeysPerMin: 0.12,
   scrubPer1000: 0.2,
   wobblePx: 6,
   wobbleHz: 0.25,
@@ -77,8 +77,8 @@ spiral.destroy();
 | `turns` | `1.05` | Revolutions from birth to outer edge |
 | `rMax` | `0.88` | Outer radius × half-diagonal |
 | `birth` | `0.55` | Inner radius × rMax |
-| `spinDegPerMin` | `-50` | Global rotation |
-| `journeysPerMin` | `0.57` | Conveyor speed |
+| `spinDegPerMin` | `-180` | Rigid group orbit |
+| `journeysPerMin` | `0.12` | Radial conveyor speed |
 | `scrubPer1000` | `0.2` | Extra journey per 1000px of scroll |
 | `wobblePx` / `wobbleHz` | `6` / `0.25` | Idle drift |
 | `introDuration` | `1.4` | Reveal wave duration |
@@ -87,26 +87,33 @@ spiral.destroy();
 
 ### Behaviour
 
-- Cards travel from the birth radius outward along their arm. When `u` wraps
-  from 1 to 0 the card fades at the edge, so the teleport is invisible.
-- The first 1.8s is an intro wave from the centre outward; cards start slightly
+- The whole ring rotates rigidly around the centre. Conveyor motion only
+  changes each card's radius; it deliberately does not drag the angle around,
+  which is what made an earlier version read as crawling.
+- When `u` wraps from 1 to 0 the card fades at the edge, so the teleport is
+  invisible.
+- The first 1.4s is an intro wave from the centre outward; cards start slightly
   displaced and fade in.
 - Scrolling adds to every card's conveyor progress (reversible).
+- Cards that pass behind the wordmark/CTAs are masked out smoothly on desktop;
+  mobile cards behind copy drop to 18% opacity.
 - Pointer hover slows the card nearest the cursor and scales it slightly. This
   is disabled on coarse pointers and for reduced motion.
 - The loop pauses when the hero is offscreen or the tab is hidden.
-- Canvas DPR is capped at 2. Underlay lines use six per-arm colors; the light
-  theme alpha is `0.16`, dark theme `0.52`.
+- Canvas DPR is capped at 1.25. Underlay lines are graphite in light mode and
+  six per-arm colours in dark mode.
 
 ### Performance notes
 
 - 12 DOM cards + one canvas is the intended budget. The module reads layout only
   in `layout()`/resize, never inside the rAF loop.
+- All text in the effect is at least 12px; the ruler labels and percentage use
+  the 12px floor explicitly.
 - Idle drift renders at 20fps; while the page is scrolling it temporarily runs
   at display rate so the scroll scrub feels direct. The underlay redraws at
   roughly 12fps and uses cached `Path2D` geometry, which is invisible at its
   sub-degree-per-second rotation speed.
-- Keep card images small (320×320 WebP here). `loading="eager"` is fine for 8
+- Keep card images small (240×240 WebP here). `loading="eager"` is fine for 8
   hero covers; avoid 30+ large images.
 - Do not apply CSS transitions to the card's `transform`; the loop updates it
   every frame.
@@ -185,9 +192,10 @@ ruler.destroy();
 The effect expects the CSS blocks `.ruler-layer`, `.ruler`, `.ruler__*`,
 `.section-dock` from [`effects.css`](../src/styles/effects.css). Tokens used:
 `--rail-w`, `--bg`, `--ink`, `--line`, `--accent`, `--accent-ink`, `--faint`.
-The rail is 60px wide with a 76% paper background and a left-fading mask. It
-deliberately avoids a live backdrop blur so scrolling and the hero animation do
-not pay a re-blur cost.
+The rail is 60px wide with a 72% paper background, a 10px backdrop blur and a
+left-fading mask. The hover marker is a 2px `--ink` line (black in light mode)
+with a 12px percentage readout. All of its text respects the site's 12px
+minimum.
 
 ### Accessibility
 

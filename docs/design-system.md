@@ -51,7 +51,7 @@ links, and `--faint` only for decorative micro-labels.
 |---|---|---|
 | Wordmark / display | Archivo (static subsets) | Wordmark 750/125%, Display 620/118% |
 | Body | Inter Variable | 16px base, 1.65 line-height |
-| HUD / buttons / ruler | Geist Mono | 9–11px, uppercase, `letter-spacing: .12–.15em` |
+| HUD / buttons / ruler | Geist Mono | **12px minimum**, uppercase, `letter-spacing: .04–.12em` |
 | Accent phrase | Instrument Serif Italic | used sparingly |
 | Chinese | system CJK stack | `PingFang SC`, `Microsoft YaHei`, `Noto Sans SC` |
 
@@ -74,7 +74,7 @@ Type scale: display `clamp(2.5rem, 6vw, 4.75rem)`, hero H1
 - `.section__body` uses `--section-pad` vertical rhythm.
 - Hairline grids use `gap: 1px; background: var(--line)`.
 - `.corner` / `.tick` add 9–11px construction marks.
-- Buttons are square, 48px high, 11px mono uppercase.
+- Buttons are square, 48px high, 12px mono uppercase.
 - Cards use 1px frames and square image corners; only hero cards use
   `--radius-card: 18px`.
 
@@ -107,8 +107,8 @@ segmented control. CSS only reads `:root[data-theme="dark"]`.
 
 - Duration: `120ms` fast, `220ms` normal, `500ms` reveal, `900ms` wordmark.
 - Easing: `--ease-out-expo` for entrances, `--ease-hud` for ruler.
-- Hero: 12 cards, 6 arms, −50°/min global spin, 0.57 journeys/min conveyor,
-  0.2 journey / 1000px scroll scrub, 1.4s intro.
+- Hero: 12 cards, 6 arms, −180°/min rigid group orbit, 0.12 journeys/min radial
+  conveyor, 0.2 journey / 1000px scroll scrub, 1.4s intro.
 - `prefers-reduced-motion: reduce` disables the hero loop, reveal transitions,
   wordmark animation, ruler odometer, and dock letter motion.
 
