@@ -66,8 +66,8 @@ Type scale: display `clamp(2.5rem, 6vw, 4.75rem)`, hero H1
 
 ## Layout
 
-- Sticky 48px header with a 1px bottom rule and 96% paper background (no live
-  blur, so the moving hero field does not force a re-blur).
+- Sticky 48px header with a 1px bottom rule, 74% paper background and
+  `backdrop-filter: blur(var(--backdrop-blur, 8px))` for real frosted glass.
 - `.page-frame` centers at 1280px with 1px side rules.
 - `.section` + `.section-head` create sticky numbered chapter bars at
   `top: 48px`.

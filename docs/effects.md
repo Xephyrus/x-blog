@@ -199,7 +199,8 @@ ruler.destroy();
 The effect expects the CSS blocks `.ruler-layer`, `.ruler`, `.ruler__*`,
 `.section-dock` from [`effects.css`](../src/styles/effects.css). Tokens used:
 `--rail-w`, `--bg`, `--ink`, `--line`, `--accent`, `--accent-ink`, `--faint`.
-The rail is 60px wide with a 55% paper background, a 9px backdrop blur and a
+The rail is 60px wide with a 55% paper background, an 8px backdrop blur
+(`var(--backdrop-blur, 8px)`) and a
 left-fading mask — no left border. The always-on progress line is 1px `--accent`
 with a 6px glow, and its 12px percentage uses `--accent-ink`. A separate 3px
 `--ink` line (`top: -1.5px`, so it is vertically centred on the cursor) tracks

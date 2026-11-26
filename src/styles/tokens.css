@@ -81,6 +81,7 @@
   --gutter: clamp(20px, 4vw, 40px);
   --section-pad: clamp(3.5rem, 7vw, 7rem);
   --radius-card: 18px;
+  --backdrop-blur: 8px;
 
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
