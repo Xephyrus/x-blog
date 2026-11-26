@@ -366,15 +366,8 @@
   text-align: right;
 }
 
-/* Ruler-aware content gutter --------------------------------------------- */
-
-@media (min-width: 768px) and (max-width: 1399px) {
-  /* Reserve the rail gutter up front so enabling the ruler cannot shift the
-     page. */
-  body {
-    padding-right: var(--rail-w);
-  }
-}
+/* The ruler rail overlays the page edge (as on the reference site); content
+   deliberately runs underneath it so the frosted glass has something to blur. */
 
 /* Responsive -------------------------------------------------------------- */
 
