@@ -293,6 +293,18 @@
   color: #fff;
 }
 
+.spiral-card--tile[data-tone="tech"] {
+  background: var(--tile-bg, var(--bg-sunken));
+  color: var(--tile-fg, var(--ink));
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 0.95vw, 14px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-align: center;
+  padding: 0 2px;
+}
+
 /* Ruler scrollbar --------------------------------------------------------- */
 
 .ruler-layer {
@@ -593,8 +605,8 @@ html.ruler-enabled .ruler-layer {
   }
 
   .spiral-card {
-    --card-size: clamp(48px, 13vw, 74px);
-    border-radius: 14px;
+    --card-size: clamp(68px, 18vw, 82px);
+    border-radius: 16px;
   }
 
   .hero__title {

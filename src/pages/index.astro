@@ -1,5 +1,4 @@
 ---
-import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import Voice from "../components/Voice.astro";
@@ -11,40 +10,31 @@ import HeroWordmark from "../components/HeroWordmark.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import { skills, hobbies } from "../data/profile";
 import { getAllPosts } from "../lib/posts";
-import extraCover1 from "../assets/blog-placeholder-2.jpg";
-import extraCover2 from "../assets/blog-placeholder-3.jpg";
-import extraCover3 from "../assets/blog-placeholder-4.jpg";
 import "../styles/home.css";
 
 const posts = await getAllPosts();
 const recentPosts = posts.slice(0, 3);
 
-// Keep the hero cards visually distinct: dedupe post covers, then top up with
-// the spare editorial images.
-const seenCovers = new Set<string>();
-const heroItems: { image: ImageMetadata }[] = [];
-for (const post of posts) {
-  const image = post.data.heroImage;
-  if (!image || seenCovers.has(image.src)) continue;
-  seenCovers.add(image.src);
-  heroItems.push({ image });
-}
-for (const image of [extraCover1, extraCover2, extraCover3]) {
-  if (heroItems.length >= 8) break;
-  heroItems.push({ image });
-}
-
+// The hero field is a stack of front-end and back-end technologies.
 const tiles = [
-  { label: "CSS", tone: "raised" as const },
-  { label: "TS", tone: "ink" as const },
-  { label: "ASTRO", tone: "accent" as const },
-  { label: "JS", tone: "sunken" as const },
-  { label: "VUE", tone: "gradient" as const },
-  { label: "REACT", tone: "accent" as const },
-  { label: "NODE", tone: "sunken" as const },
-  { label: "LIFE", tone: "gradient" as const },
-  { label: "WEB", tone: "ink" as const },
-  { label: "DEV", tone: "raised" as const },
+  { label: "TypeScript", bg: "#3178C6", fg: "#FFFFFF" },
+  { label: "SCSS", bg: "#CC6699", fg: "#FFFFFF" },
+  { label: "CSS", bg: "#1572B6", fg: "#FFFFFF" },
+  { label: "Python", bg: "#3776AB", fg: "#FFFFFF" },
+  { label: "Java", bg: "#E76F00", fg: "#FFFFFF" },
+  { label: "JavaScript", bg: "#F7DF1E", fg: "#101014" },
+  { label: "React", bg: "#20232A", fg: "#61DAFB" },
+  { label: "Vue", bg: "#42B883", fg: "#FFFFFF" },
+  { label: "Astro", bg: "#17191E", fg: "#FF5D01" },
+  { label: "Node.js", bg: "#339933", fg: "#FFFFFF" },
+  { label: "HTML", bg: "#E34F26", fg: "#FFFFFF" },
+  { label: "Tailwind", bg: "#06B6D4", fg: "#FFFFFF" },
+  { label: "Vite", bg: "#646CFF", fg: "#FFFFFF" },
+  { label: "Docker", bg: "#2496ED", fg: "#FFFFFF" },
+  { label: "Go", bg: "#00ADD8", fg: "#FFFFFF" },
+  { label: "Rust", bg: "#CE422B", fg: "#FFFFFF" },
+  { label: "SQL", bg: "#336791", fg: "#FFFFFF" },
+  { label: "Redis", bg: "#DC382D", fg: "#FFFFFF" },
 ];
 
 const latestDate = posts[0]?.data.pubDate;
@@ -56,7 +46,7 @@ const latestLabel = latestDate
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <HeroSpiral items={heroItems} tiles={tiles}>
+  <HeroSpiral items={[]} tiles={tiles}>
     <Fragment slot="overlay">
       <p class="hud hero__hud hero__hud--tl">
         PERSONAL BLOG · 2025—2026

@@ -9,6 +9,8 @@ interface SpiralItem {
 interface SpiralTile {
   label: string;
   tone?: "ink" | "accent" | "raised" | "sunken" | "gradient";
+  bg?: string;
+  fg?: string;
 }
 
 interface Props {
@@ -55,7 +57,10 @@ const total = items.length + tiles.length;
           data-spiral-card
           data-slot={items.length + index}
           data-kind="tile"
-          data-tone={tile.tone ?? "sunken"}
+          data-tone={tile.bg ? "tech" : (tile.tone ?? "sunken")}
+          style={tile.bg
+            ? `--tile-bg:${tile.bg};--tile-fg:${tile.fg ?? "#fff"}`
+            : undefined}
         >
           <span>{tile.label}</span>
         </div>
