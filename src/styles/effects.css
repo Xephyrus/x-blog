@@ -341,9 +341,9 @@ html.ruler-enabled .ruler-layer {
 .ruler__backdrop {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--bg) 55%, transparent);
-  -webkit-backdrop-filter: blur(var(--backdrop-blur, 8px));
-  backdrop-filter: blur(var(--backdrop-blur, 8px));
+  background-color: color-mix(in srgb, var(--bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
   -webkit-mask-image: linear-gradient(
     to left,
     #000 40%,
