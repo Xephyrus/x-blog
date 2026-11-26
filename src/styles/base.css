@@ -460,6 +460,7 @@ a.tag:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 24px;
 }
 
 .text-link:hover {

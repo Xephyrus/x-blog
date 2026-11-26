@@ -305,6 +305,9 @@
 }
 
 .site-footer__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   font-size: 0.875rem;
   text-decoration: none;
   color: var(--muted);

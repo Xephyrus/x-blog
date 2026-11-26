@@ -164,6 +164,12 @@
   color: var(--faint);
 }
 
+.hero__meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 .hero__meta a:hover {
   color: var(--ink);
   text-decoration: underline;
@@ -540,8 +546,10 @@ html.ruler-enabled .ruler-layer {
 
 .section-dock a {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: flex-end;
+  min-height: 24px;
+  padding-block: 4px;
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 620;
