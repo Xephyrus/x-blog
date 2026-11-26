@@ -99,8 +99,10 @@ spiral.destroy();
 - Scrolling scrubs the conveyor (reversible).
 - The centre scrim keeps cards behind the wordmark dimmed; cards fade in as they
   leave the birth radius.
-- Pointer hover slows the card nearest the cursor and scales it slightly. This
-  is disabled on coarse pointers and for reduced motion.
+- Pointer hover fully stops the card under the cursor (no conveyor, no scroll
+  scrub), pins it at its current screen position and scales it to **120%** from
+  its centre. When the pointer leaves, the card glides back onto its track.
+  This is disabled on coarse pointers and for reduced motion.
 - The loop pauses when the hero is offscreen or the tab is hidden.
 - Canvas DPR is capped at 1.5. Underlay lines are graphite in light mode and
   six per-arm colours in dark mode.

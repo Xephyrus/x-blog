@@ -40,10 +40,16 @@ interface SpiralCard {
   index: number;
   arm: number;
   u: number;
-  hold: number;
   scale: number;
   size: number;
   visible: boolean;
+  hovered: boolean;
+  pinned: boolean;
+  pinX: number;
+  pinY: number;
+  renderX: number;
+  renderY: number;
+  renderReady: boolean;
 }
 
 const clamp = (value: number, min: number, max: number) =>
@@ -78,10 +84,16 @@ export function mountHeroSpiral(
     index,
     arm: 0,
     u: 0,
-    hold: 1,
     scale: 1,
     size: 80,
     visible: true,
+    hovered: false,
+    pinned: false,
+    pinX: 0,
+    pinY: 0,
+    renderX: 0,
+    renderY: 0,
+    renderReady: false,
   }));
 
   if (!ctx || cards.length === 0) {
@@ -146,6 +158,9 @@ export function mountHeroSpiral(
       const slot = Math.floor(index / arms);
       const u = ((slot + card.arm * 0.38) / perArm) % 1;
       card.u = u;
+      card.hovered = false;
+      card.pinned = false;
+      card.renderReady = false;
       card.size = card.el.offsetWidth || (mobile ? 58 : 88);
     });
   }
@@ -320,31 +335,69 @@ export function mountHeroSpiral(
     for (const card of cards) {
       if (!card.visible) continue;
 
-      const position = cardPosition(card, now);
-      if (pointer && !reduceMotion.matches && finePointer.matches) {
-        const dx = position.x - pointer.x;
-        const dy = position.y - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        const targetHold = distance < 110 ? 0.12 : 1;
-        const targetScale = distance < 110 ? 1.05 : 1;
-        card.hold += (targetHold - card.hold) * 0.09;
-        card.scale += (targetScale - card.scale) * 0.12;
-      } else {
-        card.hold += (1 - card.hold) * 0.09;
-        card.scale += (1 - card.scale) * 0.12;
+      const field = cardPosition(card, now);
+      if (!card.renderReady) {
+        card.renderX = field.x;
+        card.renderY = field.y;
+        card.renderReady = true;
       }
 
-      card.u +=
-        dt * (opts.journeysPerMin / 60) * burst * card.hold +
-        (scrollDelta * opts.scrubPer1000) / 1000;
-      if (card.u > 1) card.u -= 1;
-      if (card.u < 0) card.u += 1;
+      const canHover =
+        Boolean(pointer) && !reduceMotion.matches && finePointer.matches;
+      const distance = canHover
+        ? Math.hypot(card.renderX - pointer!.x, card.renderY - pointer!.y)
+        : Number.POSITIVE_INFINITY;
 
-      const next = cardPosition(card, now);
+      if (canHover && distance < 110) {
+        if (!card.hovered) {
+          // Pin the card at its current visual position so it visibly stops.
+          card.hovered = true;
+          card.pinned = true;
+          card.pinX = card.renderX;
+          card.pinY = card.renderY;
+        }
+      } else if (card.hovered) {
+        card.hovered = false;
+      }
+
+      const targetScale = card.hovered ? 1.2 : 1;
+      card.scale += (targetScale - card.scale) * 0.14;
+
+      if (card.hovered) {
+        // Fully stopped: no conveyor, no scroll scrub, frozen screen position.
+        card.renderX = card.pinX;
+        card.renderY = card.pinY;
+      } else {
+        card.u +=
+          dt * (opts.journeysPerMin / 60) * burst +
+          (scrollDelta * opts.scrubPer1000) / 1000;
+        if (card.u > 1) card.u -= 1;
+        if (card.u < 0) card.u += 1;
+
+        const next = cardPosition(card, now);
+        if (card.pinned) {
+          // Smoothly rejoin the track after the pointer leaves.
+          card.renderX += (next.x - card.renderX) * 0.18;
+          card.renderY += (next.y - card.renderY) * 0.18;
+          if (
+            Math.hypot(next.x - card.renderX, next.y - card.renderY) < 0.5
+          ) {
+            card.renderX = next.x;
+            card.renderY = next.y;
+            card.pinned = false;
+          }
+        } else {
+          card.renderX = next.x;
+          card.renderY = next.y;
+        }
+      }
+
       const opacityValue = cardOpacity(card, elapsed).toFixed(3);
-      const zValue = String(100 + Math.round(card.u * 160));
+      const zValue = card.hovered
+        ? "400"
+        : String(100 + Math.round(card.u * 160));
 
-      card.el.style.transform = `translate3d(${(next.x - card.size / 2).toFixed(1)}px, ${(next.y - card.size / 2).toFixed(1)}px, 0) scale(${card.scale.toFixed(3)})`;
+      card.el.style.transform = `translate3d(${(card.renderX - card.size / 2).toFixed(1)}px, ${(card.renderY - card.size / 2).toFixed(1)}px, 0) scale(${card.scale.toFixed(3)})`;
       if (card.el.style.opacity !== opacityValue) {
         card.el.style.opacity = opacityValue;
       }
