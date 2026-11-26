@@ -49,7 +49,7 @@ export function mountRulerScrollbar(
   const finePointer = matchMedia("(pointer: fine)");
   const side = options.side ?? "right";
   const width = options.width ?? 60;
-  const hideBelow = options.hideBelow ?? 1100;
+  const hideBelow = options.hideBelow ?? 768;
   const labelsEvery = options.labelsEvery ?? 5;
   const transition = "transform .3s var(--ease-hud)";
 

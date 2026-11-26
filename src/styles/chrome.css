@@ -364,7 +364,7 @@
 
 /* Ruler-aware content gutter --------------------------------------------- */
 
-@media (min-width: 1100px) and (max-width: 1399px) {
+@media (min-width: 768px) and (max-width: 1399px) {
   /* Reserve the rail gutter up front so enabling the ruler cannot shift the
      page. */
   body {

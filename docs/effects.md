@@ -162,7 +162,7 @@ import { mountRulerScrollbar } from "./effects/ruler-scrollbar";
 const ruler = mountRulerScrollbar(document.querySelector("[data-ruler-root]"), {
   side: "right",
   width: 60,
-  hideBelow: 1100,
+  hideBelow: 768,
   labelsEvery: 5,
   sections: "auto", // or [{ id: "latest", label: "LATEST" }]
 });
@@ -184,8 +184,9 @@ ruler.destroy();
 - **Sections:** `[data-ruler-section]` elements are collected automatically;
   their `id` and `data-ruler-label` become dock links. Add
   `data-ruler-section="latest" data-ruler-label="LATEST"` to a section header.
-- **Visibility:** hidden below `hideBelow` (default 1100px) and when the document
-  is shorter than `1.2 × viewport`. On mobile the native scrollbar is used.
+- **Visibility:** hidden below `hideBelow` (default 768px), on coarse pointers,
+  and when the document is shorter than `1.2 × viewport`. The native scrollbar
+  is hidden everywhere, so the ruler is the only scroll affordance.
 - **Resize:** `ResizeObserver` + `window.resize` re-measure after fonts/images
   load.
 
