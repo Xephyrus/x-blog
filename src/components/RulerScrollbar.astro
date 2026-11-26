@@ -1,0 +1,39 @@
+---
+/**
+ * Progressive-enhancement ruler scrollbar. The rail is inert until the
+ * client module measures the document and activates it.
+ */
+---
+
+<div class="ruler-layer" data-ruler-root>
+  <div
+    class="ruler"
+    role="scrollbar"
+    aria-controls="main-content"
+    aria-orientation="vertical"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    aria-label="页面位置"
+    tabindex="0"
+    data-side="right"
+  >
+    <div class="ruler__backdrop" aria-hidden="true"></div>
+    <div class="ruler__track" data-ruler-track aria-hidden="true"></div>
+    <div class="ruler__window" data-ruler-window aria-hidden="true">
+      <div class="ruler__window-inner"></div>
+    </div>
+    <div class="ruler__marker" data-ruler-marker aria-hidden="true">
+      <span class="ruler__pct" data-ruler-pct></span>
+    </div>
+  </div>
+
+  <nav class="section-dock" data-section-dock aria-label="页面章节"></nav>
+</div>
+
+<script>
+  import { mountRulerScrollbar } from "../effects/ruler-scrollbar";
+
+  const root = document.querySelector<HTMLElement>("[data-ruler-root]");
+  if (root) mountRulerScrollbar(root);
+</script>

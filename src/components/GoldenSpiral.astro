@@ -5,59 +5,52 @@
  */
 ---
 
-<section class="spiral-section mt-4" aria-label="黄金回旋动画">
+<section class="spiral-section" aria-label="黄金回旋动画">
   <object
     class="spiral-object"
     type="image/svg+xml"
     data="/images/golden-spiral.svg"
     title="完美的黄金回旋"
   >
-    <img src="/images/golden-spiral.svg" alt="黄金回旋示意图" width="915" height="580" loading="lazy" />
+    <img
+      src="/images/golden-spiral.svg"
+      alt="黄金回旋示意图"
+      width="915"
+      height="580"
+      loading="lazy"
+    />
   </object>
 </section>
 
 <style>
   .spiral-section {
-    transform: rotate(-2deg);
     position: relative;
-    background-color: #fff;
-    width: 90%;
+    width: 100%;
     max-width: 915px;
-    box-shadow: -0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.3);
-    margin: 5rem auto;
-    font-size: 0;
-    background-image: linear-gradient(
-      to bottom,
-      #fff calc(1em - 1px),
-      #ccc calc(1em - 1px),
-      #ccc 1em,
-      #fff 1em
-    );
-    background-position: 0% 1em;
-    background-size: 100% 1em;
-    background-repeat: repeat-y;
+    margin: 0 auto;
+    background-color: var(--bg-raised);
+    border: 1px solid var(--line);
+    box-shadow: 12px 14px 0 color-mix(in srgb, var(--line) 55%, transparent);
+    transform: rotate(-1.2deg);
   }
 
   .spiral-section::before,
   .spiral-section::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #fff;
-    box-shadow: -0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    inset: 0;
+    background-color: var(--bg-raised);
+    border: 1px solid var(--line);
     pointer-events: none;
   }
 
   .spiral-section::before {
-    transform: rotate(-4deg);
+    transform: rotate(-3deg);
     z-index: -1;
   }
 
   .spiral-section::after {
-    transform: rotate(5deg);
+    transform: rotate(4deg);
     z-index: -2;
   }
 
@@ -73,23 +66,9 @@
 
   @media (max-width: 720px) {
     .spiral-section {
-      width: 100%;
-      margin: 2.5rem auto;
-      transform: rotate(-1deg);
+      transform: rotate(-0.6deg);
+      box-shadow: 6px 8px 0 color-mix(in srgb, var(--line) 55%, transparent);
     }
-  }
-
-  [data-bs-theme="dark"] .spiral-section,
-  [data-bs-theme="dark"] .spiral-section::before,
-  [data-bs-theme="dark"] .spiral-section::after {
-    background-color: #2a2b2e;
-    background-image: linear-gradient(
-      to bottom,
-      #2a2b2e calc(1em - 1px),
-      #3a3b3e calc(1em - 1px),
-      #3a3b3e 1em,
-      #2a2b2e 1em
-    );
   }
 
   @media (prefers-reduced-motion: reduce) {

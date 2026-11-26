@@ -2,23 +2,30 @@
   "name": "x-blog",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.23.4",
+    "pnpm": ">=12.23.0"
+  },
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro",
     "devtool-off": "astro preferences disable devToolbar",
     "devtool-on": "astro preferences enable devToolbar"
   },
   "dependencies": {
-    "@astrojs/mdx": "^5.0.6",
+    "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.3",
-    "@popperjs/core": "^2.11.8",
-    "@types/bootstrap": "^5.2.11",
-    "astro": "^6.4.8",
-    "astro-bootstrap": "^0.7.2",
-    "bootstrap": "^5.3.8",
-    "sharp": "^0.34.5"
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

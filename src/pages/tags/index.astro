@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { SITE_TITLE } from "../../consts";
 import { getAllTags } from "../../lib/posts";
+import "../../styles/blog.css";
 
 const tags = await getAllTags();
 const tagList = [...tags.entries()].sort((a, b) =>
@@ -9,72 +10,40 @@ const tagList = [...tags.entries()].sort((a, b) =>
 );
 ---
 
-<BaseLayout
-  title={`标签 | ${SITE_TITLE}`}
-  description="按标签浏览博客文章。"
->
-  <header class="blog-header">
-    <h1>标签</h1>
-    <p>共 {tagList.length} 个标签</p>
-  </header>
+<BaseLayout title={`标签 | ${SITE_TITLE}`} description="按标签浏览博客文章。">
+  <div class="page-frame">
+    <header class="page-head page-inner">
+      <p class="hud page-head__index" data-reveal>01 / INDEX</p>
+      <div class="archive-head">
+        <h1 data-reveal>标签</h1>
+        <p class="page-head__lede" data-reveal>
+          共 {tagList.length} 个标签。按拼音与字母混合排序，点击进入对应文章。
+        </p>
+      </div>
+    </header>
 
-  <ul class="all-tags">
-    {
-      tagList.map(([tag, count]) => (
-        <li>
-          <a href={`/tags/${encodeURIComponent(tag)}/`}>
-            <span class="name">#{tag}</span>
-            <span class="count">{count}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+    <div class="page-inner" style="padding-top: 0">
+      <div class="tags-index" data-reveal>
+        {
+          tagList.map(([tag, count]) => (
+            <a class="tag-row" href={`/tags/${encodeURIComponent(tag)}/`}>
+              <span class="tag-row__name">#{tag}</span>
+              <span class="tag-row__count">{count} 篇</span>
+              <svg
+                class="tag-row__arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
 </BaseLayout>
-
-<style>
-  .blog-header {
-    margin-bottom: 2rem;
-    text-align: center;
-  }
-
-  .blog-header p {
-    margin: 0;
-    color: rgb(var(--gray));
-  }
-
-  .all-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .all-tags a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4em 0.9em;
-    border-radius: 6px;
-    background: rgb(var(--gray-light));
-    text-decoration: none;
-    color: rgb(var(--gray-dark));
-  }
-
-  .all-tags a:hover {
-    color: var(--accent);
-  }
-
-  .all-tags .count {
-    font-size: 0.85rem;
-    color: rgb(var(--gray));
-  }
-
-  [data-bs-theme="dark"] .all-tags a {
-    background: var(--muted-bg-color);
-    color: var(--main-color);
-  }
-</style>

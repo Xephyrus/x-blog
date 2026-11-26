@@ -1,0 +1,131 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — extracted from getartcraft.com (2026)
+   Light/dark paper + HUD system.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Archivo Display";
+  src: url("/fonts/archivo-display.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 620;
+  font-stretch: 118%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo Wordmark";
+  src: url("/fonts/archivo-wordmark.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 750;
+  font-stretch: 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg: #f2f1ee;
+  --bg-raised: #faf9f7;
+  --bg-sunken: #e9e8e4;
+  --ink: #101014;
+  --ink-strong: #000;
+  --muted: rgba(16, 16, 20, 0.64);
+  --faint: rgba(16, 16, 20, 0.6);
+  --line: rgba(16, 16, 20, 0.16);
+  --line-strong: rgba(16, 16, 20, 0.4);
+  --accent: #2d81ff;
+  --accent-ink: #1659c4;
+  --invert-bg: #101014;
+  --invert-fg: #f2f1ee;
+  --danger: #b3261e;
+  --scanline: rgba(16, 16, 20, 0.03);
+
+  --font-display: "Archivo Display", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-wordmark: "Archivo Wordmark", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  --font-serif: "Instrument Serif", "Songti SC", "STSong", "SimSun", serif;
+
+  --nav-h: 48px;
+  --rail-w: 60px;
+  --frame: 1280px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-pad: clamp(3.5rem, 7vw, 7rem);
+  --radius-card: 18px;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-display: clamp(2.5rem, 6vw, 4.75rem);
+  --text-hero: clamp(1.9rem, 3.1vw, 2.35rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hud: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 500ms;
+
+  --shadow-card: 0 14px 34px rgba(16, 16, 20, 0.16),
+    0 2px 6px rgba(16, 16, 20, 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121316;
+  --bg-raised: #101014;
+  --bg-sunken: #060607;
+  --ink: #f2f1ee;
+  --ink-strong: #fff;
+  --muted: rgba(242, 241, 238, 0.62);
+  --faint: rgba(242, 241, 238, 0.56);
+  --line: rgba(242, 241, 238, 0.15);
+  --line-strong: rgba(242, 241, 238, 0.4);
+  --accent: #2d81ff;
+  --accent-ink: #74aaff;
+  --invert-bg: #fff;
+  --invert-fg: #0b0b0c;
+  --danger: #ff6259;
+  --scanline: rgba(255, 255, 255, 0.024);
+
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.32);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 18px;
+  }
+}

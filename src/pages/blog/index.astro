@@ -15,37 +15,42 @@ const tagList = [...tags.entries()].sort((a, b) => b[1] - a[1]);
   description="Xephyrus 的技术文章与学习笔记。"
   noReferrer={true}
 >
-  <header class="blog-header">
-    <h1>博客</h1>
-    <p>前端、工程实践与学习笔记，共 {posts.length} 篇文章</p>
-  </header>
+  <div class="page-frame">
+    <header class="page-head page-inner">
+      <p class="hud page-head__index" data-reveal>01 / ARCHIVE</p>
+      <div class="archive-head">
+        <h1 data-reveal>博客</h1>
+        <div>
+          <p class="page-head__lede" data-reveal>
+            前端、工程实践与学习笔记，按时间倒序。共 {posts.length} 篇。
+          </p>
+        </div>
+      </div>
+    </header>
 
-  {
-    tagList.length > 0 && (
-      <ul class="blog-tags-nav">
-        <li>
-          <a href="/tags/">全部标签</a>
-        </li>
-        {tagList.slice(0, 8).map(([tag, count]) => (
-          <li>
-            <a href={`/tags/${encodeURIComponent(tag)}/`}>
-              #{tag} ({count})
-            </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-
-  <section>
-    <ul class="blog-grid">
+    <div class="page-inner" style="padding-top: 0">
       {
-        posts.map((post, index) => (
-          <li>
-            <PostCard post={post} featured={index === 0} />
-          </li>
-        ))
+        tagList.length > 0 && (
+          <nav class="tag-rail" aria-label="按标签筛选">
+            <a href="/tags/">全部标签</a>
+            {tagList.slice(0, 8).map(([tag, count]) => (
+              <a href={`/tags/${encodeURIComponent(tag)}/`}>
+                #{tag} <span class="count">{count}</span>
+              </a>
+            ))}
+          </nav>
+        )
       }
-    </ul>
-  </section>
+
+      <div class="post-grid post-grid--two archive-grid">
+        {
+          posts.map((post, index) => (
+            <li>
+              <PostCard post={post} featured={index === 0} />
+            </li>
+          ))
+        }
+      </div>
+    </div>
+  </div>
 </BaseLayout>

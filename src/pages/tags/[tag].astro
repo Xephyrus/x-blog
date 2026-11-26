@@ -21,23 +21,33 @@ const posts = await getPostsByTag(tag!);
   description={`标签「${tag}」下的文章。`}
   noReferrer={true}
 >
-  <header class="blog-header">
-    <h1>#{tag}</h1>
-    <p>
-      {posts.length} 篇文章 · <a href="/tags/">全部标签</a> ·{" "}
-      <a href="/blog/">返回博客</a>
-    </p>
-  </header>
+  <div class="page-frame">
+    <header class="page-head page-inner">
+      <p class="hud page-head__index" data-reveal>01 / TAG</p>
+      <div class="archive-head">
+        <h1 data-reveal>#{tag}</h1>
+        <div>
+          <p class="page-head__lede" data-reveal>
+            {posts.length} 篇文章归在这个标签下。
+          </p>
+          <p class="tag-detail-links">
+            <a href="/tags/">全部标签</a>
+            <a href="/blog/">返回博客</a>
+          </p>
+        </div>
+      </div>
+    </header>
 
-  <section>
-    <ul class="blog-grid">
-      {
-        posts.map((post, index) => (
-          <li>
-            <PostCard post={post} featured={index === 0} />
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+    <div class="page-inner" style="padding-top: 0">
+      <div class="post-grid post-grid--two archive-grid">
+        {
+          posts.map((post, index) => (
+            <li>
+              <PostCard post={post} featured={index === 0} />
+            </li>
+          ))
+        }
+      </div>
+    </div>
+  </div>
 </BaseLayout>

@@ -6,7 +6,7 @@ const areas = Array.from({ length: 15 }, (_, index) => index);
 <div class="grid">
   {areas.map((_, index) => <div class="area" data-i={index} />)}
   <label class="wrap">
-    <input id="switch" type="checkbox" />
+    <input id="switch" type="checkbox" aria-label="切换语音助手卡片状态" />
     <div class="voice-card">
       <div class="wave"></div>
       <div class="outline"></div>

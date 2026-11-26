@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroWordmark from "../components/HeroWordmark.astro";
+import { SITE_TITLE } from "../consts";
+---
+
+<BaseLayout title={`404 | ${SITE_TITLE}`} description="页面不存在。">
+  <div class="page-frame">
+    <div class="not-found">
+      <p class="hud">ERROR / 404</p>
+      <div class="not-found__mark">
+        <HeroWordmark text="XEPHYRUS" />
+      </div>
+      <h1>这页不在图纸上。</h1>
+      <p>
+        你访问的地址不存在，或者已经被移动。回到首页，或者去博客里随便翻翻。
+      </p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href="/">回到首页</a>
+        <a class="btn btn--secondary" href="/blog/">阅读博客</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem var(--gutter);
+    text-align: center;
+  }
+
+  .not-found__mark {
+    width: 100%;
+    max-width: 560px;
+    margin: 1.5rem 0 2rem;
+    container-type: inline-size;
+  }
+
+  .not-found h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  .not-found > p {
+    max-width: 32rem;
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

@@ -4,121 +4,235 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import Voice from "../components/Voice.astro";
 import Skill from "../components/Skill.astro";
 import GoldenSpiral from "../components/GoldenSpiral.astro";
-import FormattedDate from "../components/FormattedDate.astro";
+import PostCard from "../components/PostCard.astro";
+import HeroSpiral from "../components/HeroSpiral.astro";
+import HeroWordmark from "../components/HeroWordmark.astro";
+import SectionHeader from "../components/SectionHeader.astro";
 import { skills, hobbies } from "../data/profile";
-import { getRecentPosts } from "../lib/posts";
+import { getAllPosts } from "../lib/posts";
 import "../styles/home.css";
 
-const recentPosts = await getRecentPosts(3);
+const posts = await getAllPosts();
+const recentPosts = posts.slice(0, 3);
+
+const heroItems = posts
+  .filter((post) => Boolean(post.data.heroImage))
+  .slice(0, 8)
+  .map((post) => ({ image: post.data.heroImage! }));
+
+const tiles = [
+  { label: "CSS", tone: "raised" as const },
+  { label: "TS", tone: "ink" as const },
+  { label: "ASTRO", tone: "accent" as const },
+  { label: "LIFE", tone: "sunken" as const },
+];
+
+const latestDate = posts[0]?.data.pubDate;
+const latestLabel = latestDate
+  ? latestDate
+      .toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit" })
+      .replace(/\//g, ".")
+  : "";
 ---
 
-<script>
-  const target = document.querySelector("#skills");
-  if (target) {
-    const observer = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            target.classList.add("animate");
-            observer.unobserve(target);
-          }
-        });
-      },
-      { root: null, threshold: 0.1 },
-    );
-    observer.observe(target);
-  }
-</script>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <HeroSpiral items={heroItems} tiles={tiles}>
+    <Fragment slot="overlay">
+      <p class="hud hero__hud hero__hud--tl">
+        PERSONAL BLOG · 2025—2026
+      </p>
+      <p class="hud hero__hud hero__hud--tr">
+        FRONTEND / ENGINEERING / LIFE
+      </p>
+      <p class="hud hero__hud hero__hud--bl">
+        <span class="hero__scroll-line">SCROLL / 01</span>
+      </p>
+    </Fragment>
 
-<BaseLayout
-  title={SITE_TITLE}
-  description={SITE_DESCRIPTION}
-  mainClass="container mt-0"
->
-  <Fragment slot="head">
-    <link rel="stylesheet" href="/fonts/BILLY_ARGEL_FONT/stylesheet.css" />
-  </Fragment>
+    <div class="hero__wordmark-wrap">
+      <HeroWordmark text="XEPHYRUS" />
+    </div>
 
-  <section class="home-intro mb-4">
-    <h1 class="home-title d-inline-block mb-2">Xephyrus Blog</h1>
-    <p>
-      欢迎来到 <i class="font-georgia">Xephyrus</i>{" "}
-      的博客。这里记录前端技术、工程实践与日常思考。我是一名独立开发者，能力有限，但仍希望这里的内容对你有一点帮助——感谢你的光临。
+    <h1 class="hero__title">前端、工程与日常。</h1>
+
+    <p class="hero__lede">
+      这里记录前端技术、工程实践与日常思考。我是一名独立开发者，能力有限，但仍希望这里的内容对你有一点帮助。
     </p>
-    <div class="d-flex flex-wrap gap-2">
-      <a class="btn-colorful" href="/blog/">阅读博客</a>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/blog/">
+        阅读博客
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+      <a class="btn btn--secondary" href="/about/">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 20a7 7 0 0 1 14 0"></path>
+        </svg>
+        关于我
+      </a>
+    </div>
+
+    <div class="hero__meta">
+      <a href="/rss.xml">RSS 订阅</a>
       <a
-        class="btn-colorful"
-        href="/about/"
-        style="background-image: linear-gradient(-180deg, #a78bfa, #6366f1);"
-        >关于我</a
+        href="https://github.com/Xephyrus/x-blog"
+        target="_blank"
+        rel="noopener noreferrer">GitHub</a
       >
+      <span>最近更新 · {latestLabel}</span>
     </div>
-  </section>
+  </HeroSpiral>
 
-  <div class="home-voice mb-4" aria-hidden="false">
-    <Voice />
-  </div>
-
-  {
-    recentPosts.length > 0 && (
-      <section class="mb-5">
-        <h2 class="home-section-title">最新文章</h2>
-        <ul class="recent-posts">
-          {recentPosts.map((post) => (
-            <li class="recent-post">
-              <a href={`/blog/${post.id}/`}>
-                <h3>{post.data.title}</h3>
-                <p>{post.data.description}</p>
-                <div class="meta">
-                  <FormattedDate date={post.data.pubDate} />
-                </div>
+  <div class="page-frame">
+    <section class="section" aria-labelledby="latest-title">
+      <SectionHeader
+        id="latest"
+        index="01"
+        label="LATEST"
+        hint="最新文章"
+      />
+      <div class="section__body">
+        <div class="section__intro">
+          <h2 class="section__title" id="latest-title" data-reveal>
+            最近写下的。
+          </h2>
+          <div>
+            <p class="section__lede" data-reveal>
+              前端、工程实践与学习笔记，按时间倒序。共 {posts.length} 篇。
+            </p>
+            <p class="home-section-cta">
+              <a class="text-link" href="/blog/">
+                全部文章
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
               </a>
-            </li>
-          ))}
-        </ul>
-        <div class="text-center mt-3">
-          <a class="link-more" href="/blog/">
-            查看全部文章
-            <span class="link-more-arrow" aria-hidden="true">→</span>
-          </a>
+            </p>
+          </div>
         </div>
-      </section>
-    )
-  }
 
-  <div id="skills" class="row mb-4">
-    <div class="col-lg-6 mb-3">
-      <h2 class="home-section-title">我的技能</h2>
-      <div class="skill-container glass-card">
-        {
-          skills.map((skill) => (
-            <Skill
-              name={skill.name}
-              percent={skill.percent}
-              delay={skill.delay}
-            />
-          ))
-        }
+        <div class="post-grid">
+          {
+            recentPosts.map((post) => (
+              <PostCard post={post} />
+            ))
+          }
+        </div>
       </div>
-    </div>
-    <div class="col-lg-6 mb-4">
-      <h2 class="home-section-title">我的爱好</h2>
-      <div class="skill-container glass-card">
-        {
-          hobbies.map((hobby) => (
-            <Skill
-              name={hobby.name}
-              percent={hobby.percent}
-              delay={hobby.delay}
-            />
-          ))
-        }
+    </section>
+
+    <section class="section" aria-labelledby="stack-title">
+      <SectionHeader id="stack" index="02" label="STACK" hint="技能与工具" />
+      <div class="section__body">
+        <div class="section__intro">
+          <h2 class="section__title" id="stack-title" data-reveal>
+            每天在用的，和让我放松的。
+          </h2>
+          <p class="section__lede" data-reveal>
+            左边是吃饭的工具，右边是不写代码时也会做的事。百分比只是自我评估，不必当真。
+          </p>
+        </div>
+
+        <div class="stack-grid corners">
+          <div class="stack-panel">
+            <div class="stack-panel__head">
+              <h3 class="stack-panel__title">技能</h3>
+              <span class="hud hud--faint">05 ITEMS</span>
+            </div>
+            {
+              skills.map((skill) => (
+                <Skill
+                  name={skill.name}
+                  percent={skill.percent}
+                  delay={skill.delay}
+                />
+              ))
+            }
+          </div>
+
+          <div class="stack-panel">
+            <div class="stack-panel__head">
+              <h3 class="stack-panel__title">爱好</h3>
+              <span class="hud hud--faint">05 ITEMS</span>
+            </div>
+            {
+              hobbies.map((hobby) => (
+                <Skill
+                  name={hobby.name}
+                  percent={hobby.percent}
+                  delay={hobby.delay}
+                />
+              ))
+            }
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="col-12">
-      <h2 class="home-section-title">完美的黄金回旋</h2>
-      <GoldenSpiral />
-    </div>
+    </section>
+
+    <section class="section" aria-labelledby="voice-title">
+      <SectionHeader id="voice" index="03" label="VOICE" hint="声音实验" />
+      <div class="section__body">
+        <div class="section__intro">
+          <h2 class="section__title" id="voice-title" data-reveal>
+            一个纯 CSS 的交互标本。
+          </h2>
+          <p class="section__lede" data-reveal>
+            点击卡片，让声音的波形、圆环与文字一起动起来。这里保留它作为前端实验的展示位。
+          </p>
+        </div>
+
+        <div class="voice-stage corners">
+          <div class="voice-stage__bar">
+            <span class="hud">VOICE UI / SPECIMEN 03</span>
+            <span class="hud voice-stage__hint">CLICK TO ACTIVATE</span>
+          </div>
+          <div class="home-voice">
+            <Voice />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="spiral-title">
+      <SectionHeader id="spiral" index="04" label="SPIRAL" hint="黄金回旋" />
+      <div class="section__body">
+        <div class="section__intro">
+          <h2 class="section__title" id="spiral-title" data-reveal>
+            完美的黄金回旋。
+          </h2>
+          <p class="section__lede" data-reveal>
+            一条用黄金比例画出的曲线。它和首屏的螺旋不是同一套代码，但共享同一个执念。
+          </p>
+        </div>
+
+        <div class="spiral-stage corners">
+          <GoldenSpiral />
+        </div>
+      </div>
+    </section>
   </div>
 </BaseLayout>

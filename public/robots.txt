@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://xephyrus.netlify.app/sitemap-index.xml

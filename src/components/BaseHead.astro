@@ -1,8 +1,12 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
-import "bootstrap/dist/css/bootstrap.css";
-import "../styles/global.css";
+// Global CSS is imported here so every page receives it through BaseLayout.
+// Bootstrap is kept temporarily as a bridge for the pages that are migrated
+// in Phase 5; the new design system loads after it.
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/chrome.css";
+import "../styles/effects.css";
+import "../styles/cards.css";
 import { SITE_TITLE } from "../consts";
 import FallbackImage from "../assets/blog-placeholder-1.jpg";
 import type { ImageMetadata } from "astro";
@@ -16,12 +20,15 @@ interface Props {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { title, description, image = FallbackImage } = Astro.props;
+const ogImage = new URL(image.src, Astro.url);
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="shortcut icon" href="/favicon.ico" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
   rel="alternate"
@@ -31,7 +38,28 @@ const { title, description, image = FallbackImage } = Astro.props;
 />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font preloads -->
+<!-- Fonts -->
+<link
+  rel="preload"
+  href="/fonts/archivo-wordmark.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/archivo-display.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/inter-latin.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -46,14 +74,19 @@ const { title, description, image = FallbackImage } = Astro.props;
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image.src, Astro.url)} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:site_name" content={SITE_TITLE} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image.src, Astro.url)} />
+<meta property="twitter:image" content={ogImage} />
+
+<!-- Theme -->
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
 
 <!-- Manifest -->
 <link
@@ -126,9 +159,9 @@ const { title, description, image = FallbackImage } = Astro.props;
   href="/favicons/favicon-16x16.png"
 />
 <link rel="manifest" href="/favicons/manifest.json" />
-<meta name="msapplication-TileColor" content="#ffffff" />
+<meta name="msapplication-TileColor" content="#f2f1ee" />
 <meta name="msapplication-TileImage" content="/favicons/ms-icon-144x144.png" />
-<meta name="theme-color" content="#ffffff" />
+
 <script type="speculationrules">
-{ "prefetch": [{ "source": "document", "eagerness": "moderate" }] }
+  { "prefetch": [{ "source": "document", "eagerness": "moderate" }] }
 </script>

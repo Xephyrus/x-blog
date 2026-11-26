@@ -2,7 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import CosmicBackground from "../components/CosmicBackground.astro";
+import RulerScrollbar from "../components/RulerScrollbar.astro";
 import CodeBlocks from "../components/CodeBlocks.astro";
 import type { ImageMetadata } from "astro";
 import "../styles/code.css";
@@ -32,13 +32,18 @@ const {
     <script is:inline>
       (() => {
         const stored = localStorage.getItem("theme") || "auto";
-        const theme =
-          stored === "auto"
-            ? window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light"
-            : stored;
-        document.documentElement.dataset.bsTheme = theme;
+        const pref =
+          stored === "light" || stored === "dark" || stored === "auto"
+            ? stored
+            : "auto";
+        const dark =
+          pref === "dark" ||
+          (pref === "auto" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const root = document.documentElement;
+        root.dataset.theme = dark ? "dark" : "light";
+        root.dataset.themePref = pref;
+        root.classList.add("js");
       })();
     </script>
     <BaseHead title={title} description={description} image={image} />
@@ -46,13 +51,22 @@ const {
     <slot name="head" />
   </head>
   <body>
-    <CosmicBackground />
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <Header />
-    <main id="main-content" class={mainClass} role="main" tabindex="-1">
+    <main
+      id="main-content"
+      class:list={["site-main", mainClass]}
+      role="main"
+      tabindex="-1"
+    >
       <slot />
     </main>
     <Footer />
     <CodeBlocks />
+    <RulerScrollbar />
+    <script>
+      import { initReveal } from "../effects/reveal";
+      initReveal();
+    </script>
   </body>
 </html>

@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 import FormattedDate from "./FormattedDate.astro";
 import TagList from "./TagList.astro";
-import { Image } from "astro:assets";
 
 interface Props {
   post: CollectionEntry<"blog">;
@@ -10,99 +10,46 @@ interface Props {
 }
 
 const { post, featured = false } = Astro.props;
-const { title, description, pubDate, heroImage, tags } = post.data;
+const { title, description, pubDate, heroImage, tags, category } = post.data;
 ---
 
-<article class:list={["post-card", { featured }]}>
-  <a href={`/blog/${post.id}/`} class="post-card-link">
+<article class:list={["post-card", { "post-card--featured": featured }]}>
+  <a href={`/blog/${post.id}/`} class="post-card__link">
     {
       heroImage && (
-        <Image
-          class="post-card-image"
-          width={featured ? 960 : 720}
-          height={featured ? 480 : 360}
-          src={heroImage}
-          alt=""
-        />
+        <div class="post-card__media">
+          <Image
+            src={heroImage}
+            width={featured ? 1200 : 720}
+            height={featured ? 620 : 450}
+            alt=""
+            loading={featured ? "eager" : "lazy"}
+            decoding="async"
+          />
+        </div>
       )
     }
-    <div class="post-card-body">
-      <h2 class="post-card-title">{title}</h2>
-      {description && <p class="post-card-desc">{description}</p>}
-      <p class="post-card-date">
-        <FormattedDate date={pubDate} />
+    <div class="post-card__body">
+      <p class="hud post-card__meta">
+        {category && <span>{category}</span>}
+        <span><FormattedDate date={pubDate} /></span>
       </p>
+      <h2 class="post-card__title">{title}</h2>
+      {description && <p class="post-card__desc">{description}</p>}
+      <span class="post-card__more hud">
+        阅读
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </span>
     </div>
   </a>
   {tags && tags.length > 0 && <TagList tags={tags} />}
 </article>
-
-<style>
-  .post-card {
-    width: 100%;
-  }
-
-  .post-card-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .post-card-image {
-    width: 100%;
-    margin-bottom: 0.75rem;
-    border-radius: 12px;
-    object-fit: cover;
-    aspect-ratio: 2 / 1;
-    transition: box-shadow 0.2s ease;
-  }
-
-  .post-card-title {
-    margin: 0 0 0.35em;
-    color: rgb(var(--black));
-    line-height: 1.25;
-    font-size: 1.25rem;
-    transition: color 0.2s ease;
-  }
-
-  .featured .post-card-title {
-    font-size: 2rem;
-    text-align: center;
-  }
-
-  .featured .post-card-desc,
-  .featured .post-card-date {
-    text-align: center;
-  }
-
-  .post-card-desc {
-    margin: 0 0 0.35em;
-    color: rgb(var(--gray));
-    font-size: 0.95rem;
-    line-height: 1.5;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .post-card-date {
-    margin: 0;
-    color: rgb(var(--gray));
-    font-size: 0.9rem;
-  }
-
-  .post-card-link:hover .post-card-title {
-    color: rgb(var(--accent));
-  }
-
-  .post-card-link:hover .post-card-image {
-    box-shadow: var(--box-shadow);
-  }
-
-  @media (max-width: 720px) {
-    .featured .post-card-title {
-      font-size: 1.4rem;
-    }
-  }
-</style>

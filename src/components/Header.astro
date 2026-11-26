@@ -1,252 +1,258 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
+import Monogram from "./Monogram.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 import { SITE_TITLE } from "../consts";
-import "../styles/header.css";
-import { Dropdown, Button } from "astro-bootstrap";
-import type { DropdownItemType } from "astro-bootstrap";
 
-const items: DropdownItemType[] = [
-  {
-    text: "X (Formerly Twitter)",
-    href: "https://x.com/maoshen63787226",
-  },
+const socials = [
+  { text: "X / Twitter", href: "https://x.com/maoshen63787226" },
   {
     text: "Facebook",
     href: "https://www.facebook.com/profile.php?id=100082298897739",
   },
-  {
-    text: "Github",
-    href: "https://github.com/Xephyrus/x-blog",
-  },
+  { text: "GitHub", href: "https://github.com/Xephyrus/x-blog" },
 ];
 
-const themes: DropdownItemType[] = [
-  { text: "浅色", href: "#sun-fill" },
-  { text: "深色", href: "#moon-stars-fill" },
-  { text: "自动", href: "#circle-half" },
+const links = [
+  { href: "/", text: "首页", index: "01" },
+  { href: "/blog", text: "博客", index: "02" },
+  { href: "/tags", text: "标签", index: "03" },
+  { href: "/about", text: "关于", index: "04" },
 ];
-const target = "navbarSupportedContent";
 ---
 
-<script>
-  import "bootstrap/js/dist/collapse";
-  import "bootstrap/js/dist/dropdown";
-</script>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label={SITE_TITLE}>
+      <Monogram class="brand__mark" />
+      <span class="brand__name">XEPHYRUS</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      {
+        links.map((link) => (
+          <HeaderLink href={link.href}>{link.text}</HeaderLink>
+        ))
+      }
+    </nav>
+
+    <div class="site-actions">
+      <a class="icon-btn" href="/rss.xml" aria-label="RSS 订阅" title="RSS 订阅">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path>
+          <circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"
+          ></circle>
+        </svg>
+      </a>
+      <ThemeToggle />
+      <a class="btn btn--primary site-cta" href="/blog/">阅读博客</a>
+      <button
+        type="button"
+        class="menu-btn"
+        data-menu-open
+        aria-controls="site-menu"
+        aria-expanded="false"
+        aria-label="打开菜单"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="site-menu" class="site-menu" data-menu aria-label="站点菜单">
+  <div class="site-menu__head">
+    <a class="brand" href="/" aria-label={SITE_TITLE}>
+      <Monogram class="brand__mark" />
+      <span class="brand__name">XEPHYRUS</span>
+    </a>
+    <button
+      type="button"
+      class="icon-btn"
+      data-menu-close
+      aria-label="关闭菜单"
+      style="border-left: 1px solid var(--line)"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="site-menu__body">
+    <ul class="site-menu__links">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} data-menu-link>
+              {link.text}
+              <span>{link.index}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="site-menu__meta">
+      <div class="site-menu__theme" role="group" aria-label="主题">
+        <button type="button" data-theme-set="light">浅色</button>
+        <button type="button" data-theme-set="dark">深色</button>
+        <button type="button" data-theme-set="auto">跟随系统</button>
+      </div>
+
+      <ul class="site-menu__socials">
+        {
+          socials.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.text}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+
+      <p class="hud hud--faint">
+        Xephyrus Blog · Frontend / Engineering / Life
+      </p>
+    </div>
+  </div>
+</dialog>
 
 <script>
-  const themeList = [
-    { text: "light", href: "#sun-fill" },
-    { text: "dark", href: "#moon-stars-fill" },
-    { text: "auto", href: "#circle-half" },
-  ] as const;
+  const root = document.documentElement;
+  const order = ["light", "dark", "auto"] as const;
+  type Theme = (typeof order)[number];
 
-  function resolveTheme(theme: string) {
+  function isTheme(value: string | null | undefined): value is Theme {
+    return value === "light" || value === "dark" || value === "auto";
+  }
+
+  function resolve(theme: Theme) {
     if (theme === "auto") {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
+      return matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light";
     }
     return theme;
   }
 
-  function applyTheme(stored: string) {
-    document.documentElement.dataset.bsTheme = resolveTheme(stored);
+  function label(theme: Theme) {
+    return theme === "light"
+      ? "浅色"
+      : theme === "dark"
+        ? "深色"
+        : "跟随系统";
   }
 
-  function toggleTheme(index: number) {
-    if (index < 0) return;
-    const item = themeList[index];
-    localStorage.setItem("theme", item.text);
-    applyTheme(item.text);
+  function sync(theme: Theme) {
+    root.dataset.themePref = theme;
+    document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((el) => {
+      el.dataset.themePref = theme;
+      el.setAttribute("aria-label", `切换主题（当前：${label(theme)}）`);
+      el.setAttribute("title", `切换主题（当前：${label(theme)}）`);
+    });
     document
-      .querySelector(".toggle-theme .nav-link svg use")
-      ?.setAttribute("href", item.href);
+      .querySelectorAll<HTMLElement>("[data-theme-set]")
+      .forEach((el) => {
+        el.setAttribute(
+          "aria-pressed",
+          String(el.dataset.themeSet === theme),
+        );
+      });
   }
 
-  const stored =
-    localStorage.getItem("theme") ??
-    (themeList.some((t) => t.text === "auto") ? "auto" : "light");
-  const initialIndex = Math.max(
-    0,
-    themeList.findIndex((item) => item.text === stored),
-  );
-  toggleTheme(initialIndex);
+  function apply(theme: Theme) {
+    root.dataset.theme = resolve(theme);
+    localStorage.setItem("theme", theme);
+    root.classList.add("is-theme-switching");
+    window.setTimeout(() => root.classList.remove("is-theme-switching"), 40);
+    sync(theme);
+  }
 
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", () => {
-    if (localStorage.getItem("theme") === "auto") applyTheme("auto");
+  function current(): Theme {
+    const stored = localStorage.getItem("theme");
+    return isTheme(stored) ? stored : "auto";
+  }
+
+  sync(current());
+
+  document
+    .querySelectorAll<HTMLElement>("[data-theme-toggle]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const active = root.dataset.themePref as Theme | undefined;
+        const from = isTheme(active) ? active : current();
+        apply(order[(order.indexOf(from) + 1) % order.length]);
+      });
+    });
+
+  document
+    .querySelectorAll<HTMLElement>("[data-theme-set]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = button.dataset.themeSet;
+        if (isTheme(next)) apply(next);
+      });
+    });
+
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (root.dataset.themePref === "auto") apply("auto");
   });
 
-  const options = [
-    ...document.querySelectorAll(".toggle-theme .dropdown-menu-start .btn"),
-  ];
-  options.forEach((btn, index) => {
-    btn.addEventListener("click", () => {
-      document
-        .querySelector(".toggle-theme .dropdown-menu-start .btn.active")
-        ?.classList.remove("active");
-      toggleTheme(index);
-      btn.classList.add("active");
-    });
-    if (themeList[index].text === stored) {
-      btn.classList.add("active");
-    }
+  window.addEventListener("pageshow", () => sync(current()));
+
+  // Mobile menu ------------------------------------------------------------
+  const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
+  const openButton = document.querySelector<HTMLElement>("[data-menu-open]");
+  const closeButton = document.querySelector<HTMLElement>("[data-menu-close]");
+
+  function openMenu() {
+    menu?.showModal();
+    openButton?.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMenu() {
+    menu?.close();
+    openButton?.setAttribute("aria-expanded", "false");
+  }
+
+  openButton?.addEventListener("click", openMenu);
+  closeButton?.addEventListener("click", closeMenu);
+
+  menu?.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  menu?.addEventListener("click", (event) => {
+    if (event.target === menu) closeMenu();
+  });
+
+  menu?.addEventListener("close", () => {
+    openButton?.setAttribute("aria-expanded", "false");
   });
 </script>
-
-<header>
-  <nav
-    class="navbar navbar-top navbar-expand-lg fixed-top bg-body-tertiary px-4"
-  >
-    <div class="container">
-      <div class="navbar-brand">
-        <a href="/" aria-label={SITE_TITLE} class="navbar-logo">
-          <img src="/logo-transparent-bg.png" loading="eager" alt="X Blog" />
-          <span class="sr-only">{SITE_TITLE}</span>
-        </a>
-      </div>
-      <button
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target={`#${target}`}
-        aria-controls={`#${target}`}
-        aria-expanded="false"
-        aria-label="展开或收起导航"
-        class="navbar-toggler"
-        ><svg
-          width="18"
-          height="18"
-          class="d-block"
-          aria-hidden="true"
-          fill="currentColor"
-          data-viewbox="0 0 1024 1024"
-          viewBox="0 0 1024 1024"
-        >
-          <path
-            d="M230.60033 921.5c-28.3 0.3-51.4-22.4-51.7-50.6-0.3-28.3 22.4-51.4 50.6-51.7H972.80033c28.3 0.3 50.9 23.5 50.6 51.7-0.3 27.8-22.8 50.3-50.6 50.6H230.60033zM51.40033 563.2C23.10033 563.2 0.20033 540.3 0.20033 512c0-28.3 22.9-51.2 51.2-51.2h921.4c28.3 0 51.2 22.9 51.2 51.2 0 28.3-22.9 51.2-51.2 51.2H51.40033z m0-358.3c-28.3 0.1-51.3-22.7-51.4-51-0.1-28.3 22.7-51.3 51-51.4h921.9c28.3 0.1 51.1 23.1 51 51.4-0.1 28.1-22.9 50.8-51 51H51.40033z"
-          >
-          </path>
-        </svg></button
-      >
-      <div id={target} class="collapse navbar-collapse">
-        <ul class="navbar-nav me-auto mb-lg-0">
-          <li class="nav-item">
-            <HeaderLink href="/" class="nav-link">首页</HeaderLink>
-          </li>
-          <li class="nav-item">
-            <HeaderLink href="/blog" class="nav-link">博客</HeaderLink>
-          </li>
-          <li class="nav-item">
-            <HeaderLink href="/tags" class="nav-link">标签</HeaderLink>
-          </li>
-          <li class="nav-item">
-            <HeaderLink href="/about" class="nav-link">关于</HeaderLink>
-          </li>
-          <li class="nav-item">
-            <Dropdown>
-              <Dropdown.Header class="nav-link">
-                社交媒体<svg
-                  width="20"
-                  height="20"
-                  class="dropdown-icon ms-1"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                    clip-rule="evenodd"></path>
-                </svg>
-              </Dropdown.Header>
-              <Dropdown.Menu class="dropdown-menu-start p-1 mt-lg-2">
-                {
-                  items.map((item) => (
-                    <Dropdown.Item class="px-4 py-2 small" href={item.href}>
-                      {item.text}
-                    </Dropdown.Item>
-                  ))
-                }
-              </Dropdown.Menu>
-            </Dropdown>
-          </li>
-        </ul>
-        <ul class="navbar-right nav navbar-nav ml-20">
-          <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-            <symbol id="circle-half" viewBox="0 0 16 16">
-              <path
-                fill="currentColor"
-                d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"
-              ></path>
-            </symbol>
-            <symbol id="moon-stars-fill" viewBox="0 0 16 16">
-              <path
-                fill="currentColor"
-                d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"
-              ></path>
-              <path
-                fill="currentColor"
-                d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"
-              ></path>
-            </symbol>
-            <symbol id="sun-fill" viewBox="0 0 16 16">
-              <path
-                fill="currentColor"
-                d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"
-              ></path>
-            </symbol>
-            <symbol id="rss" viewBox="0 0 24 24">
-              <path
-                d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0-2 0M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"></path>
-            </symbol>
-          </svg>
-          <li class="nav-item">
-            <Dropdown class="toggle-theme" aria-label="切换浅色 / 深色主题">
-              <Dropdown.Header class="nav-link">
-                <svg class="bi" width="20" height="20"
-                  ><use href="#sun-fill"></use></svg
-                >
-                <span class="sr-only">切换浅色 / 深色主题</span>
-              </Dropdown.Header>
-              <Dropdown.Menu class="dropdown-menu-start p-1 mt-lg-2">
-                {
-                  themes.map((item) => (
-                    <Dropdown.Item class="p-0">
-                      <Button
-                        variant="light"
-                        class="d-flex align-items-center px-4 py-2 small w-100"
-                        data-option={item.text}
-                      >
-                        <svg
-                          class="bi me-2 opacity-50 theme-icon"
-                          width="16"
-                          height="16"
-                        >
-                          <use href={item.href} />
-                        </svg>
-                        {item.text}
-                      </Button>
-                    </Dropdown.Item>
-                  ))
-                }
-              </Dropdown.Menu>
-            </Dropdown>
-          </li>
-          <li class="nav-item">
-            <a href="/rss.xml" class="nav-link ml-10px" aria-label="RSS 订阅">
-              <svg width="24" height="24" aria-hidden="true"
-                ><use href="#rss"></use></svg
-              >
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-</header>

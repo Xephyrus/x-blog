@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface SpiralItem {
+  image: ImageMetadata;
+}
+
+interface SpiralTile {
+  label: string;
+  tone?: "ink" | "accent" | "raised" | "sunken";
+}
+
+interface Props {
+  items: SpiralItem[];
+  tiles?: SpiralTile[];
+}
+
+const { items, tiles = [] } = Astro.props;
+const total = items.length + tiles.length;
+---
+
+<section
+  class="hero"
+  data-hero-spiral
+  data-card-total={total}
+  aria-label="首屏"
+>
+  <canvas class="hero__canvas" data-spiral-underlay aria-hidden="true"></canvas>
+
+  <div class="hero__cards" aria-hidden="true">
+    {
+      items.map((item, index) => (
+        <div
+          class="spiral-card"
+          data-spiral-card
+          data-slot={index}
+          data-kind="image"
+        >
+          <Image
+            src={item.image}
+            width={240}
+            height={240}
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      ))
+    }
+    {
+      tiles.map((tile, index) => (
+        <div
+          class="spiral-card spiral-card--tile"
+          data-spiral-card
+          data-slot={items.length + index}
+          data-kind="tile"
+          data-tone={tile.tone ?? "sunken"}
+        >
+          <span>{tile.label}</span>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="hero__blur" aria-hidden="true"></div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <slot name="overlay" />
+
+  <div class="hero__content">
+    <slot />
+  </div>
+</section>
+
+<script>
+  import { mountHeroSpiral } from "../effects/hero-spiral";
+
+  const root = document.querySelector<HTMLElement>("[data-hero-spiral]");
+  if (root) mountHeroSpiral(root);
+</script>

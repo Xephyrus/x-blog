@@ -1,6 +1,5 @@
 ---
 import Page from "../layouts/Page.astro";
-import AboutHeroImage from "../assets/blog-placeholder-about.jpg";
 import { timeline, skills } from "../data/profile";
 import { SITE_AUTHOR } from "../consts";
 ---
@@ -8,7 +7,6 @@ import { SITE_AUTHOR } from "../consts";
 <Page
   title="关于我"
   description={`${SITE_AUTHOR} 的自我介绍：前端开发者，热爱学习与分享。`}
-  heroImage={AboutHeroImage}
 >
   <p>
     我叫 <strong>{SITE_AUTHOR}</strong>，出生于湖南怀化下辖的一个小村庄。少年时期便对编程产生了浓厚的兴趣，并在大学接受了系统的计算机教育。通过自学，我掌握了多种前端技术栈，包括
@@ -21,8 +19,9 @@ import { SITE_AUTHOR } from "../consts";
   <h2>成长轨迹</h2>
   <ul class="timeline">
     {
-      timeline.map((item) => (
+      timeline.map((item, index) => (
         <li>
+          <span class="timeline__index">{String(index + 1).padStart(2, "0")}</span>
           <strong>{item.year}</strong>
           <span>{item.text}</span>
         </li>
@@ -37,8 +36,10 @@ import { SITE_AUTHOR } from "../consts";
 
   <h2>这个博客</h2>
   <p>
-    本站使用 <a href="https://astro.build/" target="_blank" rel="noopener">Astro</a>{" "}
-    构建，托管于 Netlify。内容以 Markdown / MDX 管理，主题支持浅色与深色模式。你可以在
+    本站使用 <a href="https://astro.build/" target="_blank" rel="noopener"
+      >Astro</a
+    >{" "}
+    构建，托管于 Netlify。内容以 Markdown / MDX 管理，主题支持浅色、深色与跟随系统。你可以在
     <a href="/blog/">博客</a> 阅读文章，或通过
     <a href="/rss.xml">RSS</a> 订阅更新。
   </p>
@@ -48,64 +49,101 @@ import { SITE_AUTHOR } from "../consts";
       >GitHub</a
     >。欢迎交流、提 Issue，或只是随便逛逛。
   </p>
+
+  <div class="signature">
+    <img
+      src="/logo-transparent-bg.png"
+      width="220"
+      height="98"
+      alt="Xephyrus 签名"
+      loading="lazy"
+    />
+    <p class="hud hud--faint">XEPHYRUS · EST. 2025</p>
+  </div>
 </Page>
 
 <style>
   .timeline {
     list-style: none;
-    margin: 0 0 2em;
+    margin: 0 0 2.5rem;
     padding: 0;
-    border-left: 2px solid rgb(var(--gray-light));
+    border-top: 1px solid var(--line);
   }
 
   .timeline li {
-    position: relative;
-    padding: 0 0 1.25em 1.25em;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(6rem, 0.4fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .timeline li::before {
-    content: "";
-    position: absolute;
-    left: -0.4em;
-    top: 0.45em;
-    width: 0.65em;
-    height: 0.65em;
-    border-radius: 50%;
-    background: var(--accent);
+  .timeline__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    color: var(--faint);
   }
 
   .timeline strong {
-    display: block;
-    margin-bottom: 0.2em;
-    color: rgb(var(--black));
+    color: var(--ink-strong);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 620;
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
   }
 
-  .timeline span {
-    color: rgb(var(--gray));
+  .timeline span:last-child {
+    color: var(--muted);
     font-size: 0.95rem;
+    line-height: 1.7;
   }
 
   .skills-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
     list-style: none;
-    margin: 0 0 2em;
+    margin: 0 0 2.5rem;
     padding: 0;
   }
 
   .skills-list li {
-    padding: 0.3em 0.75em;
-    border-radius: 4px;
-    background: rgb(var(--gray-light));
-    font-size: 0.9rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
-  [data-bs-theme="dark"] .skills-list li {
-    background: var(--muted-bg-color);
+  .signature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
   }
 
-  [data-bs-theme="dark"] .timeline {
-    border-left-color: var(--main-border-color);
+  .signature img {
+    width: 220px;
+    height: auto;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0.75;
+  }
+
+  @media (max-width: 640px) {
+    .timeline li {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .timeline span:last-child {
+      grid-column: 2;
+    }
   }
 </style>

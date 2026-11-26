@@ -1,0 +1,218 @@
+# Reusable Effects
+
+Two signature effects are isolated in [`src/effects/`](../src/effects). Both are
+plain TypeScript with no framework, no GSAP, no Lenis, and no build-time magic.
+Copy the TS file and the matching CSS block into another project and call the
+mount function from any client entry point.
+
+- [`hero-spiral.ts`](../src/effects/hero-spiral.ts) — rotating card field.
+- [`ruler-scrollbar.ts`](../src/effects/ruler-scrollbar.ts) — ruler scrollbar.
+- [`reveal.ts`](../src/effects/reveal.ts) — tiny IntersectionObserver reveal.
+
+The Astro wrappers (`HeroSpiral.astro`, `RulerScrollbar.astro`) only render the
+DOM contract and call the mount function. They can be replaced with any
+markup that matches the contract below.
+
+---
+
+## Hero spiral
+
+### Contract
+
+```html
+<section data-hero-spiral>
+  <canvas data-spiral-underlay aria-hidden="true"></canvas>
+  <div class="hero__cards" aria-hidden="true">
+    <div class="spiral-card" data-spiral-card>…image…</div>
+    <div class="spiral-card spiral-card--tile" data-spiral-card>CSS</div>
+  </div>
+  <div class="hero__blur" aria-hidden="true"></div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__content"><!-- wordmark, h1, CTAs --></div>
+</section>
+```
+
+- `[data-hero-spiral]` must be `position: relative` and have a real height
+  (`min-height: calc(100svh - 48px)` on this site).
+- Every card needs `position:absolute; top:0; left:0; width/height` set by CSS.
+  The module writes only `transform`, `opacity`, `filter`, `z-index` and
+  `display`.
+- Cards are decorative. Do not put focusable controls inside them; the example
+  uses `aria-hidden="true"` on the cards wrapper.
+- The scrim layer sits above cards and below content. `.hero__blur` is kept as
+  an optional styling hook but disabled by default: a live backdrop blur over
+  the moving canvas is the most expensive thing on the page.
+
+### API
+
+```ts
+import { mountHeroSpiral } from "./effects/hero-spiral";
+
+const spiral = mountHeroSpiral(document.querySelector("[data-hero-spiral]"), {
+  arms: 6,
+  turns: 1.05,
+  rMax: 0.68,            // × half-diagonal
+  birth: 0.08,           // birth radius × rMax
+  spinDegPerMin: -50,
+  journeysPerMin: 0.57,
+  scrubPer1000: 0.2,
+  wobblePx: 6,
+  wobbleHz: 0.25,
+  introDuration: 1.8,
+  mobileArms: 3,
+  mobileCardLimit: 8,
+  yScale: 0.82,          // vertical squash so the field fits a landscape hero
+});
+
+spiral.pause();
+spiral.resume();
+spiral.replay();
+spiral.destroy();
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `arms` | `6` | Spiral arms on desktop |
+| `mobileArms` | `3` | Arms below 720px |
+| `turns` | `1.05` | Revolutions from birth to outer edge |
+| `rMax` | `0.68` | Outer radius × half-diagonal |
+| `birth` | `0.08` | Birth radius × rMax |
+| `spinDegPerMin` | `-50` | Global rotation |
+| `journeysPerMin` | `0.57` | Conveyor speed |
+| `scrubPer1000` | `0.2` | Extra journey per 1000px of scroll |
+| `wobblePx` / `wobbleHz` | `6` / `0.25` | Idle drift |
+| `introDuration` | `1.8` | Reveal wave duration |
+| `mobileCardLimit` | `8` | Visible cards on mobile |
+| `yScale` | `0.82` | Vertical squash |
+
+### Behaviour
+
+- Cards travel from the birth radius outward along their arm. When `u` wraps
+  from 1 to 0 the card fades at the edge, so the teleport is invisible.
+- The first 1.8s is an intro wave from the centre outward; cards start slightly
+  displaced and fade in.
+- Scrolling adds to every card's conveyor progress (reversible).
+- Pointer hover slows the card nearest the cursor and scales it slightly. This
+  is disabled on coarse pointers and for reduced motion.
+- The loop pauses when the hero is offscreen or the tab is hidden.
+- Canvas DPR is capped at 2. Underlay lines use six per-arm colors; the light
+  theme alpha is `0.16`, dark theme `0.52`.
+
+### Performance notes
+
+- 12 DOM cards + one canvas is the intended budget. The module reads layout only
+  in `layout()`/resize, never inside the rAF loop.
+- Idle drift renders at 20fps; while the page is scrolling it temporarily runs
+  at display rate so the scroll scrub feels direct. The underlay redraws at
+  roughly 12fps and uses cached `Path2D` geometry, which is invisible at its
+  sub-degree-per-second rotation speed.
+- Keep card images small (320×320 WebP here). `loading="eager"` is fine for 8
+  hero covers; avoid 30+ large images.
+- Do not apply CSS transitions to the card's `transform`; the loop updates it
+  every frame.
+
+### Reduced motion / no JS
+
+With `prefers-reduced-motion: reduce`, the module renders one static frame and
+does not start rAF. Without JS, cards stay at `opacity: 0`; the rest of the hero
+(wordmark, heading, CTAs) is normal HTML and remains usable.
+
+---
+
+## Ruler scrollbar
+
+### Contract
+
+```html
+<div class="ruler-layer" data-ruler-root>
+  <div class="ruler" role="scrollbar" aria-controls="main-content"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+       aria-label="页面位置" tabindex="0" data-side="right">
+    <div class="ruler__backdrop" aria-hidden="true"></div>
+    <div class="ruler__track" data-ruler-track aria-hidden="true"></div>
+    <div class="ruler__window" data-ruler-window aria-hidden="true">
+      <div class="ruler__window-inner"></div>
+    </div>
+    <div class="ruler__marker" data-ruler-marker aria-hidden="true">
+      <span class="ruler__pct" data-ruler-pct></span>
+    </div>
+  </div>
+  <nav class="section-dock" data-section-dock aria-label="页面章节"></nav>
+</div>
+```
+
+The module generates all 101 ticks, labels, odometer digits and dock links.
+`ruler-layer` is hidden until `html.ruler-enabled` is added by the module. Keep
+the native scrollbar visible by default for no-JS users.
+
+### API
+
+```ts
+import { mountRulerScrollbar } from "./effects/ruler-scrollbar";
+
+const ruler = mountRulerScrollbar(document.querySelector("[data-ruler-root]"), {
+  side: "right",
+  width: 60,
+  hideBelow: 1100,
+  labelsEvery: 5,
+  sections: "auto", // or [{ id: "latest", label: "LATEST" }]
+});
+
+ruler.refresh();
+ruler.destroy();
+```
+
+### Behaviour
+
+- **Idle:** document-space ruler at `docHeight / 100` pixels per percent. The
+  track translates with `scrollY`; only a ~12% window is visible.
+- **Hover / focus:** full 0–100% overview inside the viewport, viewport band,
+  accent marker line and rolling 3-digit percent readout. This transition is
+  300ms and is instant under reduced motion.
+- **Click / drag:** maps the pointer to a document position; click animates with
+  easeOutExpo, drag scrubs immediately.
+- **Keyboard:** ArrowUp/Down by 1%, PageUp/Down by 90vh, Home/End.
+- **Sections:** `[data-ruler-section]` elements are collected automatically;
+  their `id` and `data-ruler-label` become dock links. Add
+  `data-ruler-section="latest" data-ruler-label="LATEST"` to a section header.
+- **Visibility:** hidden below `hideBelow` (default 1100px) and when the document
+  is shorter than `1.2 × viewport`. On mobile the native scrollbar is used.
+- **Resize:** `ResizeObserver` + `window.resize` re-measure after fonts/images
+  load.
+
+### Styling
+
+The effect expects the CSS blocks `.ruler-layer`, `.ruler`, `.ruler__*`,
+`.section-dock` from [`effects.css`](../src/styles/effects.css). Tokens used:
+`--rail-w`, `--bg`, `--ink`, `--line`, `--accent`, `--accent-ink`, `--faint`.
+The rail is 60px wide with a 76% paper background and a left-fading mask. It
+deliberately avoids a live backdrop blur so scrolling and the hero animation do
+not pay a re-blur cost.
+
+### Accessibility
+
+- The rail itself is the slider (`role="scrollbar"`), not the thumb; it has a
+  visible focus ring and live `aria-valuenow`/`aria-valuetext`.
+- Dock entries are real `<a href="#section">` links, so screen readers and
+  middle-click work even before JS enhances the jump.
+- Hidden native scrollbar only occurs after the module adds
+  `html.ruler-enabled`; `scrollbar-gutter: stable` prevents layout shift.
+
+### Reduced motion
+
+`prefers-reduced-motion` turns off the 300ms mode transition and odometer
+animation; the rail still functions and jumps instantly. It does **not** remove
+the ruler — that is a usability aid, not decoration.
+
+---
+
+## Reveal
+
+```ts
+import { initReveal } from "./effects/reveal";
+initReveal();
+```
+
+Add `data-reveal` to elements. CSS hides them only under `html.js`; add
+`data-reveal-group` to a parent to stagger children with `--reveal-index`.
+Reduced motion reveals everything immediately. No JS means content is visible.

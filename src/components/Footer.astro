@@ -1,90 +1,96 @@
 ---
-const today = new Date();
-import { SITE_AUTHOR } from "../consts";
+import Monogram from "./Monogram.astro";
+import { SITE_AUTHOR, SITE_TITLE } from "../consts";
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: "站点",
+    links: [
+      { text: "首页", href: "/" },
+      { text: "博客", href: "/blog/" },
+      { text: "标签", href: "/tags/" },
+      { text: "关于", href: "/about/" },
+    ],
+  },
+  {
+    title: "订阅",
+    links: [
+      { text: "RSS", href: "/rss.xml" },
+      { text: "Sitemap", href: "/sitemap-index.xml" },
+      { text: "GitHub", href: "https://github.com/Xephyrus/x-blog" },
+    ],
+  },
+  {
+    title: "社交",
+    links: [
+      { text: "X / Twitter", href: "https://x.com/maoshen63787226" },
+      {
+        text: "Facebook",
+        href: "https://www.facebook.com/profile.php?id=100082298897739",
+      },
+      { text: "GitHub", href: "https://github.com/Xephyrus" },
+    ],
+  },
+  {
+    title: "更多",
+    links: [
+      {
+        text: "设计参考",
+        href: "https://getartcraft.com/",
+      },
+      { text: "Astro", href: "https://astro.build/" },
+      { text: "回到顶部", href: "#main-content" },
+    ],
+  },
+];
 ---
 
-<footer>
-  &copy; {today.getFullYear()}
-  {SITE_AUTHOR}. All rights reserved.
-  <div class="social-links">
-    <a
-      href="https://x.com/maoshen63787226"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span class="sr-only">在 X 上关注 Xephyrus</span>
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        width="32"
-        height="32"
-        astro-icon="social/x"
-        ><g
-          ><path
-            fill="currentColor"
-            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-          ></path></g
-        ></svg
-      >
-    </a>
-    <a
-      href="https://www.facebook.com/profile.php?id=100082298897739"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span class="sr-only">在 Facebook 上关注 Xephyrus</span>
-      <svg
-        viewBox="0 0 16 16"
-        width="32"
-        height="32"
-        aria-hidden="true"
-        astro-icon="social/facebook"
-      >
-        <path
-          fill="currentColor"
-          d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"
-        ></path>
-      </svg>
-    </a>
-    <a
-      href="https://github.com/Xephyrus/x-blog"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span class="sr-only">访问 Xephyrus 的 GitHub 仓库</span>
-      <svg
-        viewBox="0 0 16 16"
-        aria-hidden="true"
-        width="32"
-        height="32"
-        astro-icon="social/github"
-        ><path
-          fill="currentColor"
-          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-        ></path></svg
-      >
-    </a>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+      <div class="site-footer__cell site-footer__brand">
+        <a class="brand" href="/" aria-label={SITE_TITLE}>
+          <Monogram class="brand__mark" />
+          <span class="brand__name">XEPHYRUS</span>
+        </a>
+        <p class="site-footer__desc">
+          个人博客：记录前端、工程实践与日常思考。保持好奇，持续构建。
+        </p>
+      </div>
+
+      {
+        columns.map((column) => (
+          <nav class="site-footer__cell" aria-label={column.title}>
+            <p class="hud site-footer__col-title">{column.title}</p>
+            <ul class="site-footer__list">
+              {column.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      link.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                  >
+                    {link.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="hud hud--faint">
+        © {year} {SITE_AUTHOR} · 保留所有权利
+      </p>
+      <p class="hud hud--faint">Astro 7 · pnpm 12 · 手写 CSS</p>
+    </div>
   </div>
 </footer>
-<style>
-  footer {
-    flex-shrink: 0;
-    margin-top: auto;
-    padding: 2em 1em 3em;
-    color: rgb(var(--gray));
-    text-align: center;
-  }
-  .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 1em;
-    margin-top: 1em;
-  }
-  .social-links a {
-    text-decoration: none;
-    color: rgb(var(--gray));
-  }
-  .social-links a:hover {
-    color: rgb(var(--gray-dark));
-  }
-</style>

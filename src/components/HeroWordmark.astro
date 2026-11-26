@@ -1,0 +1,32 @@
+---
+interface Props {
+  text?: string;
+  ariaLabel?: string;
+}
+
+const { text = "XEPHYRUS", ariaLabel = text } = Astro.props;
+const letters = [...text.slice(1)];
+---
+
+<div class="wordmark" role="img" aria-label={ariaLabel}>
+  <svg
+    class="wordmark__glyph"
+    viewBox="0 0 100 100"
+    fill="currentColor"
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M7 9h22l21 31 21-31h22L63 47l30 44H70L50 62 30 91H7l30-44z"></path>
+  </svg>
+  {
+    letters.map((letter, index) => (
+      <span
+        class="wordmark__letter"
+        aria-hidden="true"
+        style={`--i:${index + 1}`}
+      >
+        {letter}
+      </span>
+    ))
+  }
+</div>
