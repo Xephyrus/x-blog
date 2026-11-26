@@ -131,9 +131,8 @@
   display: none;
 }
 
-.theme-toggle[data-theme-pref="light"] .theme-toggle__icon--sun,
-.theme-toggle[data-theme-pref="dark"] .theme-toggle__icon--moon,
-.theme-toggle[data-theme-pref="auto"] .theme-toggle__icon--auto {
+.theme-toggle[data-theme-pref="light"] .theme-toggle__icon--moon,
+.theme-toggle[data-theme-pref="dark"] .theme-toggle__icon--sun {
   display: block;
 }
 

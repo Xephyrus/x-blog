@@ -9,9 +9,9 @@ const { class: className = "" } = Astro.props;
   type="button"
   class:list={["icon-btn", "theme-toggle", className]}
   data-theme-toggle
-  data-theme-pref="auto"
-  aria-label="切换主题：浅色 / 深色 / 跟随系统"
-  title="切换主题：浅色 / 深色 / 跟随系统"
+  data-theme-pref="light"
+  aria-label="切换到深色主题"
+  title="切换到深色主题"
 >
   <svg
     class="theme-toggle__icon theme-toggle__icon--sun"
@@ -36,16 +36,5 @@ const { class: className = "" } = Astro.props;
     aria-hidden="true"
   >
     <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
-  </svg>
-  <svg
-    class="theme-toggle__icon theme-toggle__icon--auto"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.6"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="9"></circle>
-    <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"></path>
   </svg>
 </button>

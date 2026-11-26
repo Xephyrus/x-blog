@@ -31,17 +31,10 @@ const {
   <head>
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem("theme") || "auto";
-        const pref =
-          stored === "light" || stored === "dark" || stored === "auto"
-            ? stored
-            : "auto";
-        const dark =
-          pref === "dark" ||
-          (pref === "auto" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const stored = localStorage.getItem("theme");
+        const pref = stored === "dark" ? "dark" : "light";
         const root = document.documentElement;
-        root.dataset.theme = dark ? "dark" : "light";
+        root.dataset.theme = pref;
         root.dataset.themePref = pref;
         root.classList.add("js");
       })();

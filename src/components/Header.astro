@@ -120,7 +120,6 @@ const links = [
       <div class="site-menu__theme" role="group" aria-label="主题">
         <button type="button" data-theme-set="light">浅色</button>
         <button type="button" data-theme-set="dark">深色</button>
-        <button type="button" data-theme-set="auto">跟随系统</button>
       </div>
 
       <ul class="site-menu__socials">
@@ -145,49 +144,34 @@ const links = [
 
 <script>
   const root = document.documentElement;
-  const order = ["light", "dark", "auto"] as const;
-  type Theme = (typeof order)[number];
+  type Theme = "light" | "dark";
 
   function isTheme(value: string | null | undefined): value is Theme {
-    return value === "light" || value === "dark" || value === "auto";
-  }
-
-  function resolve(theme: Theme) {
-    if (theme === "auto") {
-      return matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    }
-    return theme;
+    return value === "light" || value === "dark";
   }
 
   function label(theme: Theme) {
-    return theme === "light"
-      ? "浅色"
-      : theme === "dark"
-        ? "深色"
-        : "跟随系统";
+    return theme === "dark" ? "深色" : "浅色";
   }
 
   function sync(theme: Theme) {
     root.dataset.themePref = theme;
-    document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((el) => {
-      el.dataset.themePref = theme;
-      el.setAttribute("aria-label", `切换主题（当前：${label(theme)}）`);
-      el.setAttribute("title", `切换主题（当前：${label(theme)}）`);
-    });
+    document
+      .querySelectorAll<HTMLElement>("[data-theme-toggle]")
+      .forEach((el) => {
+        el.dataset.themePref = theme;
+        el.setAttribute("aria-label", `切换到${label(theme === "dark" ? "light" : "dark")}主题`);
+        el.setAttribute("title", `切换到${label(theme === "dark" ? "light" : "dark")}主题`);
+      });
     document
       .querySelectorAll<HTMLElement>("[data-theme-set]")
       .forEach((el) => {
-        el.setAttribute(
-          "aria-pressed",
-          String(el.dataset.themeSet === theme),
-        );
+        el.setAttribute("aria-pressed", String(el.dataset.themeSet === theme));
       });
   }
 
   function apply(theme: Theme) {
-    root.dataset.theme = resolve(theme);
+    root.dataset.theme = theme;
     localStorage.setItem("theme", theme);
     root.classList.add("is-theme-switching");
     window.setTimeout(() => root.classList.remove("is-theme-switching"), 40);
@@ -195,8 +179,7 @@ const links = [
   }
 
   function current(): Theme {
-    const stored = localStorage.getItem("theme");
-    return isTheme(stored) ? stored : "auto";
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
   }
 
   sync(current());
@@ -205,9 +188,7 @@ const links = [
     .querySelectorAll<HTMLElement>("[data-theme-toggle]")
     .forEach((button) => {
       button.addEventListener("click", () => {
-        const active = root.dataset.themePref as Theme | undefined;
-        const from = isTheme(active) ? active : current();
-        apply(order[(order.indexOf(from) + 1) % order.length]);
+        apply(current() === "dark" ? "light" : "dark");
       });
     });
 
@@ -219,10 +200,6 @@ const links = [
         if (isTheme(next)) apply(next);
       });
     });
-
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-    if (root.dataset.themePref === "auto") apply("auto");
-  });
 
   window.addEventListener("pageshow", () => sync(current()));
 

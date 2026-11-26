@@ -51,17 +51,17 @@ import { mountHeroSpiral } from "./effects/hero-spiral";
 const spiral = mountHeroSpiral(document.querySelector("[data-hero-spiral]"), {
   arms: 6,
   turns: 1.05,
-  rMax: 0.88,            // × half-diagonal
-  birth: 0.55,           // inner radius × rMax (keeps cards off the wordmark)
-  spinDegPerMin: -180,
-  journeysPerMin: 0.12,
+  rMax: 0.7,             // × half-diagonal
+  birth: 0.08,           // birth radius × rMax (near the centre)
+  spinDegPerMin: -50,
+  journeysPerMin: 0.57,
   scrubPer1000: 0.2,
   wobblePx: 6,
   wobbleHz: 0.25,
-  introDuration: 1.4,
+  introDuration: 2,
   mobileArms: 3,
-  mobileCardLimit: 8,
-  yScale: 0.65,          // vertical squash so the field fits a landscape hero
+  mobileCardLimit: 10,
+  yScale: 1,
 });
 
 spiral.pause();
@@ -75,37 +75,39 @@ spiral.destroy();
 | `arms` | `6` | Spiral arms on desktop |
 | `mobileArms` | `3` | Arms below 720px |
 | `turns` | `1.05` | Revolutions from birth to outer edge |
-| `rMax` | `0.88` | Outer radius × half-diagonal |
-| `birth` | `0.55` | Inner radius × rMax |
-| `spinDegPerMin` | `-180` | Rigid group orbit |
-| `journeysPerMin` | `0.12` | Radial conveyor speed |
+| `rMax` | `0.7` | Outer radius × half-diagonal |
+| `birth` | `0.08` | Birth radius × rMax |
+| `spinDegPerMin` | `-50` | Global field rotation |
+| `journeysPerMin` | `0.57` | Conveyor speed along the arms |
 | `scrubPer1000` | `0.2` | Extra journey per 1000px of scroll |
 | `wobblePx` / `wobbleHz` | `6` / `0.25` | Idle drift |
-| `introDuration` | `1.4` | Reveal wave duration |
-| `mobileCardLimit` | `8` | Visible cards on mobile |
-| `yScale` | `0.65` | Vertical squash |
+| `introDuration` | `2` | Reveal wave duration |
+| `mobileCardLimit` | `10` | Visible cards on mobile |
+| `yScale` | `1` | Vertical squash |
 
 ### Behaviour
 
-- The whole ring rotates rigidly around the centre. Conveyor motion only
-  changes each card's radius; it deliberately does not drag the angle around,
-  which is what made an earlier version read as crawling.
-- When `u` wraps from 1 to 0 the card fades at the edge, so the teleport is
+- Cards are dealt round-robin across six spiral arms and travel from the birth
+  radius near the centre out to the outer edge, exactly along the drawn arms
+  (`angle ∝ u`, `radius ∝ u`), then recycle.
+- The whole field slowly rotates (`spin`), while the conveyor advances each
+  card's `u`.
+- When `u` wraps from 1 to 0 the card fades at the edge, so the rebirth is
   invisible.
-- The first 1.4s is an intro wave from the centre outward; cards start slightly
-  displaced and fade in.
-- Scrolling adds to every card's conveyor progress (reversible).
-- Cards that pass behind the wordmark/CTAs are masked out smoothly on desktop;
-  mobile cards behind copy drop to 18% opacity.
+- The first 2s is an intro wave that sweeps from the centre outward; cards start
+  slightly displaced and fade in.
+- Scrolling scrubs the conveyor (reversible).
+- The centre scrim keeps cards behind the wordmark dimmed; cards fade in as they
+  leave the birth radius.
 - Pointer hover slows the card nearest the cursor and scales it slightly. This
   is disabled on coarse pointers and for reduced motion.
 - The loop pauses when the hero is offscreen or the tab is hidden.
-- Canvas DPR is capped at 1.25. Underlay lines are graphite in light mode and
+- Canvas DPR is capped at 1.5. Underlay lines are graphite in light mode and
   six per-arm colours in dark mode.
 
 ### Performance notes
 
-- 12 DOM cards + one canvas is the intended budget. The module reads layout only
+- 18 DOM cards + one canvas is the intended budget. The module reads layout only
   in `layout()`/resize, never inside the rAF loop.
 - All text in the effect is at least 12px; the ruler labels and percentage use
   the 12px floor explicitly.

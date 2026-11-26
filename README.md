@@ -18,7 +18,7 @@
 - Markdown / MDX 博客（Content Collections）
 - 标签归档（`/tags`、`/tags/[tag]`）
 - RSS（`/rss.xml`）与自动 Sitemap
-- 浅色 / 深色 / 跟随系统三态主题
+- 浅色 / 深色双主题
 - 中文界面与日期格式
 - 首屏螺旋旋转卡片场（可暂停、滚动 scrub、减少动态静态化）
 - 右侧标尺滚动条（静止局部刻度 / 悬停全文档概览 / 点击拖拽 / 键盘 / 章节 Dock）

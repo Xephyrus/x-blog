@@ -186,9 +186,7 @@ export function mountRulerScrollbar(
       document.documentElement.scrollHeight,
       document.body?.scrollHeight ?? 0,
     );
-    edgePadding =
-      options.edgePad ??
-      Math.max(64, Math.min(76, viewportHeight * 0.075));
+    edgePadding = options.edgePad ?? 60;
     overviewSpan = Math.max(120, viewportHeight - edgePadding * 2);
 
     track.style.height = `${docHeight}px`;

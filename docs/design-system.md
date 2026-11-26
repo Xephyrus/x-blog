@@ -98,17 +98,17 @@ Classes live in [`base.css`](../src/styles/base.css),
 
 ## Theme
 
-Theme preference is stored in `localStorage.theme` as `light`, `dark`, or `auto`.
-The inline head script resolves `auto` to an explicit `data-theme` before paint.
-The header button cycles the three states; the mobile menu exposes them as a
-segmented control. CSS only reads `:root[data-theme="dark"]`.
+Theme preference is stored in `localStorage.theme` as `light` or `dark` only.
+The inline head script writes `data-theme` before paint; the header button and
+mobile menu toggle between the two. CSS only reads `:root[data-theme="dark"]`.
 
 ## Motion
 
 - Duration: `120ms` fast, `220ms` normal, `500ms` reveal, `900ms` wordmark.
 - Easing: `--ease-out-expo` for entrances, `--ease-hud` for ruler.
-- Hero: 12 cards, 6 arms, −180°/min rigid group orbit, 0.12 journeys/min radial
-  conveyor, 0.2 journey / 1000px scroll scrub, 1.4s intro.
+- Hero: 18 cards dealt across 6 spiral arms, −50°/min global spin, 0.57
+  journeys/min conveyor along the arms, 0.2 journey / 1000px scroll scrub, 2s
+  intro wave.
 - `prefers-reduced-motion: reduce` disables the hero loop, reveal transitions,
   wordmark animation, ruler odometer, and dock letter motion.
 

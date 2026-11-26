@@ -504,14 +504,15 @@ html.is-theme-switching *::after {
 }
 
 /* --------------------------------------------------------------------------
-   Scrollbar (native fallback)
+   Scrollbar — the native scrollbar is hidden everywhere; the ruler rail is
+   the only scroll affordance.
    -------------------------------------------------------------------------- */
 
-html.ruler-enabled {
+html {
   scrollbar-width: none;
 }
 
-html.ruler-enabled::-webkit-scrollbar {
+html::-webkit-scrollbar {
   width: 0;
   height: 0;
   display: none;
