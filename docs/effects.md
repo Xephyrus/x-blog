@@ -51,8 +51,8 @@ import { mountHeroSpiral } from "./effects/hero-spiral";
 const spiral = mountHeroSpiral(document.querySelector("[data-hero-spiral]"), {
   arms: 6,
   turns: 1.05,
-  rMax: 0.7,             // × half-diagonal
-  birth: 0.08,           // birth radius × rMax (near the centre)
+  rMax: 0.9,             // × half-diagonal
+  birth: 0.46,           // card birth radius × rMax (outer field)
   spinDegPerMin: -140,
   journeysPerMin: 2.2,
   scrubPer1000: 0.35,
@@ -75,8 +75,8 @@ spiral.destroy();
 | `arms` | `6` | Spiral arms on desktop |
 | `mobileArms` | `3` | Arms below 720px |
 | `turns` | `1.05` | Revolutions from birth to outer edge |
-| `rMax` | `0.7` | Outer radius × half-diagonal |
-| `birth` | `0.08` | Birth radius × rMax |
+| `rMax` | `0.9` | Outer radius × half-diagonal |
+| `birth` | `0.46` | Card birth radius × rMax |
 | `spinDegPerMin` | `-140` | Global field rotation |
 | `journeysPerMin` | `2.2` | Conveyor speed along the arms |
 | `scrubPer1000` | `0.35` | Extra journey per 1000px of scroll |
@@ -87,9 +87,11 @@ spiral.destroy();
 
 ### Behaviour
 
-- Cards are dealt round-robin across six spiral arms and travel from the birth
-  radius near the centre out to the outer edge, exactly along the drawn arms
-  (`angle ∝ u`, `radius ∝ u`), then recycle.
+- Cards are dealt round-robin across six spiral arms and travel along the outer
+  part of those arms. The underlay spiral starts near the centre (`guideBirth`
+  0.08), but cards are born at 46% of `rMax`, leaving a clear island for the
+  wordmark. Their angle is derived from the guide spiral so they still ride the
+  drawn line, then recycle.
 - The whole field slowly rotates (`spin`), while the conveyor advances each
   card's `u`.
 - When `u` wraps from 1 to 0 the card fades at the edge, so the rebirth is
@@ -234,4 +236,5 @@ initReveal();
 Add `data-reveal` to elements. CSS hides them only under `html.js`; add
 `data-reveal-group` to a parent to stagger children with `--reveal-index`.
 Reduced motion reveals everything immediately. No JS means content is visible.
+
 

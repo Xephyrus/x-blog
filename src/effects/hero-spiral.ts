@@ -113,8 +113,8 @@ export function mountHeroSpiral(
     arms: options.arms ?? 6,
     mobileArms: options.mobileArms ?? 3,
     turns: options.turns ?? 1.05,
-    rMax: options.rMax ?? 0.7,
-    birth: options.birth ?? 0.08,
+    rMax: options.rMax ?? 0.9,
+    birth: options.birth ?? 0.46,
     spinDegPerMin: options.spinDegPerMin ?? -140,
     journeysPerMin: options.journeysPerMin ?? 2.2,
     scrubPer1000: options.scrubPer1000 ?? 0.35,
@@ -193,16 +193,25 @@ export function mountHeroSpiral(
     if (reduceMotion.matches) renderStatic();
   }
 
+  // The underlay spiral still starts near the centre; cards only occupy the
+  // outer part of it so the wordmark keeps a clear island.
+  const guideBirth = 0.08;
+
   function armAngle(arm: number, t: number) {
     return (arm / Math.max(1, arms)) * Math.PI * 2 + t * opts.turns * Math.PI * 2;
   }
 
-  function armRadius(t: number) {
-    return rMax * (opts.birth + t * (1 - opts.birth));
+  function armRadius(t: number, birth = opts.birth) {
+    return rMax * (birth + t * (1 - birth));
+  }
+
+  function guideT(u: number) {
+    const radius = opts.birth + u * (1 - opts.birth);
+    return (radius - guideBirth) / (1 - guideBirth);
   }
 
   function cardPosition(card: SpiralCard, now: number) {
-    const angle = armAngle(card.arm, card.u) + spin;
+    const angle = armAngle(card.arm, guideT(card.u)) + spin;
     const radius = armRadius(card.u);
     // `now` is milliseconds; the wobble frequency is in Hz, so convert first.
     const seconds = now / 1000;
@@ -228,7 +237,7 @@ export function mountHeroSpiral(
       for (let step = 0; step <= segments; step += 1) {
         const t = step / segments;
         const angle = armAngle(arm, t);
-        const radius = armRadius(t);
+        const radius = armRadius(t, guideBirth);
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius * opts.yScale;
         if (step === 0) path.moveTo(x, y);
@@ -239,7 +248,7 @@ export function mountHeroSpiral(
       for (let tick = 0; tick < 16; tick += 1) {
         const t = 0.5 + (tick / 16) * 0.5;
         const angle = armAngle(arm, t);
-        const radius = armRadius(t);
+        const radius = armRadius(t, guideBirth);
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius * opts.yScale;
         const length = tick % 4 === 0 ? 10 : 5;
