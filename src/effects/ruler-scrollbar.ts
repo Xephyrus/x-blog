@@ -44,6 +44,7 @@ export function mountRulerScrollbar(
   const marker = root.querySelector<HTMLElement>("[data-ruler-marker]")!;
   const pctEl = root.querySelector<HTMLElement>("[data-ruler-pct]")!;
   const cursorEl = root.querySelector<HTMLElement>("[data-ruler-cursor]")!;
+  const endEl = root.querySelector<HTMLElement>("[data-ruler-end]");
   const dock = root.querySelector<HTMLElement>("[data-section-dock]");
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,6 +61,7 @@ export function mountRulerScrollbar(
   let docHeight = 0;
   let viewportHeight = 0;
   let edgePadding = 52;
+  const bottomPad = 8;
   let overviewSpan = 0;
   let overview = false;
   let enabled = false;
@@ -188,7 +190,10 @@ export function mountRulerScrollbar(
       document.body?.scrollHeight ?? 0,
     );
     edgePadding = options.edgePad ?? 60;
-    overviewSpan = Math.max(120, viewportHeight - edgePadding * 2);
+    overviewSpan = Math.max(
+      120,
+      viewportHeight - edgePadding - bottomPad,
+    );
 
     track.style.height = `${docHeight}px`;
     for (const [index, row] of rows.entries()) {
@@ -240,12 +245,14 @@ export function mountRulerScrollbar(
 
     marker.style.opacity = "1";
     windowEl.style.opacity = "1";
+    if (endEl) endEl.style.opacity = "0";
     updateScroll();
   }
 
   function leaveOverview() {
     overview = false;
     windowEl.style.opacity = "0";
+    if (endEl) endEl.style.opacity = "";
     idleTransform(true);
     rows.forEach((row) => {
       row.style.transition = reduceMotion.matches ? "none" : transition;
@@ -314,7 +321,13 @@ export function mountRulerScrollbar(
 
     // The blue position line is always visible; it maps the page progress to
     // the full rail height (independent of the local tick window).
-    marker.style.transform = `translate3d(0, ${edgePadding + ratio * overviewSpan}px, 0)`;
+    const markerTop = edgePadding + ratio * overviewSpan;
+    marker.style.transform = `translate3d(0, ${markerTop}px, 0)`;
+    // Near the bottom the percentage flips above the line so it never clips.
+    pctEl.classList.toggle(
+      "is-above",
+      markerTop > viewportHeight - 34,
+    );
 
     if (!overview) {
       idleTransform();
@@ -323,7 +336,10 @@ export function mountRulerScrollbar(
     }
 
     const bandHeight = (viewportHeight / docHeight) * overviewSpan;
-    const maxTop = Math.max(edgePadding, viewportHeight - edgePadding - bandHeight);
+    const maxTop = Math.max(
+      edgePadding,
+      viewportHeight - bottomPad - bandHeight,
+    );
     const bandTop = clamp(
       edgePadding + (window.scrollY / docHeight) * overviewSpan,
       edgePadding,
