@@ -16,7 +16,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
-SRC = PUBLIC / "交错之翼.png"
+SRC = ROOT / "scripts" / "assets" / "wing-source.png"
 FAVICONS = PUBLIC / "favicons"
 FAVICON_IO = PUBLIC / "favicon_io"
 

@@ -13,15 +13,6 @@
 }
 
 @font-face {
-  font-family: "Archivo Wordmark";
-  src: url("/fonts/archivo-wordmark.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 750;
-  font-stretch: 125%;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Inter";
   src: url("/fonts/inter-latin.woff2") format("woff2");
   font-style: normal;
@@ -65,8 +56,6 @@
   --scanline: rgba(16, 16, 20, 0.03);
 
   --font-display: "Archivo Display", "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --font-wordmark: "Archivo Wordmark", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
