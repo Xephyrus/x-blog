@@ -142,7 +142,7 @@ def main() -> None:
 
     print(f"source: {SRC} {SOURCE.size}")
     print(f"wrote favicons -> {FAVICONS}")
-    print(f"wrote root favicon.ico / favicon.svg")
+    print("wrote root favicon.ico / favicon.svg")
 
 
 if __name__ == "__main__":
