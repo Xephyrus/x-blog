@@ -53,9 +53,9 @@ const spiral = mountHeroSpiral(document.querySelector("[data-hero-spiral]"), {
   turns: 1.05,
   rMax: 0.7,             // × half-diagonal
   birth: 0.08,           // birth radius × rMax (near the centre)
-  spinDegPerMin: -50,
-  journeysPerMin: 0.57,
-  scrubPer1000: 0.2,
+  spinDegPerMin: -140,
+  journeysPerMin: 2.2,
+  scrubPer1000: 0.35,
   wobblePx: 6,
   wobbleHz: 0.25,
   introDuration: 2,
@@ -77,9 +77,9 @@ spiral.destroy();
 | `turns` | `1.05` | Revolutions from birth to outer edge |
 | `rMax` | `0.7` | Outer radius × half-diagonal |
 | `birth` | `0.08` | Birth radius × rMax |
-| `spinDegPerMin` | `-50` | Global field rotation |
-| `journeysPerMin` | `0.57` | Conveyor speed along the arms |
-| `scrubPer1000` | `0.2` | Extra journey per 1000px of scroll |
+| `spinDegPerMin` | `-140` | Global field rotation |
+| `journeysPerMin` | `2.2` | Conveyor speed along the arms |
+| `scrubPer1000` | `0.35` | Extra journey per 1000px of scroll |
 | `wobblePx` / `wobbleHz` | `6` / `0.25` | Idle drift |
 | `introDuration` | `2` | Reveal wave duration |
 | `mobileCardLimit` | `10` | Visible cards on mobile |
@@ -227,3 +227,4 @@ initReveal();
 Add `data-reveal` to elements. CSS hides them only under `html.js`; add
 `data-reveal-group` to a parent to stagger children with `--reveal-index`.
 Reduced motion reveals everything immediately. No JS means content is visible.
+

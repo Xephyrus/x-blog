@@ -106,8 +106,8 @@ mobile menu toggle between the two. CSS only reads `:root[data-theme="dark"]`.
 
 - Duration: `120ms` fast, `220ms` normal, `500ms` reveal, `900ms` wordmark.
 - Easing: `--ease-out-expo` for entrances, `--ease-hud` for ruler.
-- Hero: 18 cards dealt across 6 spiral arms, −50°/min global spin, 0.57
-  journeys/min conveyor along the arms, 0.2 journey / 1000px scroll scrub, 2s
+- Hero: 18 cards dealt across 6 spiral arms, −140°/min global spin, 2.2
+  journeys/min conveyor along the arms, 0.35 journey / 1000px scroll scrub, 2s
   intro wave.
 - `prefers-reduced-motion: reduce` disables the hero loop, reveal transitions,
   wordmark animation, ruler odometer, and dock letter motion.
@@ -129,3 +129,4 @@ mobile menu toggle between the two. CSS only reads `:root[data-theme="dark"]`.
 Inspected from [getartcraft.com](https://getartcraft.com/) in November 2026:
 tokens, computed type, DOM structure, hero spiral parameters and ruler
 interaction were measured in Chrome. No ArtCraft brand assets or copy are used.
+

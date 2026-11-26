@@ -103,9 +103,9 @@ export function mountHeroSpiral(
     turns: options.turns ?? 1.05,
     rMax: options.rMax ?? 0.7,
     birth: options.birth ?? 0.08,
-    spinDegPerMin: options.spinDegPerMin ?? -50,
-    journeysPerMin: options.journeysPerMin ?? 0.57,
-    scrubPer1000: options.scrubPer1000 ?? 0.2,
+    spinDegPerMin: options.spinDegPerMin ?? -140,
+    journeysPerMin: options.journeysPerMin ?? 2.2,
+    scrubPer1000: options.scrubPer1000 ?? 0.35,
     wobblePx: options.wobblePx ?? 6,
     wobbleHz: options.wobbleHz ?? 0.25,
     introDuration: options.introDuration ?? 2,
@@ -189,8 +189,10 @@ export function mountHeroSpiral(
   function cardPosition(card: SpiralCard, now: number) {
     const angle = armAngle(card.arm, card.u) + spin;
     const radius = armRadius(card.u);
+    // `now` is milliseconds; the wobble frequency is in Hz, so convert first.
+    const seconds = now / 1000;
     const wobble =
-      Math.sin(now * opts.wobbleHz * Math.PI * 2 + card.index * 1.7) *
+      Math.sin(seconds * opts.wobbleHz * Math.PI * 2 + card.index * 1.7) *
       opts.wobblePx;
     return {
       x: centerX + Math.cos(angle) * radius + wobble * 0.5,
@@ -373,9 +375,8 @@ export function mountHeroSpiral(
   function frame(now: number) {
     if (!running || destroyed) return;
     const raw = (now - lastTime) / 1000 || 0;
-    const scrolling = window.scrollY !== lastScrollY;
-    const minGap = scrolling ? 1 / 60 : 1 / 30;
-    if (raw < minGap) {
+    // Run at the display rate; throttling to 30fps produced visible stepping.
+    if (raw < 1 / 90) {
       raf = requestAnimationFrame(frame);
       return;
     }
