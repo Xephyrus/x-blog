@@ -201,12 +201,11 @@ ruler.destroy();
 The effect expects the CSS blocks `.ruler-layer`, `.ruler`, `.ruler__*`,
 `.section-dock` from [`effects.css`](../src/styles/effects.css). Tokens used:
 `--rail-w`, `--bg`, `--ink`, `--line`, `--accent`, `--accent-ink`, `--faint`.
-The rail is 60px wide with a 55% paper background, a 9px backdrop blur and a
-separate paper fade overlay — no left border. The rail overlays the page edge
-(no reserved body gutter), so cards and content pass underneath and actually
-get blurred. (The fade cannot be a `mask-image` on the backdrop itself: in
-Chromium a mask suppresses `backdrop-filter`, which made the glass look flat.)
-The always-on progress line is 1px `--accent`
+The rail is 60px wide with a 55% paper background, a 9px backdrop blur and the
+nine-stop `mask-image: linear-gradient(to left, …)` — no left border. The mask
+keeps the left side nearly transparent and the right side frosted. The rail
+overlays the page edge (no reserved body gutter), so cards and content pass
+underneath and get blurred. The always-on progress line is 1px `--accent`
 with a 6px glow, and its 12px percentage uses `--accent-ink`. A separate 3px
 `--ink` line (`top: -1.5px`, so it is vertically centred on the cursor) tracks
 the crosshair while hovering and fades out when the pointer leaves. All of its
