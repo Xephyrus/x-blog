@@ -315,7 +315,6 @@ html.ruler-enabled .ruler-layer {
   width: var(--rail-w);
   height: 100%;
   overflow: hidden;
-  border-left: 1px solid var(--line);
   cursor: crosshair;
   pointer-events: auto;
   touch-action: none;
@@ -449,9 +448,9 @@ html.ruler-enabled .ruler-layer {
   inset-inline: 0;
   top: 0;
   height: 0;
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
-  transition: opacity var(--dur-fast) ease;
+  z-index: 4;
 }
 
 .ruler__marker::before {
@@ -480,6 +479,20 @@ html.ruler-enabled .ruler-layer {
 .ruler[data-side="left"] .ruler__pct {
   right: auto;
   left: 2px;
+}
+
+/* Horizontal line that follows the crosshair while the pointer is inside the
+   rail; it disappears as soon as the cursor leaves. */
+.ruler__cursor {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.12s ease;
 }
 
 .ruler-digits {

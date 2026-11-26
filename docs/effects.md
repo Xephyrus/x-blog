@@ -174,10 +174,11 @@ ruler.destroy();
 ### Behaviour
 
 - **Idle:** document-space ruler at `docHeight / 100` pixels per percent. The
-  track translates with `scrollY`; only a ~12% window is visible.
+  track translates with `scrollY`; only a ~12% window is visible. The blue
+  progress line and its percentage are always visible, even at rest.
 - **Hover / focus:** full 0–100% overview inside the viewport, viewport band,
-  accent marker line and rolling 3-digit percent readout. This transition is
-  300ms and is instant under reduced motion.
+  and a black horizontal **cursor line** that follows the crosshair until the
+  pointer leaves the rail. The blue line stays at the current page percentage.
 - **Click / drag:** maps the pointer to a document position; click animates with
   easeOutExpo, drag scrubs immediately.
 - **Keyboard:** ArrowUp/Down by 1%, PageUp/Down by 90vh, Home/End.
@@ -195,10 +196,11 @@ ruler.destroy();
 The effect expects the CSS blocks `.ruler-layer`, `.ruler`, `.ruler__*`,
 `.section-dock` from [`effects.css`](../src/styles/effects.css). Tokens used:
 `--rail-w`, `--bg`, `--ink`, `--line`, `--accent`, `--accent-ink`, `--faint`.
-The rail is 60px wide with a 72% paper background, a 10px backdrop blur and a
-left-fading mask. The hover marker is a 2px `--ink` line (black in light mode)
-with a 12px percentage readout. All of its text respects the site's 12px
-minimum.
+The rail is 60px wide with a 55% paper background, a 9px backdrop blur and a
+left-fading mask — no left border. The always-on progress line is 1px `--accent`
+with a 6px glow, and its 12px percentage uses `--accent-ink`. A separate 1px
+`--ink` line tracks the crosshair while hovering and fades out when the pointer
+leaves. All of its text respects the site's 12px minimum.
 
 ### Accessibility
 

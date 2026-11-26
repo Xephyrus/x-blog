@@ -43,6 +43,7 @@ export function mountRulerScrollbar(
   const windowEl = root.querySelector<HTMLElement>("[data-ruler-window]")!;
   const marker = root.querySelector<HTMLElement>("[data-ruler-marker]")!;
   const pctEl = root.querySelector<HTMLElement>("[data-ruler-pct]")!;
+  const cursorEl = root.querySelector<HTMLElement>("[data-ruler-cursor]")!;
   const dock = root.querySelector<HTMLElement>("[data-section-dock]");
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -200,7 +201,6 @@ export function mountRulerScrollbar(
       document.documentElement.classList.toggle("ruler-enabled", enabled);
       if (!enabled) {
         overview = false;
-        marker.style.opacity = "0";
         windowEl.style.opacity = "0";
       }
     }
@@ -245,7 +245,6 @@ export function mountRulerScrollbar(
 
   function leaveOverview() {
     overview = false;
-    marker.style.opacity = "0";
     windowEl.style.opacity = "0";
     idleTransform(true);
     rows.forEach((row) => {
@@ -313,6 +312,10 @@ export function mountRulerScrollbar(
     rail?.setAttribute("aria-valuetext", `${percent}%`);
     setPercent(percent);
 
+    // The blue position line is always visible; it maps the page progress to
+    // the full rail height (independent of the local tick window).
+    marker.style.transform = `translate3d(0, ${edgePadding + ratio * overviewSpan}px, 0)`;
+
     if (!overview) {
       idleTransform();
       updateActiveSection();
@@ -329,7 +332,6 @@ export function mountRulerScrollbar(
 
     windowEl.style.height = `${bandHeight}px`;
     windowEl.style.transform = `translate3d(0, ${bandTop}px, 0)`;
-    marker.style.transform = `translate3d(0, ${bandTop}px, 0)`;
     updateActiveSection();
   }
 
@@ -384,8 +386,31 @@ export function mountRulerScrollbar(
   // Events
   // -----------------------------------------------------------------------
 
-  rail.addEventListener("pointerenter", () => setOverview(true));
+  function moveCursor(clientX: number, clientY: number) {
+    const rect = rail.getBoundingClientRect();
+    if (
+      clientX < rect.left ||
+      clientX > rect.right ||
+      clientY < rect.top ||
+      clientY > rect.bottom
+    ) {
+      hideCursor();
+      return;
+    }
+    cursorEl.style.transform = `translate3d(0, ${clientY - rect.top}px, 0)`;
+    cursorEl.style.opacity = "1";
+  }
+
+  function hideCursor() {
+    cursorEl.style.opacity = "0";
+  }
+
+  rail.addEventListener("pointerenter", (event) => {
+    moveCursor(event.clientX, event.clientY);
+    setOverview(true);
+  });
   rail.addEventListener("pointerleave", () => {
+    hideCursor();
     if (!dragging) setOverview(false);
   });
   rail.addEventListener("focus", () => setOverview(true));
@@ -395,6 +420,7 @@ export function mountRulerScrollbar(
 
   rail.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || !enabled) return;
+    moveCursor(event.clientX, event.clientY);
     setOverview(true);
     dragging = true;
     rail.setPointerCapture(event.pointerId);
@@ -403,6 +429,7 @@ export function mountRulerScrollbar(
   });
 
   rail.addEventListener("pointermove", (event) => {
+    moveCursor(event.clientX, event.clientY);
     if (!dragging) return;
     cancelJump();
     window.scrollTo(0, targetFromY(event.clientY));
@@ -491,3 +518,4 @@ export function mountRulerScrollbar(
     },
   };
 }
+
