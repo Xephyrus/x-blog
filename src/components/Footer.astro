@@ -1,5 +1,5 @@
 ---
-import Monogram from "./Monogram.astro";
+import BrandMark from "./BrandMark.astro";
 import { SITE_AUTHOR, SITE_TITLE } from "../consts";
 
 const year = new Date().getFullYear();
@@ -52,7 +52,7 @@ const columns = [
     <div class="site-footer__grid">
       <div class="site-footer__cell site-footer__brand">
         <a class="brand" href="/" aria-label={SITE_TITLE}>
-          <Monogram class="brand__mark" />
+          <BrandMark class="brand__mark" size={24} />
           <span class="brand__name">XEPHYRUS</span>
         </a>
         <p class="site-footer__desc">

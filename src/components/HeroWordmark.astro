@@ -1,4 +1,6 @@
 ---
+import BrandMark from "./BrandMark.astro";
+
 interface Props {
   text?: string;
   ariaLabel?: string;
@@ -9,15 +11,13 @@ const letters = [...text.slice(1)];
 ---
 
 <div class="wordmark" role="img" aria-label={ariaLabel}>
-  <svg
+  <BrandMark
     class="wordmark__glyph"
-    viewBox="0 0 100 100"
-    fill="currentColor"
-    aria-hidden="true"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M7 9h22l21 31 21-31h22L63 47l30 44H70L50 62 30 91H7l30-44z"></path>
-  </svg>
+    size={100}
+    widths={[64, 96, 128, 192, 256]}
+    sizes="(max-width: 720px) 54px, 104px"
+    loading="eager"
+  />
   {
     letters.map((letter, index) => (
       <span

@@ -1,6 +1,6 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
-import Monogram from "./Monogram.astro";
+import BrandMark from "./BrandMark.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { SITE_TITLE } from "../consts";
 
@@ -24,7 +24,7 @@ const links = [
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="/" aria-label={SITE_TITLE}>
-      <Monogram class="brand__mark" />
+      <BrandMark class="brand__mark" size={24} />
       <span class="brand__name">XEPHYRUS</span>
     </a>
 
@@ -79,7 +79,7 @@ const links = [
 <dialog id="site-menu" class="site-menu" data-menu aria-label="站点菜单">
   <div class="site-menu__head">
     <a class="brand" href="/" aria-label={SITE_TITLE}>
-      <Monogram class="brand__mark" />
+      <BrandMark class="brand__mark" size={24} />
       <span class="brand__name">XEPHYRUS</span>
     </a>
     <button

@@ -92,10 +92,10 @@
 .wordmark__glyph {
   display: block;
   flex: none;
-  width: 0.74em;
-  height: 0.7em;
+  width: 0.9em;
+  height: 0.9em;
   margin-right: 0.045em;
-  fill: currentColor;
+  object-fit: contain;
 }
 
 .wordmark__letter {
@@ -572,6 +572,15 @@ html.ruler-enabled .ruler-layer {
 @media (max-width: 900px) {
   .hero__blur {
     inset: 10% 0;
+  }
+
+  .wordmark {
+    font-size: 14.5cqw;
+  }
+
+  .wordmark__glyph {
+    width: 0.8em;
+    height: 0.8em;
   }
 
   .hero__hud--tl,
