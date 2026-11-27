@@ -12,6 +12,7 @@
 export interface RulerSection {
   id: string;
   label: string;
+  hint?: string;
 }
 
 export interface RulerOptions {
@@ -45,6 +46,16 @@ export function mountRulerScrollbar(
   const pctEl = root.querySelector<HTMLElement>("[data-ruler-pct]")!;
   const cursorEl = root.querySelector<HTMLElement>("[data-ruler-cursor]")!;
   const dock = root.querySelector<HTMLElement>("[data-section-dock]");
+  const sectionNav = root.querySelector<HTMLElement>("[data-section-nav]");
+  const sectionNavEyebrow = root.querySelector<HTMLElement>(
+    "[data-section-nav-eyebrow]",
+  );
+  const sectionNavTitle = root.querySelector<HTMLElement>(
+    "[data-section-nav-title]",
+  );
+  const sectionNavHint = root.querySelector<HTMLElement>(
+    "[data-section-nav-hint]",
+  );
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(pointer: fine)");
@@ -71,6 +82,9 @@ export function mountRulerScrollbar(
   let lastPct = -1;
   let lastActiveId = "";
   let sectionTops: { id: string; top: number }[] = [];
+  let navSwapTimer = 0;
+  let navSettleTimer = 0;
+  let jumpTargetId: string | null = null;
 
   const rows: HTMLElement[] = [];
   const digitColumns: HTMLElement[] = [];
@@ -127,7 +141,12 @@ export function mountRulerScrollbar(
   // Sections dock
   // -----------------------------------------------------------------------
 
-  type SectionEntry = { id: string; label: string; element: HTMLElement };
+  type SectionEntry = {
+    id: string;
+    label: string;
+    hint?: string;
+    element: HTMLElement;
+  };
   const entries: SectionEntry[] = [];
 
   /**
@@ -149,6 +168,7 @@ export function mountRulerScrollbar(
           .map((element) => ({
             id: element.id,
             label: element.dataset.rulerLabel ?? element.id,
+            hint: element.dataset.rulerHint,
           }));
 
   configured.forEach((item) => {
@@ -168,7 +188,14 @@ export function mountRulerScrollbar(
     link.addEventListener("click", (event) => {
       event.preventDefault();
       const top = anchorTop(element);
-      jumpTo(top - 48, true);
+      const entry = entries.find((candidate) => candidate.id === item.id);
+      jumpTargetId = item.id;
+      window.clearTimeout(navSettleTimer);
+      setSectionNav(entry);
+      jumpTo(top - 48, true, () => {
+        jumpTargetId = null;
+        updateActiveSection();
+      });
       history.replaceState(null, "", `#${item.id}`);
     });
     dock?.append(link);
@@ -322,7 +349,71 @@ export function mountRulerScrollbar(
     }));
   }
 
+  function renderSectionTitle(label: string, animate = true) {
+    if (!sectionNavTitle) return;
+    const next = [...label].map((letter, index) => {
+      const span = document.createElement("span");
+      span.textContent = letter === " " ? "\u00a0" : letter;
+      span.style.setProperty("--i", String(index));
+      return span;
+    });
+
+    window.clearTimeout(navSwapTimer);
+
+    // First appearance after the nav has been hidden gets a clean fade-in of
+    // the whole block; the letter roll is reserved for section changes.
+    if (!animate) {
+      for (const span of next) span.style.animation = "none";
+      sectionNavTitle.replaceChildren(...next);
+      return;
+    }
+
+    const previous = [...sectionNavTitle.children];
+    if (previous.length === 0) {
+      sectionNavTitle.replaceChildren(...next);
+      return;
+    }
+    for (const span of previous) span.classList.add("is-out");
+    navSwapTimer = window.setTimeout(() => {
+      sectionNavTitle.replaceChildren(...next);
+    }, 160);
+  }
+
+  function setSectionNav(entry?: SectionEntry) {
+    if (!sectionNav || !sectionNavEyebrow || !sectionNavTitle || !sectionNavHint) {
+      return;
+    }
+    if (!entry) {
+      delete sectionNav.dataset.activeId;
+      sectionNav.classList.remove("is-visible");
+      sectionNav.setAttribute("aria-hidden", "true");
+      return;
+    }
+    if (
+      sectionNav.dataset.activeId === entry.id &&
+      sectionNav.classList.contains("is-visible")
+    ) {
+      return;
+    }
+    const firstAppearance = !sectionNav.classList.contains("is-visible");
+    sectionNav.dataset.activeId = entry.id;
+    const index = entries.findIndex((item) => item.id === entry.id) + 1;
+    sectionNavEyebrow.textContent = `XEPHYRUS / ${String(index).padStart(2, "0")}`;
+    sectionNavHint.textContent = entry.hint ?? "";
+    renderSectionTitle(entry.label, !firstAppearance);
+    sectionNav.classList.add("is-visible");
+    sectionNav.setAttribute("aria-hidden", "false");
+  }
+
+  function scheduleSectionNav(entry?: SectionEntry) {
+    window.clearTimeout(navSettleTimer);
+    navSettleTimer = window.setTimeout(() => {
+      setSectionNav(entry);
+    }, 120);
+  }
+
   function updateActiveSection() {
+    if (jumpTargetId) return;
     if (!sectionTops.length) return;
     let activeId = "";
     const y = window.scrollY + 96;
@@ -334,6 +425,7 @@ export function mountRulerScrollbar(
     for (const [id, link] of sectionLinks) {
       link.setAttribute("aria-current", id === activeId ? "true" : "false");
     }
+    scheduleSectionNav(entries.find((entry) => entry.id === activeId));
   }
 
   function updateScroll() {
@@ -391,23 +483,32 @@ export function mountRulerScrollbar(
   // Jump / scrub
   // -----------------------------------------------------------------------
 
-  function cancelJump() {
+  function cancelJump(clearTarget = true) {
     if (jumpFrame) cancelAnimationFrame(jumpFrame);
     jumpFrame = 0;
+    if (clearTarget) jumpTargetId = null;
   }
 
-  function jumpTo(target: number, smooth: boolean) {
-    cancelJump();
+  function jumpTo(
+    target: number,
+    smooth: boolean,
+    onDone?: () => void,
+  ) {
+    cancelJump(false);
     const max = Math.max(0, docHeight - viewportHeight);
     const end = clamp(target, 0, max);
     if (!smooth || reduceMotion.matches) {
       window.scrollTo({ top: end, behavior: "auto" });
+      onDone?.();
       return;
     }
 
     const start = window.scrollY;
     const delta = end - start;
-    if (Math.abs(delta) < 2) return;
+    if (Math.abs(delta) < 2) {
+      onDone?.();
+      return;
+    }
     const started = performance.now();
     const duration = clamp(380 + Math.abs(delta) * 0.08, 380, 820);
 
@@ -415,7 +516,10 @@ export function mountRulerScrollbar(
       const t = clamp((now - started) / duration, 0, 1);
       window.scrollTo(0, start + delta * easeOutExpo(t));
       if (t < 1) jumpFrame = requestAnimationFrame(step);
-      else jumpFrame = 0;
+      else {
+        jumpFrame = 0;
+        onDone?.();
+      }
     };
 
     jumpFrame = requestAnimationFrame(step);
@@ -530,8 +634,9 @@ export function mountRulerScrollbar(
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", scheduleMeasure);
-  window.addEventListener("wheel", cancelJump, { passive: true });
-  window.addEventListener("touchstart", cancelJump, { passive: true });
+  const cancelOnInteraction = () => cancelJump();
+  window.addEventListener("wheel", cancelOnInteraction, { passive: true });
+  window.addEventListener("touchstart", cancelOnInteraction, { passive: true });
 
   const resizeObserver =
     "ResizeObserver" in window ? new ResizeObserver(scheduleMeasure) : null;
@@ -556,8 +661,8 @@ export function mountRulerScrollbar(
       resizeObserver?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", scheduleMeasure);
-      window.removeEventListener("wheel", cancelJump);
-      window.removeEventListener("touchstart", cancelJump);
+      window.removeEventListener("wheel", cancelOnInteraction);
+      window.removeEventListener("touchstart", cancelOnInteraction);
       document.documentElement.classList.remove("ruler-enabled");
     },
   };

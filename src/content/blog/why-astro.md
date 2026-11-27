@@ -3,7 +3,7 @@ title: "为什么我用 Astro 搭个人博客"
 pubDate: 2026-07-28
 description: "从内容优先、性能与维护成本出发，聊聊个人站选型 Astro 的理由。"
 author: "Xephyrus"
-heroImage: "../../assets/blog.jpg"
+heroImage: "../../assets/Gemini_Generated_Image_Astro.jpg"
 category: "工程实践"
 tags: ["astro", "博客", "静态站点"]
 ---

@@ -23,6 +23,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [博客归档](${absolute("/blog/")}): 全部文章，按发布时间倒序`,
     `- [标签索引](${absolute("/tags/")}): 按主题浏览文章`,
     `- [关于](${absolute("/about/")}): 作者介绍、成长轨迹与技术栈`,
+    `- [站点地图](${absolute("/sitemap/")}): 页面、章节、文章与标签索引`,
     "",
     "## 文章",
     "",
@@ -34,7 +35,7 @@ export const GET: APIRoute = async ({ site }) => {
     "## 订阅与索引",
     "",
     `- [RSS](${absolute("/rss.xml")})`,
-    `- [Sitemap](${absolute("/sitemap-index.xml")})`,
+    `- [Sitemap](${absolute("/sitemap.xml")})`,
     `- [LLM 全文](${absolute("/llms-full.txt")})`,
     "",
   ];

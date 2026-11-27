@@ -19,8 +19,6 @@ interface Props {
   modifiedTime?: string;
   section?: string;
   tags?: string[];
-  /** Extra classes on <main> */
-  mainClass?: string;
   /** Whether to add no-referrer meta (for third-party images in posts) */
   noReferrer?: boolean;
 }
@@ -35,7 +33,6 @@ const {
   modifiedTime,
   section,
   tags,
-  mainClass = "",
   noReferrer = false,
 } = Astro.props;
 ---
@@ -72,7 +69,7 @@ const {
     <Header />
     <main
       id="main-content"
-      class:list={["site-main", mainClass]}
+      class="site-main"
       role="main"
       tabindex="-1"
     >

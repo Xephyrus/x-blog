@@ -32,13 +32,6 @@
   contain: strict;
 }
 
-/* A live backdrop-blur here re-blurs the moving canvas every frame and is the
-   single most expensive thing on the page. The scrim already protects the
-   wordmark, so the blur layer is kept as an optional styling hook. */
-.hero__blur {
-  display: none;
-}
-
 .hero__scrim {
   position: absolute;
   inset: 0;
@@ -186,21 +179,9 @@
   left: var(--gutter);
 }
 
-.hero__hud--tr {
-  top: 1.25rem;
-  right: var(--gutter);
-  text-align: right;
-}
-
 .hero__hud--bl {
   bottom: 1.25rem;
   left: var(--gutter);
-}
-
-.hero__hud--br {
-  right: var(--gutter);
-  bottom: 1.25rem;
-  text-align: right;
 }
 
 .hero__scroll-line {
@@ -251,49 +232,9 @@
   contain: layout style;
 }
 
-.spiral-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .spiral-card--tile {
   display: grid;
   place-items: center;
-  font-family: var(--font-mono);
-  font-size: clamp(12px, 1.05vw, 14px);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  background: var(--bg-sunken);
-}
-
-.spiral-card--tile[data-tone="ink"] {
-  background: var(--invert-bg);
-  color: var(--invert-fg);
-}
-
-.spiral-card--tile[data-tone="accent"] {
-  background: var(--accent);
-  color: #fff;
-}
-
-.spiral-card--tile[data-tone="raised"] {
-  background: var(--bg-raised);
-  color: var(--accent-ink);
-}
-
-.spiral-card--tile[data-tone="sunken"] {
-  background: var(--bg-sunken);
-  color: var(--ink);
-}
-
-.spiral-card--tile[data-tone="gradient"] {
-  background: linear-gradient(135deg, #2d81ff 0%, #7a5cff 62%, #e05a3a 100%);
-  color: #fff;
-}
-
-.spiral-card--tile[data-tone="tech"] {
   background: var(--tile-bg, var(--bg-sunken));
   color: var(--tile-fg, var(--ink));
   font-family: var(--font-sans);
@@ -540,6 +481,99 @@ html.ruler-enabled .ruler-layer {
   margin-left: 2px;
 }
 
+/* Section current-title nav ----------------------------------------------- */
+
+.section-nav {
+  position: absolute;
+  top: clamp(88px, 12vh, 124px);
+  right: calc(var(--rail-w) + clamp(16px, 2vw, 30px));
+  width: min(300px, 24vw);
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo),
+    visibility 0.35s;
+}
+
+.section-nav.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.section-nav__eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.section-nav__title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.4vw, 38px);
+  font-stretch: 118%;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--ink-strong);
+  text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg);
+  perspective: 600px;
+}
+
+.section-nav__title span {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: section-nav-letter 0.45s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i) * 24ms);
+}
+
+.section-nav__title span.is-out {
+  animation: section-nav-letter-out 0.18s ease both;
+  animation-delay: calc(var(--i) * 10ms);
+}
+
+@keyframes section-nav-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em) rotateX(-24deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+@keyframes section-nav-letter-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.4em) rotateX(24deg);
+  }
+}
+
+.section-nav__hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-shadow: 0 0 12px var(--bg);
+}
+
+@media (max-width: 1100px) {
+  .section-nav {
+    display: none;
+  }
+}
+
 /* Section dock ------------------------------------------------------------ */
 
 .section-dock {
@@ -588,20 +622,11 @@ html.ruler-enabled .ruler-layer {
 /* Responsive -------------------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .hero__blur {
-    inset: 10% 0;
-  }
-
   .wordmark {
     font-size: 14.5cqw;
   }
 
-  .hero__hud--tl,
-  .hero__hud--tr {
-    display: none;
-  }
-
-  .hero__hud--br {
+  .hero__hud--tl {
     display: none;
   }
 

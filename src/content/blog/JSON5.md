@@ -3,7 +3,7 @@ title: "JSON 和 JSON5 的区别"
 pubDate: 2025-07-09
 description: "JSON 和 JSON5 的区别"
 author: "Xephyrus"
-heroImage: "../../assets/json5-banner.jpg"
+heroImage: "../../assets/Gemini_Generated_Image_JSON5.jpg"
 category: "前端基础"
 tags: ["json", "json5", "鸿蒙"]
 ---

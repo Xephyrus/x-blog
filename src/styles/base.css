@@ -128,18 +128,6 @@ code {
   font-size: 0.9em;
 }
 
-.sr-only {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .skip-link {
   position: fixed;
   top: 12px;
@@ -260,21 +248,6 @@ code {
   color: var(--faint);
 }
 
-.hud--ink {
-  color: var(--ink);
-}
-
-.hud--accent {
-  color: var(--accent-ink);
-}
-
-.accent-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
 /* --------------------------------------------------------------------------
    Hairlines / corners / grids
    -------------------------------------------------------------------------- */
@@ -284,17 +257,6 @@ code {
   width: 100%;
   height: 1px;
   background: var(--line);
-}
-
-.grid-lines {
-  display: grid;
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-
-.grid-lines > * {
-  background: var(--bg);
 }
 
 .corners {
@@ -408,19 +370,6 @@ code {
   background: var(--bg-raised);
   border-color: var(--ink);
   color: var(--ink);
-}
-
-.btn--ghost {
-  padding-inline: 0;
-  height: auto;
-  background: none;
-  color: var(--ink);
-}
-
-.btn--sm {
-  height: 40px;
-  padding-inline: 1rem;
-  font-size: 0.75rem;
 }
 
 .tag {

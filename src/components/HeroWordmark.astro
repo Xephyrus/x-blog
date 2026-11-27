@@ -1,14 +1,13 @@
 ---
 interface Props {
   text?: string;
-  ariaLabel?: string;
 }
 
-const { text = "XEPHYRUS", ariaLabel = text } = Astro.props;
+const { text = "XEPHYRUS" } = Astro.props;
 const letters = [...text];
 ---
 
-<div class="wordmark" role="img" aria-label={ariaLabel}>
+<div class="wordmark" role="img" aria-label={text}>
   {
     letters.map((letter, index) => (
       <span

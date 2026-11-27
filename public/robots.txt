@@ -35,7 +35,7 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-Sitemap: https://xephyrus.netlify.app/sitemap-index.xml
+Sitemap: https://xephyrus.netlify.app/sitemap.xml
 
 # LLM index
 # https://xephyrus.netlify.app/llms.txt

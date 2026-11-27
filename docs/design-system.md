@@ -70,9 +70,11 @@ Type scale: display `clamp(2.5rem, 6vw, 4.75rem)`, hero H1
 
 ## Layout
 
-- Sticky 48px header with a 1px bottom rule, 74% paper background and
-  `backdrop-filter: blur(4px)`; the smaller radius avoids scroll jank while
-  keeping the frosted look.
+- Sticky 48px header with a 1px bottom rule, 60% paper background and
+  `backdrop-filter: blur(8px)`.
+- `.section-head__inner` is its own frosted surface: 60% paper +
+  `backdrop-filter: blur(12px)`, in a 1280px inner frame; the outer
+  `.section-head` is transparent so the inner blur is visible.
 - `.page-frame` centers at 1280px with 1px side rules.
 - `.section` + `.section-head` create sticky numbered chapter bars at
   `top: 48px`.
@@ -84,6 +86,14 @@ Type scale: display `clamp(2.5rem, 6vw, 4.75rem)`, hero H1
   minimum 24×24px hit area.
 - Cards use 1px frames and square image corners; hero tiles use
   `--radius-card: 18px`.
+
+## Imagery
+
+- Article covers are 2:1; use **1456×720** and never wider than 1600px.
+- Store JPEG covers at quality ≈82 and keep each file **under 200KB**.
+- Astro's image pipeline generates the responsive variants at build time, so
+  the repository only needs the compressed source in `src/assets/`.
+- Decorative UI images use the same rule: no multi-megabyte originals.
 
 The ruler rail is fixed over the page edge without a body gutter. Its backdrop
 is 55% paper + 9px blur + a nine-stop left-fading mask, so the left side is
@@ -106,7 +116,8 @@ Classes live in [`base.css`](../src/styles/base.css),
 - `Footer` — 5-column hairline grid.
 - `SectionHeader` — sticky `01 / LATEST` bar; emits `data-ruler-section`.
 - `HeroSpiral` / `HeroWordmark` — tech-stack card field + plain-text wordmark.
-- `RulerScrollbar` — desktop ruler rail, progress line, cursor line, section dock.
+- `RulerScrollbar` — desktop ruler rail, progress line, cursor line, active
+  section title and section dock.
 - `PostCard`, `TagList`, `FormattedDate`.
 - `Voice`, `GoldenSpiral` — retained interaction specimens.
 
@@ -125,6 +136,8 @@ mobile menu toggle between the two. CSS only reads `:root[data-theme="dark"]`.
   `0.35` journey / 1000px scroll scrub, 2s intro wave.
 - Hovering a tile freezes the whole field, pins the tile and scales it to 120%;
   releasing resumes the field.
+- When the active section changes, the right-side section title rolls its
+  letters out and the new label rolls in with a 32ms stagger.
 - Tiles use the Inter/system stack at 12–14px; mobile cards are 68–82px so long
   labels such as `TypeScript` do not clip.
 - `prefers-reduced-motion: reduce` disables the hero loop, reveal transitions,

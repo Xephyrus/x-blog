@@ -9,7 +9,7 @@
  *  - each card travels from the birth radius (near the centre) out to the outer
  *    edge along its arm (`u` advances continuously), and recycles,
  *  - the whole field slowly rotates (`spin`),
- *  - scrolling scrubs the conveyor, hovering slows the card under the cursor.
+ *  - hovering freezes the field while scrolling keeps the conveyor steady.
  */
 
 export interface HeroSpiralOptions {
@@ -20,7 +20,6 @@ export interface HeroSpiralOptions {
   birth?: number;
   spinDegPerMin?: number;
   journeysPerMin?: number;
-  scrubPer1000?: number;
   wobblePx?: number;
   wobbleHz?: number;
   introDuration?: number;
@@ -117,7 +116,6 @@ export function mountHeroSpiral(
     birth: options.birth ?? 0.46,
     spinDegPerMin: options.spinDegPerMin ?? -140,
     journeysPerMin: options.journeysPerMin ?? 2.2,
-    scrubPer1000: options.scrubPer1000 ?? 0.35,
     wobblePx: options.wobblePx ?? 6,
     wobbleHz: options.wobbleHz ?? 0.25,
     introDuration: options.introDuration ?? 2,
@@ -132,8 +130,9 @@ export function mountHeroSpiral(
   let centerY = 0;
   let rMax = 320;
   let spin = 0;
-  let lastScrollY = window.scrollY;
   let pointer: { x: number; y: number } | null = null;
+  let scrolling = false;
+  let scrollTimer = 0;
   let raf = 0;
   let running = false;
   let visible = true;
@@ -337,8 +336,6 @@ export function mountHeroSpiral(
   function update(now: number, dt: number) {
     const elapsed = Math.max(0, (now - startedAt) / 1000);
     const burst = 1 + 2.6 * Math.exp(-elapsed / 1.1);
-    const scrollDelta = clamp(window.scrollY - lastScrollY, -260, 260);
-    lastScrollY = window.scrollY;
 
     // Initialise positions for first-frame hover detection.
     for (const card of cards) {
@@ -360,7 +357,7 @@ export function mountHeroSpiral(
       );
       if (!pointer || d > 110) hoverTarget = null;
     }
-    if (!hoverTarget && pointer && !reduceMotion.matches && finePointer.matches) {
+    if (!hoverTarget && pointer && !scrolling && !reduceMotion.matches && finePointer.matches) {
       let best = 80;
       for (const card of cards) {
         if (!card.visible || !card.renderReady) continue;
@@ -391,8 +388,10 @@ export function mountHeroSpiral(
         card.pinned = true;
         card.pinX = card.renderX;
         card.pinY = card.renderY;
+        card.el.style.zIndex = "400";
       } else if (!hoverNow && card.hovered) {
         card.hovered = false;
+        card.el.style.zIndex = "";
       }
 
       const targetScale = card.hovered ? 1.2 : 1;
@@ -405,9 +404,7 @@ export function mountHeroSpiral(
         }
         // Non-hovered cards keep their current render position untouched.
       } else {
-        card.u +=
-          dt * (opts.journeysPerMin / 60) * burst +
-          (scrollDelta * opts.scrubPer1000) / 1000;
+        card.u += dt * (opts.journeysPerMin / 60) * burst;
         if (card.u > 1) card.u -= 1;
         if (card.u < 0) card.u += 1;
 
@@ -430,16 +427,10 @@ export function mountHeroSpiral(
       }
 
       const opacityValue = cardOpacity(card, elapsed).toFixed(3);
-      const zValue = card.hovered
-        ? "400"
-        : String(100 + Math.round(card.u * 160));
 
       card.el.style.transform = `translate3d(${(card.renderX - card.size / 2).toFixed(1)}px, ${(card.renderY - card.size / 2).toFixed(1)}px, 0) scale(${card.scale.toFixed(3)})`;
       if (card.el.style.opacity !== opacityValue) {
         card.el.style.opacity = opacityValue;
-      }
-      if (card.el.style.zIndex !== zValue) {
-        card.el.style.zIndex = zValue;
       }
     }
 
@@ -457,7 +448,6 @@ export function mountHeroSpiral(
       const opacity = cardOpacity(card, 10);
       card.el.style.transform = `translate3d(${(position.x - card.size / 2).toFixed(1)}px, ${(position.y - card.size / 2).toFixed(1)}px, 0)`;
       card.el.style.opacity = String(opacity);
-      card.el.style.zIndex = String(100 + Math.round(card.u * 160));
     }
     drawUnderlay();
   }
@@ -465,11 +455,6 @@ export function mountHeroSpiral(
   function frame(now: number) {
     if (!running || destroyed) return;
     const raw = (now - lastTime) / 1000 || 0;
-    // Run at the display rate; throttling to 30fps produced visible stepping.
-    if (raw < 1 / 90) {
-      raf = requestAnimationFrame(frame);
-      return;
-    }
     const dt = clamp(raw, 0, 0.05);
     lastTime = now;
     update(now, dt);
@@ -480,7 +465,6 @@ export function mountHeroSpiral(
     if (running || destroyed || reduceMotion.matches) return;
     running = true;
     lastTime = performance.now();
-    lastScrollY = window.scrollY;
     raf = requestAnimationFrame(frame);
   }
 
@@ -515,11 +499,21 @@ export function mountHeroSpiral(
   const onPointerLeave = () => {
     pointer = null;
   };
+  const onScroll = () => {
+    // A stationary pointer must not keep a card pinned while the page moves.
+    pointer = null;
+    scrolling = true;
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => {
+      scrolling = false;
+    }, 120);
+  };
 
   if (!reduceMotion.matches && finePointer.matches) {
     root.addEventListener("pointermove", onPointerMove, { passive: true });
     root.addEventListener("pointerleave", onPointerLeave, { passive: true });
   }
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   const intersection =
     "IntersectionObserver" in window
@@ -578,6 +572,8 @@ export function mountHeroSpiral(
       themeObserver.disconnect();
       root.removeEventListener("pointermove", onPointerMove);
       root.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(scrollTimer);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", layout);
     },

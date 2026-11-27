@@ -5,17 +5,11 @@ import wingMark from "../assets/wing-mark.png";
 interface Props {
   class?: string;
   size?: number;
-  widths?: number[];
-  sizes?: string;
-  loading?: "eager" | "lazy";
 }
 
 const {
   class: className = "brand__mark",
   size = 24,
-  widths = [32, 48, 64, 96, 128],
-  sizes = `${size}px`,
-  loading = "eager",
 } = Astro.props;
 ---
 
@@ -25,8 +19,8 @@ const {
   alt=""
   width={size}
   height={size}
-  widths={widths}
-  sizes={sizes}
-  loading={loading}
+  widths={[32, 48, 64, 96, 128]}
+  sizes={`${size}px`}
+  loading="eager"
   decoding="async"
 />

@@ -3,7 +3,7 @@ title: "写给自己的 TypeScript 实用备忘"
 pubDate: 2026-07-28
 description: "日常开发里最常用的 TS 技巧：窄化、工具类型、satisfies 与类型安全的配置对象。"
 author: "Xephyrus"
-heroImage: "../../assets/ecmasport.jpeg"
+heroImage: "../../assets/Gemini_Generated_Image_Typescript.jpg"
 category: "前端基础"
 tags: ["TypeScript", "JavaScript", "备忘"]
 ---

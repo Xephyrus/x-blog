@@ -10,12 +10,6 @@ export async function getAllPosts(): Promise<BlogPost[]> {
   );
 }
 
-/** Latest N posts */
-export async function getRecentPosts(count = 3): Promise<BlogPost[]> {
-  const posts = await getAllPosts();
-  return posts.slice(0, count);
-}
-
 /** Unique tags with post counts */
 export async function getAllTags(): Promise<Map<string, number>> {
   const posts = await getAllPosts();

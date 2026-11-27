@@ -1,0 +1,179 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_TITLE } from "../consts";
+import { getAllPosts, getAllTags } from "../lib/posts";
+import "../styles/sitemap.css";
+
+const posts = await getAllPosts();
+const tags = [...(await getAllTags()).entries()].sort(
+  (a, b) => b[1] - a[1],
+);
+
+const groups = new Map<string, typeof posts>();
+for (const post of posts) {
+  const year = String(post.data.pubDate.getFullYear());
+  const group = groups.get(year) ?? [];
+  group.push(post);
+  groups.set(year, group);
+}
+
+const latest = posts[0]?.data.updatedDate ?? posts[0]?.data.pubDate;
+const latestLabel = latest
+  ? latest
+      .toLocaleDateString("zh-CN", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      })
+      .replace(/\//g, ".")
+  : "—";
+
+const dateLabel = (date: Date) =>
+  date
+    .toLocaleDateString("zh-CN", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+    .replace(/\//g, ".");
+
+const sections = [
+  { href: "/#latest", index: "01", label: "LATEST", hint: "最新文章" },
+  { href: "/#stack", index: "02", label: "STACK", hint: "技能与工具" },
+  { href: "/#voice", index: "03", label: "VOICE", hint: "声音实验" },
+  { href: "/#spiral", index: "04", label: "SPIRAL", hint: "黄金回旋" },
+];
+
+const pages = [
+  { href: "/", label: "首页", hint: "首屏与最新内容" },
+  { href: "/blog/", label: "博客", hint: "全部文章归档" },
+  { href: "/tags/", label: "标签", hint: "按主题浏览" },
+  { href: "/about/", label: "关于", hint: "作者与技术栈" },
+];
+
+const totalUrls = pages.length + posts.length + tags.length + 1;
+---
+
+<BaseLayout
+  title={`站点地图 | ${SITE_TITLE}`}
+  description="Xephyrus Blog 的页面、文章、首页章节与标签索引。"
+>
+  <div class="page-frame sitemap-page">
+    <header class="page-head page-inner sitemap-hero">
+      <p class="hud sitemap-kicker">00 / SITEMAP</p>
+      <div class="sitemap-hero__row">
+        <h1>站点地图</h1>
+        <p class="sitemap-hero__lede">
+          整站页面、首页章节、文章与标签的索引。想直接看机器可读版本，可以打开
+          <a href="/sitemap.xml">sitemap.xml</a>。
+        </p>
+      </div>
+      <div class="sitemap-stats">
+        <span><b>{totalUrls}</b> URLS</span>
+        <span><b>{posts.length}</b> POSTS</span>
+        <span><b>{tags.length}</b> TAGS</span>
+        <span>LAST BUILD <b>{latestLabel}</b></span>
+      </div>
+    </header>
+
+    <div class="page-inner sitemap-body">
+      <section class="sitemap-section" aria-labelledby="sitemap-pages">
+        <div class="sitemap-section__head">
+          <span class="hud">01 / PAGES</span>
+          <h2 id="sitemap-pages">页面</h2>
+        </div>
+        <ul class="sitemap-links">
+          {
+            pages.map((page) => (
+              <li>
+                <a href={page.href}>
+                  <span class="sitemap-links__label">{page.label}</span>
+                  <span class="sitemap-links__hint">{page.hint}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="sitemap-section" aria-labelledby="sitemap-sections">
+        <div class="sitemap-section__head">
+          <span class="hud">02 / SECTIONS</span>
+          <h2 id="sitemap-sections">首页章节</h2>
+        </div>
+        <ul class="sitemap-links sitemap-links--two">
+          {
+            sections.map((section) => (
+              <li>
+                <a href={section.href}>
+                  <span class="sitemap-links__index">{section.index}</span>
+                  <span class="sitemap-links__label">{section.label}</span>
+                  <span class="sitemap-links__hint">{section.hint}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="sitemap-section" aria-labelledby="sitemap-posts">
+        <div class="sitemap-section__head">
+          <span class="hud">03 / POSTS</span>
+          <h2 id="sitemap-posts">文章</h2>
+          <span class="hud hud--faint sitemap-section__count">{posts.length} ITEMS</span>
+        </div>
+
+        {
+          [...groups.entries()].map(([year, yearPosts]) => (
+            <div class="sitemap-year-group">
+              <h3 class="sitemap-year">{year}</h3>
+              <ul class="sitemap-posts">
+                {yearPosts.map((post) => (
+                  <li>
+                    <a href={`/blog/${post.id}/`}>
+                      <span class="sitemap-posts__date">
+                        {dateLabel(post.data.pubDate)}
+                      </span>
+                      <span class="sitemap-posts__title">
+                        {post.data.title}
+                      </span>
+                      <span class="sitemap-posts__meta">
+                        {post.data.category ?? "NOTE"}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="sitemap-section" aria-labelledby="sitemap-tags">
+        <div class="sitemap-section__head">
+          <span class="hud">04 / TAGS</span>
+          <h2 id="sitemap-tags">标签</h2>
+          <span class="hud hud--faint sitemap-section__count">{tags.length} TAGS</span>
+        </div>
+        <div class="sitemap-tags">
+          {
+            tags.map(([tag, count]) => (
+              <a href={`/tags/${encodeURIComponent(tag)}/`}>
+                #{tag} <span>{count}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <footer class="sitemap-footer">
+        <p class="hud hud--faint">XEPHYRUS · SITEMAP</p>
+        <p class="sitemap-footer__links">
+          <a href="/sitemap.xml">XML Sitemap</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/">返回首页</a>
+        </p>
+      </footer>
+    </div>
+  </div>
+</BaseLayout>

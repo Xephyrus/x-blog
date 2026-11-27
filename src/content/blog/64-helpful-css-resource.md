@@ -3,7 +3,7 @@ title: "64 个实用的 CSS 资源"
 description: "精选 64 个纯 CSS 生成器与工具：阴影、渐变、布局、动画等，无需额外 JS。"
 pubDate: 2025-07-12
 author: "Xephyrus"
-heroImage: "../../assets/blog-placeholder-5.jpg"
+heroImage: "../../assets/Gemini_Generated_Image_64_CSS.jpg"
 category: "资源"
 tags: ["CSS", "工具", "资源"]
 ---

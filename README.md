@@ -18,13 +18,13 @@
 
 - Markdown / MDX 博客（Content Collections）
 - 标签归档（`/tags`、`/tags/[tag]`）
-- RSS（`/rss.xml`）与自动 Sitemap
+- RSS（`/rss.xml`）与自定义 XML Sitemap（`/sitemap.xml`）+ 可视化索引 `/sitemap/`
 - 浅色 / 深色双主题
 - 中文界面与日期格式
 - 首屏 18 个技术栈彩色卡片沿六条螺旋臂运行；离中心较远、中心留出字标区域
 - hover 任意卡片时整场冻结，并从中心放大到 120%；移开后恢复
 - 纯文本 `XEPHYRUS` 字标，优先苹方、回退系统字体
-- 右侧 60px 标尺滚动条：磨砂玻璃、蓝线进度、十字光标黑线、章节 Dock
+- 右侧 60px 标尺滚动条：磨砂玻璃、蓝线进度、十字光标黑线、当前章节大标题与章节 Dock
 - 原生滚动条全站隐藏，页面内容从标尺下方经过
 - 全站文字最小 12px，独立链接点击区域 ≥24×24px
 - 404 页面、代码块复制、Voice 与黄金回旋展示
@@ -95,6 +95,8 @@ tags: ["astro", "博客"]
 `heroImage` 是文章卡片与详情页封面，使用 `src/assets/` 下的本地图片。
 首屏卡片现在是技术栈色块，不再读取文章封面。
 
+封面建议：**1456×720（2:1）**，宽度不超过 1600px，JPEG 质量约 **82**，单张控制在 **200KB 以内**。构建时 Astro 会按实际显示尺寸生成响应式图片，不需要在仓库里保留几 MB 的原图。
+
 ## 重新生成 favicon
 
 需要 Python 与 Pillow：
@@ -111,7 +113,9 @@ python scripts/make_favicons.py
 ## 性能
 
 - 首屏卡片只写 `transform / opacity / z-index`，离屏自动暂停；Canvas DPR 上限 1.5
-- 顶栏毛玻璃使用 4px blur；尺子保持 9px blur，并用 `contain: paint` 隔离实时模糊
+- 螺旋速度与页面滚动解耦，滚动时清除指针 hover，避免方块被滚动速率和静止光标反复拉扯
+- 顶栏毛玻璃使用 `blur(8px)` + 60% 纸色；章节头内层使用 `blur(12px)` + 60% 纸色
+- 尺子保持 9px blur，并用 `contain: paint` 隔离实时模糊
 - 尺子章节高亮缓存文档位置，滚动时不再逐帧读取布局
 - Voice 保留 50 条放射线，移除卡片/底栏的实时 backdrop blur，避免进入该区域时掉帧
 - 章节锚点使用父级 `.section` 的静态位置，配合 `scroll-margin-top: 48px`，从下往上跳转也准确
@@ -124,6 +128,8 @@ python scripts/make_favicons.py
 - `/llms-full.txt`：全部文章的 Markdown 正文，便于答案引擎引用
 - JSON-LD：`Person`、`WebSite`、`Blog`、`BlogPosting`、`BreadcrumbList`
 - `robots.txt`：显式允许主流 AI 爬虫，并声明 Sitemap
+- `/sitemap.xml`：自定义 XML Sitemap，包含 `lastmod` / `changefreq` / `priority`
+- `/sitemap/`：同数据的可视化索引，页面、章节、文章与标签均可点击
 - 文章页 `og:type=article`、发布时间、更新时间、作者、分类与标签
 - RSS / Sitemap / canonical 保持完整
 
@@ -145,3 +151,4 @@ pnpm 12.23.0。推送到 `master` 即可由 Netlify 自动构建。
 代码 MIT © Xephyrus。字体为各自 SIL Open Font License，许可证文本位于
 `public/fonts/OFL-*.txt`。视觉参考 ArtCraft，不包含其品牌素材。
 Voice 交互原型改编自 [uiverse.io/marcelodolza/white-cheetah-77](https://uiverse.io/marcelodolza/white-cheetah-77)（MIT）。
+

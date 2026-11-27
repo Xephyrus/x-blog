@@ -1,13 +1,9 @@
 ---
-interface Props {
-  class?: string;
-}
-const { class: className = "" } = Astro.props;
 ---
 
 <button
   type="button"
-  class:list={["icon-btn", "theme-toggle", className]}
+  class="icon-btn theme-toggle"
   data-theme-toggle
   data-theme-pref="light"
   aria-label="切换到深色主题"

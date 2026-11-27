@@ -38,9 +38,7 @@ markup that matches the contract below.
   The module writes only `transform`, `opacity`, `z-index` and `display`.
 - Cards are decorative. Do not put focusable controls inside them; the example
   uses `aria-hidden="true"` on the cards wrapper.
-- The scrim layer sits above cards and below content. `.hero__blur` is kept as
-  an optional styling hook but disabled by default: a live backdrop blur over
-  the moving canvas is the most expensive thing on the page.
+- The scrim layer sits above cards and below content.
 
 ### API
 
@@ -54,7 +52,6 @@ const spiral = mountHeroSpiral(document.querySelector("[data-hero-spiral]"), {
   birth: 0.46,           // card birth radius × rMax (outer field)
   spinDegPerMin: -140,
   journeysPerMin: 2.2,
-  scrubPer1000: 0.35,
   wobblePx: 6,
   wobbleHz: 0.25,
   introDuration: 2,
@@ -78,7 +75,6 @@ spiral.destroy();
 | `birth` | `0.46` | Card birth radius × rMax |
 | `spinDegPerMin` | `-140` | Global field rotation |
 | `journeysPerMin` | `2.2` | Conveyor speed along the arms |
-| `scrubPer1000` | `0.35` | Extra journey per 1000px of scroll |
 | `wobblePx` / `wobbleHz` | `6` / `0.25` | Idle drift |
 | `introDuration` | `2` | Reveal wave duration |
 | `mobileCardLimit` | `10` | Visible cards on mobile |
@@ -97,14 +93,16 @@ spiral.destroy();
   invisible.
 - The first 2s is an intro wave that sweeps from the centre outward; cards start
   slightly displaced and fade in.
-- Scrolling scrubs the conveyor (reversible).
+- The conveyor runs at a constant speed; page scrolling does not alter the
+  card positions.
 - The centre scrim keeps cards behind the wordmark dimmed; cards fade in as they
   leave the birth radius.
 - Pointer hover freezes the **entire field** (conveyor, orbit and wobble), pins
   the card under the cursor at its current screen position and scales it to
   **120%** from its centre. Releasing the pointer resumes every card, and the
-  hovered card glides back onto its track. This is disabled on coarse pointers
-  and for reduced motion.
+  hovered card glides back onto its track. Scrolling clears the pointer so a
+  stationary cursor cannot keep cards pinned while the page moves. This is
+  disabled on coarse pointers and for reduced motion.
 - The loop pauses when the hero is offscreen or the tab is hidden.
 - Canvas DPR is capped at 1.5. Underlay lines are graphite in light mode and
   six per-arm colours in dark mode.
@@ -116,8 +114,8 @@ spiral.destroy();
 - Cards are text tiles (Inter/system, 12–14px) with brand-coloured backgrounds;
   there are no hero images to decode. Mobile cards are 68–82px so longer labels
   (`TypeScript`, `JavaScript`) fit without clipping.
-- Cards update at display rate (a `1/90s` guard prevents duplicate frames); the
-  underlay redraws every ~50ms with cached `Path2D` geometry.
+- Cards update every animation frame; the underlay redraws every ~50ms with
+  cached `Path2D` geometry.
 - Do not apply CSS transitions to the card's `transform`; the loop updates it
   every frame. Keep all tile text at or above the site's 12px floor.
 
@@ -148,6 +146,11 @@ does not start rAF. Without JS, cards stay at `opacity: 0`; the rest of the hero
     </div>
     <div class="ruler__cursor" data-ruler-cursor aria-hidden="true"></div>
   </div>
+  <aside class="section-nav" data-section-nav aria-hidden="true">
+    <p data-section-nav-eyebrow></p>
+    <p data-section-nav-title></p>
+    <p data-section-nav-hint></p>
+  </aside>
   <nav class="section-dock" data-section-dock aria-label="页面章节"></nav>
 </div>
 ```
@@ -194,6 +197,13 @@ ruler.destroy();
   the parent section's layout offset (a sticky header's live rect is wrong when
   jumping upwards) and `.section-head` has `scroll-margin-top: 48px` for native
   `#hash` navigation.
+- **Active section title:** `.section-nav` shows the current section index,
+  label and `data-ruler-hint`. On change, the old letters animate out and the
+  new label rolls in with a 24ms per-letter stagger. The first appearance after
+  the nav has been hidden uses a clean block fade instead of the letter roll.
+  It is decorative (`aria-hidden`); the dock remains the accessible navigation. Updates settle
+  after 120ms of scrolling, and a dock jump locks the title to the destination
+  so passing through intermediate sections does not flicker the label.
 - **Visibility:** hidden below `hideBelow` (default 768px), on coarse pointers,
   and when the document is shorter than `1.2 × viewport`. Native scrollbars are
   hidden everywhere.

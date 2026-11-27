@@ -1,4 +1,4 @@
-"""Generate the full favicon set from public/交错之翼.png.
+"""Generate the full favicon set from scripts/assets/wing-source.png.
 
 Run with the bundled Python (Pillow):
 
@@ -112,14 +112,11 @@ def main() -> None:
     # Apple touch icons.
     for size in (57, 60, 72, 76, 114, 120, 144, 152, 180):
         write_png(FAVICONS / f"apple-icon-{size}x{size}.png", size)
-    write_png(FAVICONS / "apple-icon.png", 180)
-    write_png(FAVICONS / "apple-icon-precomposed.png", 180)
 
     # Windows tiles.
     for size in (70, 144, 150, 310):
         write_png(FAVICONS / f"ms-icon-{size}x{size}.png", size)
 
-    write_ico(FAVICONS / "favicon.ico", (16, 32, 48, 64, 128, 256))
     write_manifest(
         FAVICONS / "manifest.json",
         (36, 48, 72, 96, 144, 192, 512),
