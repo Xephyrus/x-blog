@@ -261,7 +261,7 @@ export function mountHeroSpiral(
       armPaths.push({
         path,
         ticks,
-        color: ARM_COLORS[arm % ARM_COLORS.length],
+        color: ARM_COLORS[arm % ARM_COLORS.length] ?? "#2d81ff",
       });
     }
 

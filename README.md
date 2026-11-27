@@ -9,7 +9,8 @@
 - **Astro 7**（静态输出、内容集合、MDX、Shiki 双主题）
 - **pnpm 12.23.0**（`packageManager` 固定）
 - Node.js `>=22.23.4`
-- 手写 CSS（无 Tailwind / Bootstrap）、原生 TypeScript effect 模块
+- 手写 CSS（无 Tailwind / Bootstrap）、全量 TypeScript effect 模块
+- Astro 配置、RSS 端点与 effect 模块全部为 `.ts`；`tsconfig` 启用 strict、`noUncheckedIndexedAccess`、未使用变量检查
 - 自托管 Archivo Display / Inter / Geist Mono / Instrument Serif（SIL OFL）
 - 首屏字标使用 `PingFang SC`，回退系统字体
 - 无 GSAP / Lenis / 第三方动画库
