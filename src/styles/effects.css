@@ -32,18 +32,10 @@
   contain: strict;
 }
 
+/* Full-bleed wash removed — ArtCraft uses a tight closest-side pocket on the
+   copy stack, plus a JS keep-out that fades cards out of the text island. */
 .hero__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 34% 32% at 50% 47%,
-    color-mix(in srgb, var(--bg) 95%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 82%, transparent) 50%,
-    color-mix(in srgb, var(--bg) 35%, transparent) 76%,
-    transparent 100%
-  );
+  display: none;
 }
 
 .hero__content {
@@ -68,20 +60,35 @@
   container-type: inline-size;
 }
 
+/* Contrast pocket hugging the wordmark (ArtCraft scrimPad 128×88, peak 78%). */
+.hero__wordmark-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -5.5rem -8rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--bg) 78%, transparent),
+    transparent
+  );
+}
+
 .wordmark {
   display: flex;
   align-items: baseline;
   justify-content: center;
   color: var(--ink-strong);
-  font-family:
-    "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  font-size: 16cqw;
-  font-weight: 700;
+  font-family: "Allura Wordmark", "Segoe Script", "Apple Chancery", cursive;
+  /* Allura is wide — keep under ~100cqw total so XEPHYRUS fits. */
+  font-size: clamp(2.4rem, 16cqw, 7.5rem);
+  font-weight: 400;
   font-stretch: normal;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
   white-space: nowrap;
+  filter: drop-shadow(0 0 0.35vw color-mix(in srgb, var(--bg) 85%, transparent))
+    drop-shadow(0 0.15vw 1.2vw color-mix(in srgb, var(--bg) 55%, transparent));
 }
 
 .wordmark__letter {
@@ -112,6 +119,7 @@
   font-stretch: 118%;
   letter-spacing: -0.03em;
   line-height: 1.08;
+  text-shadow: 0 0 1.2rem color-mix(in srgb, var(--bg) 88%, transparent);
 }
 
 .hero__lede {
@@ -120,6 +128,7 @@
   color: var(--muted);
   font-size: var(--text-lg);
   line-height: 1.8;
+  text-shadow: 0 0 0.9rem color-mix(in srgb, var(--bg) 80%, transparent);
 }
 
 .hero__actions {
@@ -165,6 +174,12 @@
 @media (min-width: 900px) {
   .hero__content {
     transform: translateY(-2.5rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero__wordmark-wrap::before {
+    inset: -3rem -2.5rem;
   }
 }
 
@@ -214,19 +229,22 @@
 /* Spiral cards ------------------------------------------------------------ */
 
 .spiral-card {
-  --card-size: clamp(62px, 7.1vw, 104px);
+  /* Initial seed size; JS density-sizes width/height every frame. */
+  --card-size: clamp(72px, 8vw, 128px);
   position: absolute;
   top: 0;
   left: 0;
   width: var(--card-size);
   height: var(--card-size);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  border-radius: var(--radius-card);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  /* ArtCraft cornerPx ≈ 10 — the deliberate exception to zero-radius. */
+  border-radius: 10px;
   background: var(--bg-sunken);
   box-shadow: var(--shadow-card);
   opacity: 0;
   transform: translate3d(-999px, -999px, 0);
+  transform-origin: center center;
   will-change: transform, opacity;
   backface-visibility: hidden;
   contain: layout style;
@@ -235,15 +253,19 @@
 .spiral-card--tile {
   display: grid;
   place-items: center;
+  container-type: size;
   background: var(--tile-bg, var(--bg-sunken));
   color: var(--tile-fg, var(--ink));
   font-family: var(--font-sans);
-  font-size: clamp(12px, 0.95vw, 14px);
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.15;
   text-align: center;
-  padding: 0 2px;
+  padding: 0 4px;
+}
+
+.spiral-card--tile span {
+  font-size: clamp(12px, 18cqmin, 18px);
 }
 
 /* Ruler scrollbar --------------------------------------------------------- */
@@ -623,7 +645,7 @@ html.ruler-enabled .ruler-layer {
 
 @media (max-width: 900px) {
   .wordmark {
-    font-size: 14.5cqw;
+    font-size: clamp(2.2rem, 14cqw, 4.5rem);
   }
 
   .hero__hud--tl {
@@ -635,8 +657,8 @@ html.ruler-enabled .ruler-layer {
   }
 
   .spiral-card {
-    --card-size: clamp(68px, 18vw, 82px);
-    border-radius: 16px;
+    --card-size: clamp(68px, 18vw, 92px);
+    border-radius: 10px;
   }
 
   .hero__title {
@@ -649,6 +671,15 @@ html.ruler-enabled .ruler-layer {
 }
 
 @media (max-width: 560px) {
+  .wordmark {
+    font-size: clamp(1.85rem, 12.5cqw, 3rem);
+    letter-spacing: 0.01em;
+  }
+
+  .hero__wordmark-wrap::before {
+    inset: -2rem -1.5rem;
+  }
+
   .hero__actions {
     width: 100%;
     flex-direction: column;

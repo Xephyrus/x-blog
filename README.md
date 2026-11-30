@@ -12,7 +12,7 @@
 - 手写 CSS（无 Tailwind / Bootstrap）、全量 TypeScript effect 模块
 - Astro 配置、RSS 端点与 effect 模块全部为 `.ts`；`tsconfig` 启用 strict、`noUncheckedIndexedAccess`、未使用变量检查
 - 自托管 Archivo Display / Inter / Geist Mono / Instrument Serif（SIL OFL）
-- 首屏字标使用 `PingFang SC`，回退系统字体
+- 首屏字标使用 Allura 子集（woff2 内联，OFL）
 - 无 GSAP / Lenis / 第三方动画库
 
 ## 功能
@@ -22,14 +22,14 @@
 - RSS（`/rss.xml`）与自定义 XML Sitemap（`/sitemap.xml`）+ 可视化索引 `/sitemap/`
 - 浅色 / 深色双主题
 - 中文界面与日期格式
-- 首屏 18 个技术栈彩色卡片沿六条螺旋臂运行；离中心较远、中心留出字标区域
-- hover 任意卡片时整场冻结，并从中心放大到 120%；移开后恢复
-- 纯文本 `XEPHYRUS` 字标，优先苹方、回退系统字体
+- 首屏 18 个技术栈彩色卡片沿六条阿基米德螺旋臂运行；中心留出字标区域
+- hover 任意卡片时柔和驻留整场，并将卡片放大到约 118%；移开后恢复
+- `XEPHYRUS` 字标使用 Allura 手写体子集，字形与导航品牌一致
 - 右侧 60px 标尺滚动条：磨砂玻璃、蓝线进度、十字光标黑线、当前章节大标题与章节 Dock
 - 原生滚动条全站隐藏，页面内容从标尺下方经过
 - 全站文字最小 12px，独立链接点击区域 ≥24×24px
 - 404 页面、代码块复制、Voice 与黄金回旋展示
-- favicon 全套由 `交错之翼.png` 生成，统一放在 `public/favicons/`
+- favicon 全套由 `scripts/assets/wing-source.png` 生成，统一放在 `public/favicons/`
 - GEO / AI 检索支持：`llms.txt`、`llms-full.txt`、JSON-LD 结构化数据、AI 爬虫 robots 规则
 
 ## 本地开发
@@ -66,7 +66,7 @@ src/
   layouts/              # BaseLayout / BlogPost / Page
   lib/                  # 内容查询辅助函数
   pages/                # 路由
-  styles/               # tokens / base / chrome / cards / effects / 页面样式
+  styles/               # tokens / base / chrome / cards / effects / wordmark / 页面样式
 docs/
   design-system.md      # 颜色、字体、布局、组件、动效规范
   effects.md            # 两个效果的 API、DOM 契约与复用说明
@@ -108,13 +108,13 @@ python scripts/make_favicons.py
 
 脚本会从 `scripts/assets/wing-source.png` 生成：
 
-- `public/favicons/`：16–512 PNG、Apple、Android、MS、`favicon.ico`、manifest、browserconfig
+- `public/favicons/`：16–512 PNG、Apple、Android、MS、manifest、browserconfig
 - `public/favicon.ico`、`public/favicon.svg`
 
 ## 性能
 
-- 首屏卡片只写 `transform / opacity / z-index`，离屏自动暂停；Canvas DPR 上限 1.5
-- 螺旋速度与页面滚动解耦，滚动时清除指针 hover，避免方块被滚动速率和静止光标反复拉扯
+- 首屏卡片只写 `transform / opacity / filter`，必要时调整尺寸；离屏自动冻结；Canvas DPR 上限 1.5
+- 滚动按 `scrub` 推进整体相位（0.2 journey / 1000px），滚动时清除指针 hover，避免方块被静止光标反复拉扯
 - 顶栏毛玻璃使用 `blur(8px)` + 60% 纸色；章节头内层使用 `blur(12px)` + 60% 纸色
 - 尺子保持 9px blur，并用 `contain: paint` 隔离实时模糊
 - 尺子章节高亮缓存文档位置，滚动时不再逐帧读取布局
@@ -150,6 +150,7 @@ pnpm 12.23.0。推送到 `master` 即可由 Netlify 自动构建。
 ## 许可证
 
 代码 MIT © Xephyrus。字体为各自 SIL Open Font License，许可证文本位于
-`public/fonts/OFL-*.txt`。视觉参考 ArtCraft，不包含其品牌素材。
+`public/fonts/OFL-*.txt`（首屏字标 Allura 子集以 base64 内联）。视觉参考
+ArtCraft，不包含其品牌素材。
 Voice 交互原型改编自 [uiverse.io/marcelodolza/white-cheetah-77](https://uiverse.io/marcelodolza/white-cheetah-77)（MIT）。
 

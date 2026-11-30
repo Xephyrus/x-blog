@@ -37,7 +37,6 @@ Defined in [`src/styles/tokens.css`](../src/styles/tokens.css).
 | `--accent-ink` | `#1659c4` | `#74aaff` |
 | `--invert-bg` | `#101014` | `#fff` |
 | `--invert-fg` | `#f2f1ee` | `#0b0b0c` |
-| `--scanline` | `rgba(16,16,20,.03)` | `rgba(255,255,255,.024)` |
 
 Layout tokens: `--nav-h: 48px`, `--rail-w: 60px`, `--frame: 1280px`,
 `--gutter: clamp(20px, 4vw, 40px)`, `--section-pad: clamp(3.5rem, 7vw, 7rem)`.
@@ -49,21 +48,22 @@ links, and `--faint` only for decorative micro-labels.
 
 | Role | Family | Notes |
 |---|---|---|
-| Wordmark | `PingFang SC` → system UI | 700, `-0.02em`, `16cqw` (`14.5cqw` ≤900px) |
+| Wordmark | Allura subset (SIL OFL, base64-inlined) | 400, `0.02em`, `clamp(2.4rem, 16cqw, 7.5rem)` (smaller ≤900/560) |
 | Display | Archivo Display (static subset) | 620/118% |
 | Body | Inter Variable | 16px base, 1.65 line-height |
 | HUD / buttons / ruler | Geist Mono | **12px minimum**, uppercase, `letter-spacing: .04–.12em` |
 | Accent phrase | Instrument Serif Italic | used sparingly |
 | Chinese | system CJK stack | `PingFang SC`, `Microsoft YaHei`, `Noto Sans SC` |
 
-The wordmark is deliberately plain text: `XEPHYRUS` is rendered as eight
-characters, no image and no SVG glyph. It prefers PingFang SC and falls back to
-`-apple-system`, Segoe UI, Microsoft YaHei, Noto Sans SC, then `system-ui`.
+The wordmark is plain text: `XEPHYRUS` as eight letter spans. It uses a
+glyph-subset of Allura (E/H/P/R/S/U/X/Y only, ~2KB woff2) inlined as base64
+in `src/styles/wordmark-allura.css`, loaded site-wide via `BaseHead` for the
+nav/footer brand and the hero wordmark.
 
 Fonts are self-hosted in `public/fonts/` as small Latin subsets (SIL OFL):
-Archivo Display (620/118%), Inter, Geist Mono and Instrument Serif Italic.
-Display and Inter are preloaded in `BaseHead.astro`. Chinese text deliberately
-uses system fonts for payload and rendering reasons.
+Archivo Display (620/118%), Inter, Geist Mono, Instrument Serif Italic, and
+Allura (OFL text only — binary is CSS-inlined). Display and Inter are preloaded
+in `BaseHead.astro`. Chinese text uses system fonts for payload reasons.
 
 Type scale: display `clamp(2.5rem, 6vw, 4.75rem)`, hero H1
 `clamp(1.9rem, 3.1vw, 2.35rem)`, body `1rem`, lede `1.0625rem`.
@@ -103,7 +103,8 @@ underneath it.
 Classes live in [`base.css`](../src/styles/base.css),
 [`chrome.css`](../src/styles/chrome.css),
 [`cards.css`](../src/styles/cards.css),
-[`effects.css`](../src/styles/effects.css), plus page-level
+[`effects.css`](../src/styles/effects.css),
+[`wordmark-allura.css`](../src/styles/wordmark-allura.css), plus page-level
 [`home.css`](../src/styles/home.css), [`blog.css`](../src/styles/blog.css),
 [`post.css`](../src/styles/post.css).
 
@@ -115,7 +116,7 @@ Classes live in [`base.css`](../src/styles/base.css),
 - `Header` — sticky nav + `<dialog>` mobile menu + light/dark toggle.
 - `Footer` — 5-column hairline grid.
 - `SectionHeader` — sticky `01 / LATEST` bar; emits `data-ruler-section`.
-- `HeroSpiral` / `HeroWordmark` — tech-stack card field + plain-text wordmark.
+- `HeroSpiral` / `HeroWordmark` — tech-stack card field + Allura wordmark.
 - `RulerScrollbar` — desktop ruler rail, progress line, cursor line, active
   section title and section dock.
 - `PostCard`, `TagList`, `FormattedDate`.
@@ -131,11 +132,13 @@ mobile menu toggle between the two. CSS only reads `:root[data-theme="dark"]`.
 
 - Duration: `120ms` fast, `220ms` normal, `500ms` reveal, `900ms` wordmark.
 - Easing: `--ease-out-expo` for entrances, `--ease-hud` for ruler.
-- Hero: 18 tech-stack tiles over 6 spiral arms. `rMax 0.9`, card birth `0.46`,
-  underlay `guideBirth 0.08`, `-140°/min` spin, `2.2` journeys/min conveyor,
-  `0.35` journey / 1000px scroll scrub, 2s intro wave.
-- Hovering a tile freezes the whole field, pins the tile and scales it to 120%;
-  releasing resumes the field.
+- Hero: 18 tech-stack tiles over 6 Archimedean arms (`r = b·θ`). ArtCraft-aligned
+  defaults: `rMax 0.7`, birth `0.28`, density sizing (`cardHFrac 0.145` /
+  `density 0.78`), `-50°/min` spin, `0.57` journeys/min, absolute `0.2` scrub /
+  1000px, arm color pulses, pointer tug, 4s intro + burst, nebula blur → sharp,
+  cards exit fully off-screen (no exit fade).
+- Hovering a tile soft-holds the field (fast target / slow rest), pins and
+  scales the tile to ~118%; releasing resumes the field.
 - When the active section changes, the right-side section title rolls its
   letters out and the new label rolls in with a 32ms stagger.
 - Tiles use the Inter/system stack at 12–14px; mobile cards are 68–82px so long
