@@ -48,7 +48,7 @@ links, and `--faint` only for decorative micro-labels.
 
 | Role | Family | Notes |
 |---|---|---|
-| Wordmark | Allura subset (SIL OFL, base64-inlined) | 400, `0.02em`, `clamp(2.4rem, 16cqw, 7.5rem)` (smaller ≤900/560) |
+| Wordmark | Allura subset (SIL OFL, base64-inlined) | 400, `~0.015em`, `clamp(2.35rem, 15.5cqw, 7.1rem)` (smaller ≤900/560); letters pad `0.22em` (~24px @1080p) so swashes survive `clip-path` |
 | Display | Archivo Display (static subset) | 620/118% |
 | Body | Inter Variable | 16px base, 1.65 line-height |
 | HUD / buttons / ruler | Geist Mono | **12px minimum**, uppercase, `letter-spacing: .04–.12em` |

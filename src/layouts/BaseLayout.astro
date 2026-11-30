@@ -40,6 +40,8 @@ const {
 <!doctype html>
 <html lang="zh-CN">
   <head>
+    {/* Early so the boot script can paint the correct chrome color. */}
+    <meta name="theme-color" content="#f2f1ee" />
     <script is:inline>
       (() => {
         const stored = localStorage.getItem("theme");
@@ -48,6 +50,10 @@ const {
         root.dataset.theme = pref;
         root.dataset.themePref = pref;
         root.classList.add("js");
+        const themeColor = pref === "dark" ? "#121316" : "#f2f1ee";
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", themeColor);
       })();
     </script>
     <BaseHead

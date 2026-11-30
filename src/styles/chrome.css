@@ -52,7 +52,9 @@
   font-weight: 400;
   font-stretch: normal;
   letter-spacing: 0.04em;
-  line-height: 1;
+  /* Allura needs a taller line box than the nav chrome default. */
+  line-height: 1.45;
+  padding-block: 0.15em;
 }
 
 .site-nav {

@@ -170,9 +170,18 @@ const links = [
       });
   }
 
+  const THEME_COLORS = { light: "#f2f1ee", dark: "#121316" } as const;
+
+  function setThemeColor(theme: Theme) {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", THEME_COLORS[theme]);
+  }
+
   function apply(theme: Theme) {
     root.dataset.theme = theme;
     localStorage.setItem("theme", theme);
+    setThemeColor(theme);
     root.classList.add("is-theme-switching");
     window.setTimeout(() => root.classList.remove("is-theme-switching"), 40);
     sync(theme);
@@ -183,6 +192,7 @@ const links = [
   }
 
   sync(current());
+  setThemeColor(current());
 
   document
     .querySelectorAll<HTMLElement>("[data-theme-toggle]")
@@ -201,7 +211,11 @@ const links = [
       });
     });
 
-  window.addEventListener("pageshow", () => sync(current()));
+  window.addEventListener("pageshow", () => {
+    const theme = current();
+    sync(theme);
+    setThemeColor(theme);
+  });
 
   // Mobile menu ------------------------------------------------------------
   const menu = document.querySelector<HTMLDialogElement>("[data-menu]");

@@ -58,6 +58,7 @@
   width: 100%;
   max-width: 720px;
   container-type: inline-size;
+  overflow: visible;
 }
 
 /* Contrast pocket hugging the wordmark (ArtCraft scrimPad 128×88, peak 78%). */
@@ -78,14 +79,17 @@
   display: flex;
   align-items: baseline;
   justify-content: center;
+  column-gap: 0.1em;
+  overflow: visible;
   color: var(--ink-strong);
   font-family: "Allura Wordmark", "Segoe Script", "Apple Chancery", cursive;
-  /* Allura is wide — keep under ~100cqw total so XEPHYRUS fits. */
-  font-size: clamp(2.4rem, 16cqw, 7.5rem);
+  /* Slightly under 100cqw so padded swashes still fit the wrap. */
+  font-size: clamp(2.35rem, 15.5cqw, 7.1rem);
   font-weight: 400;
   font-stretch: normal;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
+  /* Tall enough for Allura ascenders / descenders. */
+  line-height: 1.35;
+  letter-spacing: 0.04em;
   white-space: nowrap;
   filter: drop-shadow(0 0 0.35vw color-mix(in srgb, var(--bg) 85%, transparent))
     drop-shadow(0 0.15vw 1.2vw color-mix(in srgb, var(--bg) 55%, transparent));
@@ -95,6 +99,11 @@
   display: inline-block;
   flex: none;
   text-align: center;
+  /* Script ink overflows the em-box. ~0.22em ≈ 24px at 1080p / ~7rem.
+     Vertical margin fully cancels padding; horizontal keeps a little air. */
+  padding: 0.22em;
+  margin: -0.22em -0.08em;
+  overflow: visible;
   will-change: transform, opacity, clip-path;
 }
 
@@ -107,7 +116,8 @@
 
 @keyframes wordmark-letter {
   to {
-    clip-path: inset(0 0 0 0);
+    /* inset(0) clips to the padded border-box — swashes stay visible. */
+    clip-path: inset(0);
     transform: translateX(0);
   }
 }
@@ -645,7 +655,14 @@ html.ruler-enabled .ruler-layer {
 
 @media (max-width: 900px) {
   .wordmark {
-    font-size: clamp(2.2rem, 14cqw, 4.5rem);
+    font-size: clamp(2.15rem, 13.5cqw, 4.35rem);
+    column-gap: 0.08em;
+    letter-spacing: 0.03em;
+  }
+
+  .wordmark__letter {
+    padding: 0.18em;
+    margin: -0.18em -0.06em;
   }
 
   .hero__hud--tl {
@@ -672,8 +689,14 @@ html.ruler-enabled .ruler-layer {
 
 @media (max-width: 560px) {
   .wordmark {
-    font-size: clamp(1.85rem, 12.5cqw, 3rem);
-    letter-spacing: 0.01em;
+    font-size: clamp(1.8rem, 12cqw, 2.85rem);
+    column-gap: 0.06em;
+    letter-spacing: 0.025em;
+  }
+
+  .wordmark__letter {
+    padding: 0.16em;
+    margin: -0.16em -0.05em;
   }
 
   .hero__wordmark-wrap::before {
