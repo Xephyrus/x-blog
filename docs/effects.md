@@ -1,17 +1,19 @@
 # Reusable Effects
 
-Two signature effects are isolated in [`src/effects/`](../src/effects). Both are
+The signature effects are isolated in [`src/effects/`](../src/effects). They are
 plain TypeScript with no framework, no GSAP, no Lenis, and no build-time magic.
 Copy the TS file and the matching CSS block into another project and call the
 mount function from any client entry point.
 
 - [`hero-spiral.ts`](../src/effects/hero-spiral.ts) — rotating card field.
+- [`rainbow.ts`](../src/effects/rainbow.ts) — 200-chord rainbow ring.
 - [`ruler-scrollbar.ts`](../src/effects/ruler-scrollbar.ts) — ruler scrollbar.
 - [`reveal.ts`](../src/effects/reveal.ts) — tiny IntersectionObserver reveal.
 
-The Astro wrappers (`HeroSpiral.astro`, `RulerScrollbar.astro`) only render the
-DOM contract and call the mount function. They can be replaced with any
-markup that matches the contract below.
+The Astro wrappers (`HeroSpiral.astro`, `Rainbow.astro`,
+`RulerScrollbar.astro`) only render the DOM contract and call the mount
+function. They can be replaced with any markup that matches the contracts
+below.
 
 ---
 
@@ -153,6 +155,44 @@ With `prefers-reduced-motion: reduce`, the module renders one static frame and
 does not start rAF; hover, pulses and scroll scrubbing are disabled. Without JS,
 cards stay at `opacity: 0`, while the wordmark, heading and CTAs remain normal
 HTML and usable.
+
+---
+
+## Rainbow ring
+
+Adapted from the [CodePen "Rainbow ring SVG"](https://codepen.io/supah/pen/gRRxOz)
+by Fabio Ottaviani (@supah). The site keeps the geometry and timing but draws
+it on one canvas instead of GSAP + 200 SVG lines.
+
+### Contract
+
+```html
+<div data-rainbow>
+  <canvas data-rainbow-canvas aria-hidden="true"></canvas>
+  <button type="button" data-rainbow-replay>再转一次</button>
+</div>
+```
+
+`mountRainbow(root)` reads those hooks. The component needs a real, square-ish
+height; the canvas is resized through `ResizeObserver`.
+
+### Behaviour
+
+- 200 chords share a centre; each chord's endpoints are separated by 300 rad,
+  producing the annulus rather than a filled disc.
+- Hue runs across the chord index; each transition advances the ring by 50
+  steps (a quarter turn) with a one-second `Power4.easeInOut` and a small
+  per-line delay.
+- A new cycle starts every 2.5s. `再转一次` starts one immediately.
+- The ring pauses when it leaves the viewport or the tab is hidden.
+- Reduced motion renders one static frame and disables the cycle.
+- Light theme uses 30% alpha; dark theme uses 40% alpha.
+
+### Performance
+
+- One canvas and one rAF during the 1.8s transition; idle frames are static.
+- DPR is capped at 2. The observer and resize measurements live outside the
+  draw loop.
 
 ---
 

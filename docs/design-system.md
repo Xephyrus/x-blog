@@ -120,7 +120,7 @@ Classes live in [`base.css`](../src/styles/base.css),
 - `RulerScrollbar` — desktop ruler rail, progress line, cursor line, active
   section title and section dock.
 - `PostCard`, `TagList`, `FormattedDate`.
-- `Voice`, `GoldenSpiral` — retained interaction specimens.
+- `Rainbow`, `GoldenSpiral` — retained interaction specimens.
 
 ## Theme
 
@@ -166,6 +166,7 @@ mobile menu toggle between the two. CSS only reads `:root[data-theme="dark"]`.
 Inspected from [getartcraft.com](https://getartcraft.com/) in November 2026:
 tokens, computed type, DOM structure, hero spiral parameters, ruler glass and
 interaction were measured in Chrome. No ArtCraft brand assets or copy are used.
-The Voice/audio specimen is adapted from
-[uiverse.io/marcelodolza/white-cheetah-77](https://uiverse.io/marcelodolza/white-cheetah-77)
-(MIT).
+The Rainbow ring is adapted from
+[CodePen: Rainbow ring SVG](https://codepen.io/supah/pen/gRRxOz) by Fabio
+Ottaviani (@supah); the site renders the same geometry on a single canvas
+instead of 200 SVG nodes + GSAP.

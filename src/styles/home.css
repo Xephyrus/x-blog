@@ -82,69 +82,6 @@ html:not(.js) .skill-fill {
   width: var(--value);
 }
 
-/* Voice specimen ---------------------------------------------------------- */
-
-.voice-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  background: var(--bg-sunken);
-  overflow: hidden;
-}
-
-.voice-stage__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-}
-
-.voice-stage__hint {
-  color: var(--faint);
-}
-
-.home-voice {
-  position: relative;
-  flex: 1;
-  height: min(76vh, 660px);
-  min-height: 440px;
-  margin: 0;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.home-voice .wrap {
-  transform: translateX(-50%) translateY(-50%) scale(0.88);
-}
-
-.home-voice .grid::after,
-.home-voice .grid::before {
-  filter: blur(64px);
-  opacity: 0.35;
-}
-
-@media (max-width: 767.98px) {
-  .home-voice {
-    height: 430px;
-    min-height: 0;
-  }
-
-  .home-voice .wrap {
-    transform: translateX(-50%) translateY(-50%) scale(0.7);
-  }
-
-  .home-voice .grid::after,
-  .home-voice .grid::before {
-    filter: blur(48px);
-    opacity: 0.32;
-  }
-}
-
 /* Golden spiral specimen -------------------------------------------------- */
 
 .spiral-stage {

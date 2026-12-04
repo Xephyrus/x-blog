@@ -28,7 +28,7 @@
 - 右侧 60px 标尺滚动条：磨砂玻璃、蓝线进度、十字光标黑线、当前章节大标题与章节 Dock
 - 原生滚动条全站隐藏，页面内容从标尺下方经过
 - 全站文字最小 12px，独立链接点击区域 ≥24×24px
-- 404 页面、代码块复制、Voice 与黄金回旋展示
+- 404 页面、代码块复制、Rainbow 与黄金回旋展示
 - favicon 全套由 `scripts/assets/wing-source.png` 生成，统一放在 `public/favicons/`
 - GEO / AI 检索支持：`llms.txt`、`llms-full.txt`、JSON-LD 结构化数据、AI 爬虫 robots 规则
 
@@ -118,7 +118,7 @@ python scripts/make_favicons.py
 - 顶栏毛玻璃使用 `blur(8px)` + 60% 纸色；章节头内层使用 `blur(12px)` + 60% 纸色
 - 尺子保持 9px blur，并用 `contain: paint` 隔离实时模糊
 - 尺子章节高亮缓存文档位置，滚动时不再逐帧读取布局
-- Voice 保留 50 条放射线，移除卡片/底栏的实时 backdrop blur，避免进入该区域时掉帧
+- Rainbow 使用单个 Canvas 绘制 200 条弦，只在视口内播放，每次过渡约 1 秒
 - 章节锚点使用父级 `.section` 的静态位置，配合 `scroll-margin-top: 48px`，从下往上跳转也准确
 
 ## GEO / AI 检索
@@ -152,5 +152,5 @@ pnpm 12.23.0。推送到 `master` 即可由 Netlify 自动构建。
 代码 MIT © Xephyrus。字体为各自 SIL Open Font License，许可证文本位于
 `public/fonts/OFL-*.txt`（首屏字标 Allura 子集以 base64 内联）。视觉参考
 ArtCraft，不包含其品牌素材。
-Voice 交互原型改编自 [uiverse.io/marcelodolza/white-cheetah-77](https://uiverse.io/marcelodolza/white-cheetah-77)（MIT）。
+Rainbow 环效果改编自 [CodePen: Rainbow ring SVG](https://codepen.io/supah/pen/gRRxOz)，作者 Fabio Ottaviani（@supah）。
 

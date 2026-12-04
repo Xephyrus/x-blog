@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-import Voice from "../components/Voice.astro";
+import Rainbow from "../components/Rainbow.astro";
 import Skill from "../components/Skill.astro";
 import GoldenSpiral from "../components/GoldenSpiral.astro";
 import PostCard from "../components/PostCard.astro";
@@ -200,27 +200,19 @@ const latestLabel = latestDate
       </div>
     </section>
 
-    <section class="section" aria-labelledby="voice-title">
-      <SectionHeader id="voice" index="03" label="VOICE" hint="声音实验" />
+    <section class="section" aria-labelledby="rainbow-title">
+      <SectionHeader id="rainbow" index="03" label="RAINBOW" hint="彩虹环" />
       <div class="section__body">
         <div class="section__intro">
-          <h2 class="section__title" id="voice-title" data-reveal>
-            一个纯 CSS 的交互标本。
+          <h2 class="section__title" id="rainbow-title" data-reveal>
+            把一道彩虹，绕成一个环。
           </h2>
           <p class="section__lede" data-reveal>
-            点击卡片，让声音的波形、圆环与文字一起动起来。这里保留它作为前端实验的展示位。
+            200 条色相渐变的弦，在 2.5 秒里缓慢扭转。它看起来像实体，其实每一帧都是新的光。
           </p>
         </div>
 
-        <div class="voice-stage corners">
-          <div class="voice-stage__bar">
-            <span class="hud">VOICE UI / SPECIMEN 03</span>
-            <span class="hud voice-stage__hint">CLICK TO ACTIVATE</span>
-          </div>
-          <div class="home-voice">
-            <Voice />
-          </div>
-        </div>
+        <Rainbow />
       </div>
     </section>
 

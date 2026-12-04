@@ -1,0 +1,33 @@
+---
+import "../styles/rainbow.css";
+---
+
+<div class="rainbow-stage corners" data-rainbow>
+  <div class="rainbow-stage__bar">
+    <span class="hud">RAINBOW / 200 CHORDS</span>
+    <span class="hud rainbow-stage__meta">2.5S CYCLE</span>
+  </div>
+
+  <div class="rainbow-stage__canvas-wrap">
+    <canvas data-rainbow-canvas aria-hidden="true"></canvas>
+  </div>
+
+  <div class="rainbow-stage__footer">
+    <p class="hud hud--faint">200 条弦 · 300 RAD OFFSET</p>
+    <button
+      type="button"
+      class="rainbow-stage__replay"
+      data-rainbow-replay
+      aria-label="重新旋转彩虹环"
+    >
+      再转一次
+    </button>
+  </div>
+</div>
+
+<script>
+  import { mountRainbow } from "../effects/rainbow";
+
+  const root = document.querySelector<HTMLElement>("[data-rainbow]");
+  if (root) mountRainbow(root);
+</script>

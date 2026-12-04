@@ -1,0 +1,5 @@
+# Normalize text files to LF in the repository (avoids CRLF warnings on Windows).
+* text=auto eol=lf
+
+*.{png,jpg,jpeg,gif,webp,ico,woff,woff2} binary
+*.{pdf,zip,7z} binary
